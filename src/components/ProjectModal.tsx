@@ -4,6 +4,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Github, CheckCircle2, Layers, Cpu } from 'lucide-react';
 import { Project } from '@/types';
+import { useSound } from '@/components/SoundSystem';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -11,6 +12,7 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+  const { playClick, playHover } = useSound();
   if (!project) return null;
 
   const hasGithub = Boolean(project.githubUrl && project.githubUrl !== '#');
@@ -56,7 +58,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
 
             <button
-              onClick={onClose}
+              onMouseEnter={playHover}
+              onClick={() => {
+                playClick();
+                onClose();
+              }}
               className="p-2 bg-zinc-900 hover:bg-red-primary text-zinc-400 hover:text-white transition-colors border border-white/10 shrink-0"
               aria-label="Close modal"
             >

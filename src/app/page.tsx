@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { CustomCursor } from '@/components/CustomCursor';
 import { Navbar } from '@/components/Navbar';
@@ -14,9 +14,18 @@ import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { SoundProvider } from '@/components/SoundSystem';
+import { CommandPalette } from '@/components/CommandPalette';
+import { ResumeModal } from '@/components/ResumeModal';
 
 export default function Home() {
   const [loadingComplete, setLoadingComplete] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  useEffect(() => {
+    const handleOpenResume = () => setResumeOpen(true);
+    window.addEventListener('portfolio:open-resume', handleOpenResume);
+    return () => window.removeEventListener('portfolio:open-resume', handleOpenResume);
+  }, []);
 
   return (
     <SoundProvider>
@@ -28,13 +37,17 @@ export default function Home() {
           {/* 2. Sleek Custom Magnetic Cursor */}
           <CustomCursor />
 
+          {/* 3. Global Quick-Jump Command Palette & In-Page Resume Modal */}
+          <CommandPalette />
+          <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+
           {/* Main Portfolio Layout (Smooth reveal after loading) */}
           <div
             className={`transition-opacity duration-700 ${
               loadingComplete ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {/* Minimal Editorial Header Navigation */}
+            {/* Minimal Editorial Header Navigation + Scroll Progress */}
             <Navbar />
 
             {/* Editorial Showcase Sections */}

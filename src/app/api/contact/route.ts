@@ -6,6 +6,7 @@ interface ContactPayload {
   email?: string;
   subject?: string;
   message?: string;
+  website?: string; // Silent anti-spam honeypot
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,6 +26,16 @@ export async function POST(req: Request) {
 
   try {
     const body = (await req.json()) as ContactPayload;
+    const honeypot = (body.website ?? '').trim();
+    if (honeypot) {
+      outcome = 'honeypot_blocked';
+      metric('contact.inquiry', 1, { outcome });
+      return NextResponse.json(
+        { ok: false, delivered: false, message: 'Submission rejected.' },
+        { status: 400 }
+      );
+    }
+
     const name = (body.name ?? '').trim();
     const email = (body.email ?? '').trim();
     const subject = (body.subject ?? '').trim();

@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { PROJECTS } from '@/data/portfolioData';
 import { Project } from '@/types';
 import { ProjectModal } from '@/components/ProjectModal';
+import { useSound } from '@/components/SoundSystem';
 import { 
   Eye, 
   ArrowUpRight, 
@@ -24,6 +25,17 @@ function isFullStackProject(project: Project): boolean {
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeFilter, setActiveFilter] = useState<FilterTab>('ALL');
+  const { playClick, playHover, playWhoosh } = useSound();
+
+  useEffect(() => {
+    const handleOpenProject = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const found = PROJECTS.find((p) => p.id === id);
+      if (found) setSelectedProject(found);
+    };
+    window.addEventListener('portfolio:open-project', handleOpenProject);
+    return () => window.removeEventListener('portfolio:open-project', handleOpenProject);
+  }, []);
 
   const filterCounts = useMemo(
     () => ({
@@ -108,7 +120,11 @@ export const ProjectsSection: React.FC = () => {
                   key={tab.key}
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveFilter(tab.key)}
+                  onMouseEnter={playHover}
+                  onClick={() => {
+                    playWhoosh();
+                    setActiveFilter(tab.key);
+                  }}
                   className={`px-3.5 py-2 border uppercase tracking-wider transition-all ${
                     isActive
                       ? 'bg-red-primary border-red-primary text-white font-bold shadow-[0_0_15px_rgba(229,9,20,0.35)]'
@@ -223,7 +239,11 @@ export const ProjectsSection: React.FC = () => {
                 {/* Actions: Inspect + Direct Live / GitHub Links */}
                 <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
                   <button
-                    onClick={() => setSelectedProject(project)}
+                    onMouseEnter={playHover}
+                    onClick={() => {
+                      playClick();
+                      setSelectedProject(project);
+                    }}
                     className="inline-flex items-center gap-2 px-5 py-3 bg-red-primary hover:bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(229,9,20,0.3)] hover:scale-105 active:scale-95"
                   >
                     <Eye className="w-4 h-4" />
@@ -236,6 +256,8 @@ export const ProjectsSection: React.FC = () => {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onMouseEnter={playHover}
+                      onClick={playClick}
                       className="inline-flex items-center gap-2 px-4 py-3 bg-zinc-900 hover:bg-white hover:text-black text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -248,6 +270,8 @@ export const ProjectsSection: React.FC = () => {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onMouseEnter={playHover}
+                      onClick={playClick}
                       className="inline-flex items-center gap-2 px-4 py-3 bg-black hover:border-red-primary text-zinc-300 hover:text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
                     >
                       <Github className="w-3.5 h-3.5 text-red-primary" />

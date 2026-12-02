@@ -17,7 +17,8 @@ import {
   ArrowUpRight,
   MessageCircle,
   Loader2,
-  AlertCircle
+  AlertCircle,
+  FileText
 } from 'lucide-react';
 
 type FormStatus = 'idle' | 'submitting' | 'delivered' | 'fallback';
@@ -25,7 +26,7 @@ type FormStatus = 'idle' | 'submitting' | 'delivered' | 'fallback';
 export const ContactSection: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', website: '' });
   const [formStatus, setFormStatus] = useState<FormStatus>('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const { playClick, playHover } = useSound();
@@ -304,16 +305,30 @@ export const ContactSection: React.FC = () => {
                     PDF Document &bull; 30.9 KB
                   </div>
                 </div>
-                <a
-                  href={PERSONAL_INFO.resumePath}
-                  download="Aditya_Moitra_Resume.pdf"
-                  onMouseEnter={playHover}
-                  onClick={playClick}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-mono text-xs uppercase font-bold tracking-wider transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>DOWNLOAD</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onMouseEnter={playHover}
+                    onClick={() => {
+                      playClick();
+                      window.dispatchEvent(new CustomEvent('portfolio:open-resume'));
+                    }}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 bg-zinc-900 hover:border-red-primary text-zinc-200 hover:text-white border border-white/15 font-mono text-xs uppercase font-bold tracking-wider transition-colors"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-red-500" />
+                    <span>PREVIEW</span>
+                  </button>
+                  <a
+                    href={PERSONAL_INFO.resumePath}
+                    download="Aditya_Moitra_Resume.pdf"
+                    onMouseEnter={playHover}
+                    onClick={playClick}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-mono text-xs uppercase font-bold tracking-wider transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>DOWNLOAD</span>
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -355,7 +370,7 @@ export const ContactSection: React.FC = () => {
                   <div className="pt-2">
                     <button
                       onClick={() => {
-                        setFormData({ name: '', email: '', subject: '', message: '' });
+                        setFormData({ name: '', email: '', subject: '', message: '', website: '' });
                         setFormStatus('idle');
                       }}
                       className="px-6 py-3 border border-white/20 hover:border-white text-xs font-mono text-zinc-300 hover:text-white tracking-wider uppercase transition-colors"
@@ -403,6 +418,19 @@ export const ContactSection: React.FC = () => {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  {/* Anti-spam honeypot field (invisible to human users) */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="contact-website-hp">Leave this field blank</label>
+                    <input
+                      id="contact-website-hp"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-mono uppercase text-zinc-400 mb-2">

@@ -1,14 +1,23 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Download, Github } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { Menu, X, ArrowUpRight, Download, Github, Search, FileText } from 'lucide-react';
 import { NAV_LINKS, PERSONAL_INFO } from '@/data/portfolioData';
+import { useSound } from '@/components/SoundSystem';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const { playClick, playHover } = useSound();
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,6 +39,17 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const openCommandPalette = () => {
+    playClick();
+    window.dispatchEvent(new CustomEvent('portfolio:open-command-palette'));
+  };
+
+  const openResumeModal = () => {
+    playClick();
+    setMobileMenuOpen(false);
+    window.dispatchEvent(new CustomEvent('portfolio:open-resume'));
+  };
+
   return (
     <>
       <header
@@ -38,12 +58,13 @@ export const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             
             {/* Brand Monogram */}
             <a
               href="#hero"
-              className="flex items-center gap-3 group focus:outline-none"
+              onClick={playClick}
+              className="flex items-center gap-3 group focus:outline-none shrink-0"
               aria-label="Aditya Moitra Home"
             >
               <div className="px-2.5 py-1 bg-red-primary text-white font-mono font-black text-xs tracking-wider uppercase group-hover:bg-red-600 transition-colors">
@@ -60,13 +81,15 @@ export const Navbar: React.FC = () => {
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-mono tracking-widest uppercase">
+            <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-xs font-mono tracking-widest uppercase">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.href.substring(1);
                 return (
                   <a
                     key={link.label}
                     href={link.href}
+                    onMouseEnter={playHover}
+                    onClick={playClick}
                     className={`relative py-1 transition-colors ${
                       isActive ? 'text-white font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
@@ -85,15 +108,24 @@ export const Navbar: React.FC = () => {
             </nav>
 
             {/* Right Action CTA Buttons */}
-            <div className="hidden sm:flex items-center gap-3">
-              <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest hidden lg:block mr-1">
-                WEST BENGAL, IN
-              </span>
+            <div className="hidden sm:flex items-center gap-2.5">
+              <button
+                onClick={openCommandPalette}
+                onMouseEnter={playHover}
+                title="Quick Command Palette (Ctrl+K)"
+                aria-label="Open Command Palette"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 bg-zinc-900 hover:border-red-primary text-zinc-400 hover:text-white border border-white/10 font-mono text-[10px] uppercase tracking-wider transition-all"
+              >
+                <Search className="w-3.5 h-3.5 text-red-primary" />
+                <span className="hidden lg:inline">⌘K</span>
+              </button>
 
               <a
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                onMouseEnter={playHover}
+                onClick={playClick}
                 aria-label="GitHub Profile"
                 title="GitHub (@adityam86)"
                 className="inline-flex items-center justify-center p-2 bg-zinc-900 hover:bg-red-primary text-zinc-300 hover:text-white border border-white/10 hover:border-red-primary transition-all duration-200"
@@ -104,7 +136,9 @@ export const Navbar: React.FC = () => {
               <a
                 href={PERSONAL_INFO.resumePath}
                 download="Aditya_Moitra_Resume.pdf"
-                className="group inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase rounded-none bg-zinc-900 hover:bg-red-primary text-white border border-white/10 hover:border-red-primary transition-all duration-200"
+                onMouseEnter={playHover}
+                onClick={playClick}
+                className="group inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-bold tracking-wider uppercase rounded-none bg-zinc-900 hover:bg-red-primary text-white border border-white/10 hover:border-red-primary transition-all duration-200"
               >
                 <Download className="w-3.5 h-3.5 text-red-primary group-hover:text-white" />
                 <span>RESUME</span>
@@ -112,22 +146,43 @@ export const Navbar: React.FC = () => {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-2 text-xs font-mono font-bold tracking-wider uppercase bg-red-primary hover:bg-red-600 text-white transition-all shadow-[0_0_15px_rgba(229,9,20,0.3)] hover:scale-105 active:scale-95"
+                onMouseEnter={playHover}
+                onClick={playClick}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase bg-red-primary hover:bg-red-600 text-white transition-all shadow-[0_0_15px_rgba(229,9,20,0.3)] hover:scale-105 active:scale-95"
               >
                 <span>LET&apos;S TALK</span>
               </a>
             </div>
 
-            {/* Mobile Hamburger Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-zinc-300 hover:text-white focus:outline-none"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-red-primary" /> : <Menu className="w-6 h-6" />}
-            </button>
+            {/* Mobile Command + Hamburger Toggle */}
+            <div className="flex sm:hidden items-center gap-1.5">
+              <button
+                onClick={openCommandPalette}
+                className="p-2 text-zinc-300 hover:text-white border border-white/10 bg-zinc-900"
+                aria-label="Quick search"
+              >
+                <Search className="w-4 h-4 text-red-primary" />
+              </button>
+
+              <button
+                onClick={() => {
+                  playClick();
+                  setMobileMenuOpen(!mobileMenuOpen);
+                }}
+                className="p-2 text-zinc-300 hover:text-white focus:outline-none"
+                aria-label="Toggle navigation menu"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6 text-red-primary" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
         </div>
+
+        {/* Crimson Scroll Progress Bar */}
+        <motion.div
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-700 via-red-primary to-white origin-left pointer-events-none"
+          style={{ scaleX }}
+        />
       </header>
 
       {/* Mobile Drawer */}
@@ -145,7 +200,10 @@ export const Navbar: React.FC = () => {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    playClick();
+                    setMobileMenuOpen(false);
+                  }}
                   className="flex items-center justify-between text-zinc-300 hover:text-red-primary py-2.5 border-b border-white/5"
                 >
                   <span>{link.label}</span>
@@ -154,6 +212,14 @@ export const Navbar: React.FC = () => {
               ))}
 
               <div className="pt-2 flex flex-col gap-3">
+                <button
+                  onClick={openResumeModal}
+                  className="flex items-center justify-center gap-2 w-full py-3 bg-zinc-900 border border-white/10 text-zinc-200 hover:text-white font-mono text-xs tracking-wider uppercase"
+                >
+                  <FileText className="w-4 h-4 text-red-primary" />
+                  <span>PREVIEW CV IN PAGE</span>
+                </button>
+
                 <a
                   href={PERSONAL_INFO.github}
                   target="_blank"

@@ -26,14 +26,11 @@ export const metadata: Metadata = {
     title: 'ADITYA MOITRA — Portfolio',
     description: 'Digital Creator. Developer. Technology Enthusiast.',
     siteName: 'Aditya Moitra Portfolio',
-    images: [
-      {
-        url: '/images/aditya-portrait.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Aditya Moitra — Digital Creator & Developer',
-      },
-    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ADITYA MOITRA — Portfolio',
+    description: 'Digital Creator. Developer. Technology Enthusiast.',
   },
   icons: {
     icon: [

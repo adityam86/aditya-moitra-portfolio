@@ -1,12 +1,34 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Download, FileText, MapPin } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
+import { useSound } from '@/components/SoundSystem';
+
+const ROTATING_ROLES = [
+  'WEB DEVELOPER',
+  'TECHNICAL EXECUTIVE',
+  'DIGITAL MARKETER',
+  'CREATIVE PROFESSIONAL',
+];
 
 export const HeroSection: React.FC = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const { playClick, playHover } = useSound();
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROTATING_ROLES.length);
+    }, 2600);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section
       id="hero"
@@ -66,12 +88,33 @@ export const HeroSection: React.FC = () => {
               </span>
             </motion.h1>
 
+            {/* Animated Role Switcher Strip */}
+            <div className="mt-5 flex items-center gap-3 min-h-[30px] font-mono text-xs sm:text-sm uppercase tracking-widest">
+              <span className="px-2 py-0.5 bg-zinc-900 border border-white/10 text-zinc-400 shrink-0">
+                ROLE //
+              </span>
+              <div className="relative overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={ROTATING_ROLES[roleIndex]}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.28 }}
+                    className="inline-block text-red-primary font-bold"
+                  >
+                    {ROTATING_ROLES[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+            </div>
+
             {/* Short Introduction */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25 }}
-              className="mt-6 text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-relaxed max-w-xl border-l-2 border-red-primary pl-4"
+              className="mt-5 text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-relaxed max-w-xl border-l-2 border-red-primary pl-4"
             >
               &ldquo;{PERSONAL_INFO.tagline}&rdquo;
             </motion.p>
@@ -97,16 +140,18 @@ export const HeroSection: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Actions: View My Work & Contact Me */}
+            {/* Actions: View My Work, Contact Me, Preview CV, Resume PDF */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.45 }}
-              className="flex flex-wrap items-center gap-4"
+              className="flex flex-wrap items-center gap-3 sm:gap-4"
             >
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-red-primary hover:bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(229,9,20,0.4)] hover:scale-105 active:scale-95 group"
+                onMouseEnter={playHover}
+                onClick={playClick}
+                className="inline-flex items-center gap-2 px-7 py-4 bg-red-primary hover:bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(229,9,20,0.4)] hover:scale-105 active:scale-95 group"
               >
                 <span>VIEW MY WORK</span>
                 <ArrowDown className="w-4 h-4 text-white group-hover:translate-y-1 transition-transform" />
@@ -114,19 +159,36 @@ export const HeroSection: React.FC = () => {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 hover:border-red-primary transition-all duration-200 hover:scale-105 active:scale-95"
+                onMouseEnter={playHover}
+                onClick={playClick}
+                className="inline-flex items-center gap-2 px-7 py-4 bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 hover:border-red-primary transition-all duration-200 hover:scale-105 active:scale-95"
               >
                 <span>CONTACT ME</span>
-                <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-red-primary" />
+                <ArrowUpRight className="w-4 h-4 text-zinc-400" />
               </a>
+
+              <button
+                type="button"
+                onMouseEnter={playHover}
+                onClick={() => {
+                  playClick();
+                  window.dispatchEvent(new CustomEvent('portfolio:open-resume'));
+                }}
+                className="inline-flex items-center gap-2 px-5 py-4 bg-black hover:border-red-primary text-zinc-300 hover:text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5 text-red-primary" />
+                <span>PREVIEW CV</span>
+              </button>
 
               <a
                 href={PERSONAL_INFO.resumePath}
                 download="Aditya_Moitra_Resume.pdf"
-                className="inline-flex items-center gap-2 px-6 py-4 text-zinc-400 hover:text-white font-mono text-xs uppercase tracking-wider transition-colors"
+                onMouseEnter={playHover}
+                onClick={playClick}
+                className="inline-flex items-center gap-2 px-4 py-4 text-zinc-400 hover:text-white font-mono text-xs uppercase tracking-wider transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-red-primary" />
-                <span>RESUME</span>
+                <span>PDF</span>
               </a>
             </motion.div>
 
