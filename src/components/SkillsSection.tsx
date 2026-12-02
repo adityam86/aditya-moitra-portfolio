@@ -70,7 +70,7 @@ export const SkillsSection: React.FC = () => {
           <motion.h2
             initial={reducedMotion ? false : { y: '100%', opacity: 0 }}
             whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-bone leading-[0.95]"
           >
@@ -229,7 +229,7 @@ export const SkillsSection: React.FC = () => {
                 key={item.code}
                 initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
               >
                 <SpotlightCard className="h-full bg-surface p-6 border border-bone/10 hover:border-red-primary transition-colors flex flex-col justify-between group">

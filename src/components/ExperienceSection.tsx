@@ -38,7 +38,7 @@ export const ExperienceSection: React.FC = () => {
           <motion.h2
             initial={reducedMotion ? false : { y: '100%', opacity: 0 }}
             whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-bone leading-[0.95]"
           >
@@ -68,7 +68,7 @@ export const ExperienceSection: React.FC = () => {
               key={exp.id}
               initial={reducedMotion ? false : { opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="relative pl-6 sm:pl-10"
             >
@@ -76,7 +76,7 @@ export const ExperienceSection: React.FC = () => {
               <motion.div
                 initial={reducedMotion ? false : { scale: 0.6, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.35, delay: idx * 0.1 }}
                 className="absolute -left-[7px] top-1.5 w-4 h-4 bg-red-primary border-2 border-background shadow-[0_0_12px_rgba(200,30,43,0.8)]"
               />

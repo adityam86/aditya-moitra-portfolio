@@ -58,7 +58,7 @@ export const AboutSection: React.FC = () => {
           <motion.h2
             initial={reducedMotion ? false : { y: '100%', opacity: 0 }}
             whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-bone leading-[0.95]"
           >
@@ -76,7 +76,7 @@ export const AboutSection: React.FC = () => {
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex flex-col"
           >
@@ -122,7 +122,7 @@ export const AboutSection: React.FC = () => {
               <motion.p
                 initial={reducedMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55 }}
                 className="text-bone font-semibold leading-relaxed"
               >
@@ -131,7 +131,7 @@ export const AboutSection: React.FC = () => {
               <motion.p
                 initial={reducedMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55, delay: 0.08 }}
                 className="text-stone"
               >
@@ -140,7 +140,7 @@ export const AboutSection: React.FC = () => {
               <motion.p
                 initial={reducedMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55, delay: 0.16 }}
                 className="text-stone"
               >
@@ -161,7 +161,7 @@ export const AboutSection: React.FC = () => {
                   key={cap.num}
                   initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
                 >
                   <SpotlightCard className="h-full bg-surface p-6 border border-bone/10 hover:border-red-primary transition-colors duration-200 group">
