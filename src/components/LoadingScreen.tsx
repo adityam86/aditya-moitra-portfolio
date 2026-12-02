@@ -14,11 +14,11 @@ function RedParticleTunnelScene({ progress }: { progress: number }) {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
 
-    const cVividRed = new THREE.Color('#E50914');
-    const cDeepCrimson = new THREE.Color('#991B1B');
-    const cBrightScarlet = new THREE.Color('#EF4444');
-    const cWhite = new THREE.Color('#FFFFFF');
-    const cEmber = new THREE.Color('#FCA5A5');
+    const cVividRed = new THREE.Color('#C81E2B');
+    const cDeepCrimson = new THREE.Color('#7D101A');
+    const cBrightScarlet = new THREE.Color('#D92B38');
+    const cBone = new THREE.Color('#ECE8E1');
+    const cChampagne = new THREE.Color('#E6C79C');
 
     for (let i = 0; i < count; i++) {
       // Cylinder distribution along Z-axis (tunnel)
@@ -30,18 +30,18 @@ function RedParticleTunnelScene({ progress }: { progress: number }) {
       pos[i * 3 + 1] = radius * Math.sin(angle);
       pos[i * 3 + 2] = z;
 
-      // Color gradation (vivid red, scarlet, deep crimson, and glistening white stars)
+      // Color gradation (Gallery vermilion, oxblood crimson, champagne highlights, and warm bone stars)
       const rand = Math.random();
       const mixed =
-        rand > 0.82
-          ? cWhite
-          : rand > 0.58
+        rand > 0.84
+          ? cBone
+          : rand > 0.72
+          ? cChampagne
+          : rand > 0.5
           ? cVividRed
-          : rand > 0.35
+          : rand > 0.28
           ? cBrightScarlet
-          : rand > 0.15
-          ? cDeepCrimson
-          : cEmber;
+          : cDeepCrimson;
 
       col[i * 3] = mixed.r;
       col[i * 3 + 1] = mixed.g;
@@ -94,9 +94,9 @@ function RedParticleTunnelScene({ progress }: { progress: number }) {
       {/* Glowing Singularity at the far end of the particle tunnel */}
       <mesh position={[0, 0, -34]}>
         <sphereGeometry args={[1.4, 32, 32]} />
-        <meshBasicMaterial color="#E50914" />
+        <meshBasicMaterial color="#C81E2B" />
       </mesh>
-      <pointLight position={[0, 0, -33]} intensity={5} color="#E50914" distance={35} />
+      <pointLight position={[0, 0, -33]} intensity={5} color="#C81E2B" distance={35} />
     </group>
   );
 }
@@ -160,7 +160,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           key="cinematic-particle-loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.05, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070707] text-white overflow-hidden select-none"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-bone overflow-hidden select-none"
         >
           {/* 3D Flying Red Particle Tunnel Canvas */}
           <div className="absolute inset-0 pointer-events-none">
@@ -185,7 +185,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs tracking-[0.25em] text-red-primary uppercase font-mono shadow-[0_0_25px_rgba(229,9,20,0.25)]"
+              className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-black/60 backdrop-blur-md border border-bone/15 text-xs tracking-[0.25em] text-champagne uppercase font-mono shadow-[0_0_25px_rgba(200,30,43,0.25)]"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-red-primary animate-pulse" />
               PORTFOLIO / 2026
@@ -196,24 +196,24 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-normal tracking-wide uppercase mb-8 text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]"
+              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-normal tracking-wide uppercase mb-8 text-bone drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]"
             >
-              ADITYA MOITRA
+              ADITYA <span className="font-serif italic text-champagne/90 font-normal lowercase tracking-normal">moitra</span>
             </motion.h1>
 
             {/* Progress Bar & Percentage: 1% to 100% */}
             <div className="w-full max-w-[260px] sm:max-w-[384px] flex flex-col items-center gap-3">
               {/* Thin Animated Glowing Progress Line */}
-              <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden relative shadow-[0_0_10px_rgba(0,0,0,0.8)]">
+              <div className="w-full h-[2px] bg-bone/10 rounded-full overflow-hidden relative shadow-[0_0_10px_rgba(0,0,0,0.8)]">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-red-primary via-red-accent to-white shadow-[0_0_15px_rgba(229,9,20,0.9)]"
+                  className="h-full bg-gradient-to-r from-red-primary via-red-accent to-champagne shadow-[0_0_15px_rgba(200,30,43,0.9)]"
                   style={{ width: `${progress}%` }}
                   transition={{ ease: 'linear' }}
                 />
               </div>
 
               {/* Numeric Percentage & Status */}
-              <div className="w-full flex justify-between items-center text-xs font-mono text-zinc-400">
+              <div className="w-full flex justify-between items-center text-xs font-mono text-stone">
                 <span className="tracking-widest uppercase">TUNNEL FLIGHT SPEED</span>
                 <span className="text-red-primary font-bold text-sm tabular-nums">{progress}%</span>
               </div>
@@ -223,9 +223,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           {/* Singularity Arrival Flash on Complete */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: progress >= 98 ? 0.75 : 0 }}
+            animate={{ opacity: progress >= 98 ? 0.65 : 0 }}
             transition={{ duration: 0.35 }}
-            className="absolute inset-0 bg-white pointer-events-none"
+            className="absolute inset-0 bg-bone pointer-events-none"
           />
 
           {/* Quick Skip for accessibility */}

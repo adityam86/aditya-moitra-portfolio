@@ -74,26 +74,26 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
       transition={{ duration: 0.38, delay: Math.min(idx * 0.04, 0.2), ease: [0.16, 1, 0.3, 1] }}
     >
-      <SpotlightCard className="bg-[#101012] border border-white/10 hover:border-red-primary transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 overflow-hidden group">
+      <SpotlightCard className="bg-surface border border-bone/10 hover:border-red-primary transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 overflow-hidden group">
         {/* Left Column: Unobstructed Browser Chrome Header + Clean Image Viewport */}
-        <div className="lg:col-span-7 flex flex-col bg-black border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
+        <div className="lg:col-span-7 flex flex-col bg-background border-b lg:border-b-0 lg:border-r border-bone/10 overflow-hidden">
           {/* Clean Chrome Top Bar Above Image (Zero Logo/UI Overlap) */}
-          <div className="px-4 py-2.5 bg-[#0A0A0D] border-b border-white/10 flex items-center justify-between gap-3 font-mono text-[10px]">
+          <div className="px-4 py-2.5 bg-surface-alt border-b border-bone/10 flex items-center justify-between gap-3 font-mono text-[10px]">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
                 <span className="w-2 h-2 rounded-full bg-red-primary" />
                 <span className="w-2 h-2 rounded-full bg-zinc-700" />
                 <span className="w-2 h-2 rounded-full bg-zinc-700" />
               </span>
-              <span className="text-zinc-300 truncate">
+              <span className="text-bone/80 truncate">
                 {headerDomain}
               </span>
             </div>
             <span
               className={`px-2 py-0.5 font-bold uppercase tracking-wider shrink-0 ${
                 project.liveUrl && project.liveUrl !== '#'
-                  ? 'bg-red-primary text-white'
-                  : 'bg-zinc-900 border border-white/15 text-zinc-300'
+                  ? 'bg-red-primary text-bone'
+                  : 'bg-surface border border-bone/15 text-stone'
               }`}
             >
               {headerBadge}
@@ -110,7 +110,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             }}
             data-cursor="INSPECT"
             aria-label={`Inspect ${project.title} details`}
-            className="relative flex-1 w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[340px] aspect-[16/10] bg-[#08080A] overflow-hidden text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-red-primary"
+            className="relative flex-1 w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[340px] aspect-[16/10] bg-background overflow-hidden text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-red-primary"
           >
             {project.imagePath ? (
               <motion.div style={{ y: imageParallaxY }} className="relative w-full h-[108%] -top-[4%]">
@@ -125,16 +125,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 />
               </motion.div>
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-xs font-mono text-zinc-500">
+              <div className="w-full h-full flex items-center justify-center text-xs font-mono text-stone">
                 {project.title}
               </div>
             )}
           </button>
 
           {/* Clean Editorial Caption Strip Below Image */}
-          <div className="px-4 py-2 bg-[#0A0A0D] border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-zinc-400">
+          <div className="px-4 py-2 bg-surface-alt border-t border-bone/10 flex items-center justify-between font-mono text-[10px] text-stone">
             <span className="uppercase tracking-wider truncate">{project.subtitle}</span>
-            <span className="text-red-primary font-bold shrink-0">PROJECT {project.number}</span>
+            <span className="text-champagne font-bold shrink-0">PROJECT {project.number}</span>
           </div>
         </div>
 
@@ -146,18 +146,18 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               <span className="text-red-primary uppercase tracking-widest font-bold">
                 [ {project.number} ] &bull; {project.category}
               </span>
-              <span className="text-[10px] uppercase px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-white/10">
+              <span className="text-[10px] uppercase px-2 py-0.5 bg-background text-champagne border border-bone/10">
                 {project.status}
               </span>
             </div>
 
             {/* Title */}
-            <h3 className="text-2xl sm:text-4xl font-display font-normal text-white uppercase tracking-wide group-hover:text-red-primary transition-colors">
+            <h3 className="text-2xl sm:text-4xl font-display font-normal text-bone uppercase tracking-wide group-hover:text-red-primary transition-colors">
               {project.title}
             </h3>
 
             {/* Description */}
-            <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed font-sans">
+            <p className="mt-4 text-sm sm:text-base text-bone/80 leading-relaxed font-sans">
               {project.description}
             </p>
 
@@ -166,7 +166,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 bg-black border border-white/10 text-xs text-zinc-300"
+                  className="px-2.5 py-1 bg-background border border-bone/10 text-xs text-bone/85"
                 >
                   {tech}
                 </span>
@@ -175,7 +175,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
 
           {/* Actions: Inspect + Direct Live / GitHub Links */}
-          <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
+          <div className="mt-8 pt-6 border-t border-bone/10 flex flex-wrap items-center gap-3">
             <button
               type="button"
               data-cursor="INSPECT"
@@ -184,7 +184,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 onClickSound();
                 onInspect(project);
               }}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-red-primary hover:bg-red-accent text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(229,9,20,0.3)] hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-red-primary hover:bg-red-accent text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(200,30,43,0.3)] hover:scale-105 active:scale-95"
             >
               <Eye className="w-4 h-4" />
               <span>INSPECT</span>
@@ -199,7 +199,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 data-cursor="LIVE"
                 onMouseEnter={onHover}
                 onClick={onClickSound}
-                className="inline-flex items-center gap-2 px-4 py-3 bg-zinc-900 hover:bg-white hover:text-black text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-3 bg-surface-elevated hover:bg-bone hover:text-background text-bone font-mono font-bold text-xs uppercase tracking-wider border border-bone/15 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>LIVE SITE</span>
@@ -214,7 +214,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 data-cursor="CODE"
                 onMouseEnter={onHover}
                 onClick={onClickSound}
-                className="inline-flex items-center gap-2 px-4 py-3 bg-black hover:border-red-primary text-zinc-300 hover:text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-3 bg-background hover:border-red-primary text-stone hover:text-bone font-mono font-bold text-xs uppercase tracking-wider border border-bone/15 transition-colors"
               >
                 <Github className="w-3.5 h-3.5 text-red-primary" />
                 <span>CODE</span>
@@ -294,16 +294,16 @@ export const ProjectsSection: React.FC = () => {
   };
 
   return (
-    <section id="projects" className="relative py-28 sm:py-36 bg-[#070707] border-t border-white/10">
+    <section id="projects" className="relative py-28 sm:py-36 bg-background border-t border-bone/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Marker */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-bone/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-stone">
           <div className="flex items-center gap-3">
-            <span className="px-2 py-0.5 bg-red-primary text-white font-bold">05</span>
-            <span className="text-white font-bold tracking-wider">WORKS // SELECTED PROJECTS</span>
+            <span className="px-2 py-0.5 bg-red-primary text-bone font-bold">05</span>
+            <span className="text-bone font-bold tracking-wider">WORKS // SELECTED PROJECTS</span>
           </div>
-          <div>[ 08 PROJECTS &bull; 06 LIVE ON VERCEL ]</div>
+          <div className="text-champagne/80">[ 08 PROJECTS &bull; 06 LIVE ON VERCEL ]</div>
         </div>
 
         {/* Section Headline & Filter Tabs */}
@@ -314,11 +314,14 @@ export const ProjectsSection: React.FC = () => {
               whileInView={{ y: '0%', opacity: 1 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]"
+              className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-bone leading-[0.95]"
             >
-              SELECTED <span className="text-red-primary">PROJECTS.</span>
+              SELECTED{' '}
+              <span className="font-serif italic text-red-primary font-normal lowercase tracking-normal">
+                projects.
+              </span>
             </motion.h2>
-            <p className="mt-4 text-zinc-400 text-sm sm:text-base font-mono max-w-xl">
+            <p className="mt-4 text-stone text-sm sm:text-base font-mono max-w-xl">
               Production full-stack applications, live Vercel deployments, and GitHub repositories built with React, Next.js, TypeScript, Node.js, and MongoDB/Prisma.
             </p>
           </div>
@@ -339,8 +342,8 @@ export const ProjectsSection: React.FC = () => {
                   }}
                   className={`relative px-3.5 py-2 border uppercase tracking-wider transition-colors ${
                     isActive
-                      ? 'border-red-primary text-white font-bold shadow-[0_0_15px_rgba(229,9,20,0.35)]'
-                      : 'bg-[#0D0D10] border-white/10 text-zinc-400 hover:text-white hover:border-red-primary/60'
+                      ? 'border-red-primary text-bone font-bold shadow-[0_0_15px_rgba(200,30,43,0.35)]'
+                      : 'bg-surface border-bone/10 text-stone hover:text-bone hover:border-red-primary/60'
                   }`}
                 >
                   {isActive && (

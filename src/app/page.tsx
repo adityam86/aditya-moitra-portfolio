@@ -42,14 +42,14 @@ export default function Home() {
   return (
     <SoundProvider>
       <SmoothScroll>
-        <div className="relative min-h-screen bg-[#070707] text-white custom-cursor-active overflow-x-hidden selection:bg-red-primary selection:text-white">
+        <div className="relative min-h-screen bg-background text-bone custom-cursor-active overflow-x-hidden selection:bg-red-primary selection:text-bone">
           {/* 1. 3D Red Particle Tunnel Opening Sequence */}
           <LoadingScreen onComplete={() => setLoadingComplete(true)} />
 
           {/* 2. Sleek Contextual Magnetic Cursor */}
           <CustomCursor />
 
-          {/* 3. Editorial Navigation Crimson Scan Micro-Transition */}
+          {/* 3. Editorial Navigation Vermilion Scan Micro-Transition */}
           <AnimatePresence>
             {wipeActive && (
               <motion.div
@@ -58,7 +58,7 @@ export default function Home() {
                 animate={{ scaleX: 1, opacity: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="fixed top-0 left-0 right-0 h-[3px] bg-red-primary origin-left z-50 pointer-events-none shadow-[0_0_24px_rgba(229,9,20,0.9)]"
+                className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-primary via-champagne to-red-primary origin-left z-50 pointer-events-none shadow-[0_0_24px_rgba(200,30,43,0.9)]"
               />
             )}
           </AnimatePresence>

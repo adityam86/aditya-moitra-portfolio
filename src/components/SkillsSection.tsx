@@ -53,16 +53,16 @@ export const SkillsSection: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="relative py-28 sm:py-36 bg-[#0B0B0D] border-t border-white/10">
+    <section id="skills" className="relative py-28 sm:py-36 bg-surface-alt border-t border-bone/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Marker */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-bone/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-stone">
           <div className="flex items-center gap-3">
-            <span className="px-2 py-0.5 bg-red-primary text-white font-bold">04</span>
-            <span className="text-white font-bold tracking-wider">CAPABILITIES // SKILL MATRIX</span>
+            <span className="px-2 py-0.5 bg-red-primary text-bone font-bold">04</span>
+            <span className="text-bone font-bold tracking-wider">CAPABILITIES // SKILL MATRIX</span>
           </div>
-          <div>[ 5 CORE DISCIPLINES ]</div>
+          <div className="text-champagne/80">[ 5 CORE DISCIPLINES ]</div>
         </div>
 
         {/* Section Headline */}
@@ -72,11 +72,14 @@ export const SkillsSection: React.FC = () => {
             whileInView={{ y: '0%', opacity: 1 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]"
+            className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-bone leading-[0.95]"
           >
-            TECHNICAL &amp; <span className="text-red-primary">CREATIVE SKILLS.</span>
+            TECHNICAL &amp;{' '}
+            <span className="font-serif italic text-red-primary font-normal lowercase tracking-normal">
+              creative skills.
+            </span>
           </motion.h2>
-          <p className="mt-4 text-zinc-400 text-sm sm:text-base font-mono max-w-xl">
+          <p className="mt-4 text-stone text-sm sm:text-base font-mono max-w-xl">
             A comprehensive matrix categorized by development standards, design systems, operational IT, and digital creative production.
           </p>
         </div>
@@ -92,26 +95,26 @@ export const SkillsSection: React.FC = () => {
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               className={idx === 0 ? 'md:col-span-2 lg:col-span-1' : ''}
             >
-              <SpotlightCard className="h-full bg-[#070707] p-6 sm:p-8 border border-white/10 hover:border-red-primary transition-all duration-300 flex flex-col justify-between group">
+              <SpotlightCard className="h-full bg-surface p-6 sm:p-8 border border-bone/10 hover:border-red-primary transition-all duration-300 flex flex-col justify-between group">
                 <div>
                   {/* Header */}
-                  <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+                  <div className="flex items-center justify-between pb-4 border-b border-bone/10 mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-zinc-900 border border-white/10 text-red-primary">
+                      <div className="p-2 bg-background border border-bone/10 text-red-primary">
                         {categoryIcons[cat.category]}
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
+                        <span className="text-[10px] font-mono text-champagne uppercase tracking-widest block">
                           CATEGORY 0{idx + 1}
                         </span>
-                        <h3 className="text-lg font-bold text-white uppercase tracking-wider group-hover:text-red-primary transition-colors">
+                        <h3 className="text-lg font-bold text-bone uppercase tracking-wider group-hover:text-red-primary transition-colors">
                           {cat.category}
                         </h3>
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-xs text-zinc-400 font-sans mb-6">
+                  <p className="text-xs text-stone font-sans mb-6">
                     {cat.description}
                   </p>
 
@@ -120,7 +123,7 @@ export const SkillsSection: React.FC = () => {
                     {cat.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-3 py-1.5 bg-[#121214] border border-white/10 text-xs font-mono text-zinc-200 hover:text-white hover:border-red-primary transition-colors"
+                        className="px-3 py-1.5 bg-background border border-bone/10 text-xs font-mono text-bone/85 hover:text-bone hover:border-red-primary transition-colors"
                       >
                         {skill}
                       </span>
@@ -129,7 +132,7 @@ export const SkillsSection: React.FC = () => {
                 </div>
 
                 {/* Bottom Stamp */}
-                <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+                <div className="mt-8 pt-4 border-t border-bone/5 flex items-center justify-between text-[10px] font-mono text-stone uppercase tracking-widest">
                   <span>{cat.skills.length} VERIFIED SKILLS</span>
                   <span className="text-red-primary font-bold">&rarr;</span>
                 </div>
@@ -144,18 +147,18 @@ export const SkillsSection: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.4 }}
           >
-            <SpotlightCard className="h-full bg-[#070707] p-6 sm:p-8 border border-white/10 hover:border-red-primary transition-all duration-300 flex flex-col justify-between group">
+            <SpotlightCard className="h-full bg-surface p-6 sm:p-8 border border-bone/10 hover:border-red-primary transition-all duration-300 flex flex-col justify-between group">
               <div>
-                <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+                <div className="flex items-center justify-between pb-4 border-b border-bone/10 mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-zinc-900 border border-white/10 text-red-primary">
+                    <div className="p-2 bg-background border border-bone/10 text-red-primary">
                       <Users className="w-5 h-5 text-red-primary" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest block">
+                      <span className="text-[10px] font-mono text-champagne uppercase tracking-widest block">
                         SUPPLEMENTAL
                       </span>
-                      <h3 className="text-lg font-bold text-white uppercase tracking-wider group-hover:text-red-primary transition-colors">
+                      <h3 className="text-lg font-bold text-bone uppercase tracking-wider group-hover:text-red-primary transition-colors">
                         Soft Skills &amp; Languages
                       </h3>
                     </div>
@@ -170,7 +173,7 @@ export const SkillsSection: React.FC = () => {
                     {SOFT_SKILLS.map((item) => (
                       <span
                         key={item}
-                        className="px-2.5 py-1 bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-300"
+                        className="px-2.5 py-1 bg-background border border-bone/10 text-xs font-mono text-bone/85"
                       >
                         {item}
                       </span>
@@ -184,16 +187,16 @@ export const SkillsSection: React.FC = () => {
                   </span>
                   <div className="space-y-1.5 font-mono text-xs">
                     {SPOKEN_LANGUAGES.map((lang) => (
-                      <div key={lang.language} className="flex items-center justify-between text-zinc-400">
-                        <span className="text-white font-bold">{lang.language}</span>
-                        <span className="text-[11px] text-zinc-500">{lang.level}</span>
+                      <div key={lang.language} className="flex items-center justify-between text-stone">
+                        <span className="text-bone font-bold">{lang.language}</span>
+                        <span className="text-[11px] text-stone">{lang.level}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-white/5 text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+              <div className="mt-8 pt-4 border-t border-bone/5 text-[10px] font-mono text-stone uppercase tracking-widest">
                 COMMUNICATION &bull; LEADERSHIP &bull; COLLABORATION
               </div>
             </SpotlightCard>
@@ -201,18 +204,21 @@ export const SkillsSection: React.FC = () => {
         </div>
 
         {/* Digital Marketing & Creative Deliverables Showcase */}
-        <div className="mt-16 pt-12 border-t border-white/10">
+        <div className="mt-16 pt-12 border-t border-bone/10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-red-primary mb-2">
                 <span className="w-2 h-2 bg-red-primary inline-block" />
                 CREATIVE &amp; DIGITAL MARKETING IN PRACTICE
               </div>
-              <h3 className="text-2xl sm:text-4xl font-display font-normal uppercase tracking-wide text-white">
-                CREATIVE &amp; CAMPAIGN <span className="text-red-primary">DELIVERABLES.</span>
+              <h3 className="text-2xl sm:text-4xl font-display font-normal uppercase tracking-wide text-bone">
+                CREATIVE &amp; CAMPAIGN{' '}
+                <span className="font-serif italic text-red-primary font-normal lowercase tracking-normal">
+                  deliverables.
+                </span>
               </h3>
             </div>
-            <span className="text-xs font-mono text-zinc-500 uppercase">
+            <span className="text-xs font-mono text-champagne/80 uppercase">
               VERIFIED TRIPMOZY &amp; VISUAL WORKFLOWS
             </span>
           </div>
@@ -226,31 +232,31 @@ export const SkillsSection: React.FC = () => {
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
               >
-                <SpotlightCard className="h-full bg-[#070707] p-6 border border-white/10 hover:border-red-primary transition-colors flex flex-col justify-between group">
+                <SpotlightCard className="h-full bg-surface p-6 border border-bone/10 hover:border-red-primary transition-colors flex flex-col justify-between group">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="font-mono text-[10px] text-red-primary font-bold tracking-widest">
+                      <span className="font-mono text-[10px] text-champagne font-bold tracking-widest">
                         [ {item.code} ]
                       </span>
-                      <div className="p-1.5 bg-zinc-900 border border-white/10">
+                      <div className="p-1.5 bg-background border border-bone/10">
                         {item.icon}
                       </div>
                     </div>
-                    <div className="text-[11px] font-mono text-zinc-500 uppercase mb-1">
+                    <div className="text-[11px] font-mono text-stone uppercase mb-1">
                       {item.context}
                     </div>
-                    <h4 className="text-base font-bold text-white uppercase tracking-wide mb-2 group-hover:text-red-primary transition-colors">
+                    <h4 className="text-base font-bold text-bone uppercase tracking-wide mb-2 group-hover:text-red-primary transition-colors">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-sans mb-4">
+                    <p className="text-xs text-stone leading-relaxed font-sans mb-4">
                       {item.summary}
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5 font-mono">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-bone/5 font-mono">
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 bg-zinc-900 border border-white/10 text-[10px] text-zinc-300"
+                        className="px-2 py-0.5 bg-background border border-bone/10 text-[10px] text-bone/80"
                       >
                         {tag}
                       </span>

@@ -95,38 +95,40 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative py-28 sm:py-36 bg-[#070707] text-white border-t border-white/10 overflow-hidden">
+    <section id="contact" className="relative py-28 sm:py-36 bg-background text-bone border-t border-bone/10 overflow-hidden">
       {/* Background Subtle Accent Gradients */}
-      <div className="absolute top-1/2 -right-48 w-96 h-96 bg-red-600/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 -left-48 w-96 h-96 bg-red-950/20 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/2 -right-48 w-96 h-96 bg-red-primary/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 -left-48 w-96 h-96 bg-red-900/15 rounded-full blur-[150px] pointer-events-none" />
 
       {/* Large Watermark in background */}
-      <div className="absolute left-4 bottom-8 font-display text-[15vw] font-black text-white/[0.015] select-none pointer-events-none uppercase tracking-tighter leading-none">
+      <div className="absolute left-4 bottom-8 font-display text-[15vw] font-black text-bone/[0.015] select-none pointer-events-none uppercase tracking-tighter leading-none">
         CONNECT
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Marker */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-bone/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-stone">
           <div className="flex items-center gap-3">
-            <span className="px-2 py-0.5 bg-red-primary text-white font-bold">07</span>
-            <span className="text-white font-bold tracking-wider">CONTACT // GET IN TOUCH</span>
+            <span className="px-2 py-0.5 bg-red-primary text-bone font-bold">07</span>
+            <span className="text-bone font-bold tracking-wider">CONTACT // GET IN TOUCH</span>
           </div>
-          <div>[ DIRECT CHANNELS ]</div>
+          <div className="text-champagne/80">[ DIRECT CHANNELS ]</div>
         </div>
 
         {/* Dominant Editorial Call to Action Header */}
         <div className="mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
-              <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-normal tracking-wide uppercase leading-[0.9] text-white">
+              <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-normal tracking-wide uppercase leading-[0.9] text-bone">
                 LET&apos;S WORK <br />
-                <span className="text-red-primary">TOGETHER.</span>
+                <span className="font-serif italic text-red-primary font-normal lowercase tracking-normal">
+                  together.
+                </span>
               </h2>
             </div>
             <div className="lg:col-span-4 lg:pb-2 space-y-4">
-              <p className="text-zinc-400 font-sans text-base sm:text-lg leading-relaxed">
+              <p className="text-stone font-sans text-base sm:text-lg leading-relaxed">
                 Whether you have an upcoming project, open role in web development, or a creative digital marketing venture, I am ready to collaborate.
               </p>
               <a
@@ -153,19 +155,19 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Identity Card */}
-            <div className="p-6 sm:p-8 bg-[#0D0D10] border border-white/10 relative">
+            <div className="p-6 sm:p-8 bg-surface border border-bone/10 relative">
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 bg-red-primary flex items-center justify-center font-display font-black text-white text-2xl tracking-wider shrink-0">
+                <div className="w-14 h-14 bg-red-primary flex items-center justify-center font-display font-black text-bone text-2xl tracking-wider shrink-0">
                   AM
                 </div>
                 <div>
-                  <h3 className="text-2xl font-display font-normal uppercase text-white tracking-wide">
+                  <h3 className="text-2xl font-display font-normal uppercase text-bone tracking-wide">
                     {PERSONAL_INFO.name}
                   </h3>
                   <p className="text-xs font-mono text-red-primary uppercase">
                     Developer &bull; Creator &bull; Tech Enthusiast
                   </p>
-                  <p className="text-xs font-mono text-zinc-400 flex items-center gap-1.5 mt-1">
+                  <p className="text-xs font-mono text-stone flex items-center gap-1.5 mt-1">
                     <MapPin className="w-3.5 h-3.5 text-red-primary" />
                     {PERSONAL_INFO.location}
                   </p>
@@ -173,19 +175,19 @@ export const ContactSection: React.FC = () => {
               </div>
 
               {/* Direct Action Channels */}
-              <div className="space-y-3 pt-6 border-t border-white/10">
+              <div className="space-y-3 pt-6 border-t border-bone/10">
                 {/* Email */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
+                <div className="p-4 bg-background/80 border border-bone/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 bg-red-primary/10 border border-red-primary/20 flex items-center justify-center text-red-primary shrink-0">
                       <Mail className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Direct Email</div>
+                      <div className="text-[10px] font-mono text-stone uppercase tracking-wider">Direct Email</div>
                       <a
                         href={`mailto:${PERSONAL_INFO.email}`}
                         data-cursor="EMAIL"
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-primary transition-colors break-all"
+                        className="text-xs sm:text-sm font-mono text-bone hover:text-red-primary transition-colors break-all"
                       >
                         {PERSONAL_INFO.email}
                       </a>
@@ -194,7 +196,7 @@ export const ContactSection: React.FC = () => {
                   <button
                     onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
                     data-cursor="COPY"
-                    className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
+                    className="p-2 text-stone hover:text-bone transition-colors shrink-0"
                     title="Copy Email"
                     aria-label="Copy Email"
                   >
@@ -203,17 +205,17 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 {/* Phone & WhatsApp */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
+                <div className="p-4 bg-background/80 border border-bone/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 bg-red-primary/10 border border-red-primary/20 flex items-center justify-center text-red-primary shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Phone &bull; WhatsApp</div>
+                      <div className="text-[10px] font-mono text-stone uppercase tracking-wider">Phone &bull; WhatsApp</div>
                       <a
                         href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
                         data-cursor="CALL"
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-primary transition-colors"
+                        className="text-xs sm:text-sm font-mono text-bone hover:text-red-primary transition-colors"
                       >
                         {PERSONAL_INFO.phone}
                       </a>
@@ -233,7 +235,7 @@ export const ContactSection: React.FC = () => {
                     <button
                       onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
                       data-cursor="COPY"
-                      className="p-2 text-zinc-400 hover:text-white transition-colors"
+                      className="p-2 text-stone hover:text-bone transition-colors"
                       title="Copy Phone"
                       aria-label="Copy Phone"
                     >
@@ -243,19 +245,19 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 {/* GitHub */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
+                <div className="p-4 bg-background/80 border border-bone/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 bg-red-primary/10 border border-red-primary/20 flex items-center justify-center text-red-primary shrink-0">
                       <Github className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">GitHub Repositories</div>
+                      <div className="text-[10px] font-mono text-stone uppercase tracking-wider">GitHub Repositories</div>
                       <a
                         href={PERSONAL_INFO.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         data-cursor="GITHUB"
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-primary transition-colors break-all"
+                        className="text-xs sm:text-sm font-mono text-bone hover:text-red-primary transition-colors break-all"
                       >
                         github.com/adityam86
                       </a>
@@ -266,7 +268,7 @@ export const ContactSection: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="GITHUB"
-                    className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
+                    className="p-2 text-stone hover:text-bone transition-colors shrink-0"
                     aria-label="Open GitHub Profile"
                   >
                     <ArrowUpRight className="w-4 h-4 text-red-primary" />
@@ -274,19 +276,19 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 {/* LinkedIn */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
+                <div className="p-4 bg-background/80 border border-bone/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 bg-red-primary/10 border border-red-primary/20 flex items-center justify-center text-red-primary shrink-0">
                       <Linkedin className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">LinkedIn Profile</div>
+                      <div className="text-[10px] font-mono text-stone uppercase tracking-wider">LinkedIn Profile</div>
                       <a
                         href={PERSONAL_INFO.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
                         data-cursor="LINKEDIN"
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-primary transition-colors break-all"
+                        className="text-xs sm:text-sm font-mono text-bone hover:text-red-primary transition-colors break-all"
                       >
                         linkedin.com/in/aditya-moitra
                       </a>
@@ -297,7 +299,7 @@ export const ContactSection: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="LINKEDIN"
-                    className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
+                    className="p-2 text-stone hover:text-bone transition-colors shrink-0"
                     aria-label="Open LinkedIn Profile"
                   >
                     <ArrowUpRight className="w-4 h-4 text-red-primary" />
@@ -306,12 +308,12 @@ export const ContactSection: React.FC = () => {
               </div>
 
               {/* Resume Download Banner */}
-              <div className="mt-6 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-6 pt-6 border-t border-bone/10 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="text-xs font-display font-bold uppercase tracking-wider text-white">
+                  <div className="text-xs font-display font-bold uppercase tracking-wider text-bone">
                     Verified Curriculum Vitae
                   </div>
-                  <div className="text-[11px] font-mono text-zinc-500">
+                  <div className="text-[11px] font-mono text-stone">
                     PDF Document &bull; 30.9 KB
                   </div>
                 </div>
@@ -324,7 +326,7 @@ export const ContactSection: React.FC = () => {
                       playClick();
                       window.dispatchEvent(new CustomEvent('portfolio:open-resume'));
                     }}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 bg-zinc-900 hover:border-red-primary text-zinc-200 hover:text-white border border-white/15 font-mono text-xs uppercase font-bold tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 bg-background hover:border-red-primary text-bone/85 hover:text-bone border border-bone/15 font-mono text-xs uppercase font-bold tracking-wider transition-colors"
                   >
                     <FileText className="w-3.5 h-3.5 text-red-primary" />
                     <span>PREVIEW</span>
@@ -345,9 +347,9 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Availability status */}
-            <div className="p-4 bg-[#0A0A0C] border border-white/10 flex items-center gap-3">
+            <div className="p-4 bg-surface border border-bone/10 flex items-center gap-3">
               <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shrink-0" />
-              <span className="text-xs font-mono uppercase text-zinc-300">
+              <span className="text-xs font-mono uppercase text-champagne">
                 STATUS: AVAILABLE FOR NEW FULL-TIME &amp; CONTRACT OPPORTUNITIES
               </span>
             </div>
@@ -356,12 +358,12 @@ export const ContactSection: React.FC = () => {
 
           {/* Right Column: Contact Form with Server API + Honest Fallback */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-10 bg-[#0D0D10] border border-white/10">
+            <div className="p-6 sm:p-10 bg-surface border border-bone/10">
               <div className="mb-6">
-                <h3 className="text-2xl font-display font-normal uppercase tracking-wide text-white">
+                <h3 className="text-2xl font-display font-normal uppercase tracking-wide text-bone">
                   Send Direct Inquiry
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                <p className="text-xs sm:text-sm text-stone mt-1">
                   Messages submit via <code className="text-red-primary font-mono">/api/contact</code> when enabled, or prepare a pre-filled draft for email and WhatsApp.
                 </p>
               </div>
@@ -447,7 +449,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono uppercase text-zinc-400 mb-2">
+                      <label className="block text-xs font-mono uppercase text-stone mb-2">
                         Your Name *
                       </label>
                       <input
@@ -456,12 +458,12 @@ export const ContactSection: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="John Doe"
-                        className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-primary transition-colors"
+                        className="w-full px-4 py-3 bg-background/80 border border-bone/10 text-bone placeholder-stone/60 text-sm focus:outline-none focus:border-red-primary transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono uppercase text-zinc-400 mb-2">
+                      <label className="block text-xs font-mono uppercase text-stone mb-2">
                         Email Address *
                       </label>
                       <input
@@ -470,13 +472,13 @@ export const ContactSection: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="john@example.com"
-                        className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-primary transition-colors"
+                        className="w-full px-4 py-3 bg-background/80 border border-bone/10 text-bone placeholder-stone/60 text-sm focus:outline-none focus:border-red-primary transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase text-zinc-400 mb-2">
+                    <label className="block text-xs font-mono uppercase text-stone mb-2">
                       Subject
                     </label>
                     <input
@@ -484,12 +486,12 @@ export const ContactSection: React.FC = () => {
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="Opportunity / Collaboration / Project Inquiry"
-                      className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-primary transition-colors"
+                      className="w-full px-4 py-3 bg-background/80 border border-bone/10 text-bone placeholder-stone/60 text-sm focus:outline-none focus:border-red-primary transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase text-zinc-400 mb-2">
+                    <label className="block text-xs font-mono uppercase text-stone mb-2">
                       Message *
                     </label>
                     <textarea
@@ -498,7 +500,7 @@ export const ContactSection: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell me about your project, timeline, or open role..."
-                      className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-primary transition-colors resize-none"
+                      className="w-full px-4 py-3 bg-background/80 border border-bone/10 text-bone placeholder-stone/60 text-sm focus:outline-none focus:border-red-primary transition-colors resize-none"
                     />
                   </div>
 

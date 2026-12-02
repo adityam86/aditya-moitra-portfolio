@@ -60,9 +60,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-[#070707]"
+      className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-background"
     >
-      {/* Subtle Red Ambient Backlight behind portrait */}
+      {/* Subtle Vermilion Ambient Backlight behind portrait */}
       <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-red-primary/10 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Subtle Hairline Grid */}
@@ -75,17 +75,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
           initial={{ opacity: 0, y: -10 }}
           animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-10 text-xs font-mono uppercase tracking-widest text-zinc-400"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-bone/10 pb-4 mb-10 text-xs font-mono uppercase tracking-widest text-stone"
         >
           <div className="flex items-center gap-3">
-            <span className="px-2 py-0.5 bg-red-primary text-white font-bold">01</span>
-            <span className="text-white font-bold tracking-wider">INDEX // PORTFOLIO 2026</span>
+            <span className="px-2 py-0.5 bg-red-primary text-bone font-bold">01</span>
+            <span className="text-bone font-bold tracking-wider">INDEX // PORTFOLIO 2026</span>
           </div>
-          <div className="flex items-center gap-2 text-zinc-500">
+          <div className="flex items-center gap-2 text-stone">
             <MapPin className="w-3.5 h-3.5 text-red-primary" />
             <span>{PERSONAL_INFO.location}</span>
             <span className="text-zinc-700">&bull;</span>
-            <span className="text-emerald-400">AVAILABLE FOR ROLES</span>
+            <span className="text-champagne">AVAILABLE FOR ROLES</span>
           </div>
         </motion.div>
 
@@ -111,7 +111,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
             </div>
 
             {/* Giant Masked Editorial Name */}
-            <h1 className="text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-display font-normal uppercase tracking-wide text-white leading-[0.92]">
+            <h1 className="text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-display font-normal uppercase tracking-wide text-bone leading-[0.92]">
               <span className="block overflow-hidden">
                 <motion.span
                   className="block"
@@ -124,7 +124,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
               </span>
               <span className="block overflow-hidden">
                 <motion.span
-                  className="block text-zinc-500 hover:text-white transition-colors duration-300"
+                  className="block text-stone hover:text-bone transition-colors duration-300"
                   initial={{ y: '105%' }}
                   animate={reveal ? { y: '0%' } : { y: '105%' }}
                   transition={{ duration: 0.78, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
@@ -141,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
               transition={{ duration: 0.55, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="mt-5 flex items-center gap-3 min-h-[30px] font-mono text-xs sm:text-sm uppercase tracking-widest"
             >
-              <span className="px-2 py-0.5 bg-zinc-900 border border-white/10 text-zinc-400 shrink-0">
+              <span className="px-2 py-0.5 bg-surface border border-bone/10 text-stone shrink-0">
                 ROLE //
               </span>
               <div className="relative overflow-hidden">
@@ -165,7 +165,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
               initial={{ opacity: 0, y: 16 }}
               animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.6, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-relaxed max-w-xl border-l-2 border-red-primary pl-4"
+              className="mt-5 text-base sm:text-lg md:text-xl text-bone/85 font-normal leading-relaxed max-w-xl border-l-2 border-red-primary pl-4"
             >
               &ldquo;{PERSONAL_INFO.tagline}&rdquo;
             </motion.p>
@@ -175,19 +175,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
               initial={{ opacity: 0, y: 16 }}
               animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-3 gap-2 sm:gap-4 my-8 max-w-lg border-y border-white/10 py-4 font-mono"
+              className="grid grid-cols-3 gap-2 sm:gap-4 my-8 max-w-lg border-y border-bone/10 py-4 font-mono"
             >
               <div>
-                <div className="text-lg sm:text-2xl font-black text-white">08</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-wider sm:tracking-widest">Projects</div>
+                <div className="text-lg sm:text-2xl font-black text-bone">08</div>
+                <div className="text-[10px] text-stone uppercase tracking-wider sm:tracking-widest">Projects</div>
               </div>
-              <div className="border-x border-white/10 px-2 sm:px-4">
+              <div className="border-x border-bone/10 px-2 sm:px-4">
                 <div className="text-lg sm:text-2xl font-black text-red-primary">BCA</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-wider sm:tracking-widest">Graduate</div>
+                <div className="text-[10px] text-stone uppercase tracking-wider sm:tracking-widest">Graduate</div>
               </div>
               <div>
-                <div className="text-lg sm:text-2xl font-black text-white">ACTIVE</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-wider sm:tracking-widest">TripMozy</div>
+                <div className="text-lg sm:text-2xl font-black text-champagne">ACTIVE</div>
+                <div className="text-[10px] text-stone uppercase tracking-wider sm:tracking-widest">TripMozy</div>
               </div>
             </motion.div>
 
@@ -203,7 +203,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
                 data-cursor="PROJECTS"
                 onMouseEnter={playHover}
                 onClick={playClick}
-                className="inline-flex items-center gap-2 px-7 py-4 bg-red-primary hover:bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(229,9,20,0.4)] hover:scale-105 active:scale-95 group"
+                className="inline-flex items-center gap-2 px-7 py-4 bg-red-primary hover:bg-red-accent text-white font-mono font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(200,30,43,0.38)] hover:scale-105 active:scale-95 group"
               >
                 <span>VIEW MY WORK</span>
                 <ArrowDown className="w-4 h-4 text-white group-hover:translate-y-1 transition-transform" />
@@ -214,10 +214,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
                 data-cursor="CONTACT"
                 onMouseEnter={playHover}
                 onClick={playClick}
-                className="inline-flex items-center gap-2 px-7 py-4 bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 hover:border-red-primary transition-all duration-200 hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-7 py-4 bg-surface hover:bg-surface-elevated text-bone font-mono font-bold text-xs uppercase tracking-wider border border-bone/15 hover:border-red-primary transition-all duration-200 hover:scale-105 active:scale-95"
               >
                 <span>CONTACT ME</span>
-                <ArrowUpRight className="w-4 h-4 text-zinc-400" />
+                <ArrowUpRight className="w-4 h-4 text-stone" />
               </a>
 
               <button
@@ -228,7 +228,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
                   playClick();
                   window.dispatchEvent(new CustomEvent('portfolio:open-resume'));
                 }}
-                className="inline-flex items-center gap-2 px-5 py-4 bg-black hover:border-red-primary text-zinc-300 hover:text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-4 bg-background hover:border-red-primary text-bone/80 hover:text-bone font-mono font-bold text-xs uppercase tracking-wider border border-bone/15 transition-colors"
               >
                 <FileText className="w-3.5 h-3.5 text-red-primary" />
                 <span>PREVIEW CV</span>
@@ -240,7 +240,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
                 data-cursor="PDF"
                 onMouseEnter={playHover}
                 onClick={playClick}
-                className="inline-flex items-center gap-2 px-4 py-4 text-zinc-400 hover:text-white font-mono text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-4 text-stone hover:text-bone font-mono text-xs uppercase tracking-wider transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-red-primary" />
                 <span>PDF</span>
@@ -262,16 +262,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
               style={{ rotateX, rotateY }}
               onMouseMove={handlePortraitMouseMove}
               onMouseLeave={handlePortraitMouseLeave}
-              className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] bg-zinc-950 border border-white/15 p-3 group transition-colors hover:border-red-primary/60"
+              className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] bg-surface border border-bone/15 p-3 group transition-colors hover:border-red-primary/60"
             >
-              {/* Corner Red Accent Marks */}
+              {/* Corner Vermilion Accent Marks */}
               <div className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-red-primary z-20" />
               <div className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-red-primary z-20" />
               <div className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-red-primary z-20" />
               <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-red-primary z-20" />
 
               {/* Image Frame */}
-              <div className="relative w-full h-full overflow-hidden bg-zinc-900">
+              <div className="relative w-full h-full overflow-hidden bg-surface-alt">
                 <Image
                   src={PERSONAL_INFO.portraitPath}
                   alt="Aditya Moitra"
@@ -289,19 +289,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
                     background: useTransform(
                       [glareX, glareY],
                       ([x, y]) =>
-                        `radial-gradient(280px circle at ${x}% ${y}%, rgba(229, 9, 20, 0.16), transparent 65%)`
+                        `radial-gradient(280px circle at ${x}% ${y}%, rgba(200, 30, 43, 0.16), transparent 65%)`
                     ),
                   }}
                 />
 
                 {/* Bottom Plaque */}
-                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent z-10">
+                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-background via-background/85 to-transparent z-10">
                   <div className="flex items-center justify-between text-xs font-mono">
                     <div>
-                      <span className="text-white font-bold block">ADITYA MOITRA</span>
-                      <span className="text-zinc-400 text-[10px]">CREATIVE TECHNOLOGIST</span>
+                      <span className="text-bone font-bold block">ADITYA MOITRA</span>
+                      <span className="font-serif italic text-champagne text-sm leading-none">Creative Technologist</span>
                     </div>
-                    <div className="px-2 py-0.5 bg-red-primary text-white text-[10px] font-bold">
+                    <div className="px-2 py-0.5 bg-red-primary text-bone text-[10px] font-bold">
                       2026
                     </div>
                   </div>
@@ -309,9 +309,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
               </div>
 
               {/* Caption stamp */}
-              <div className="mt-3 flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+              <div className="mt-3 flex items-center justify-between text-[10px] font-mono text-stone uppercase tracking-widest">
                 <span>FIG 01. AUTHENTIC IDENTITY</span>
-                <span className="text-red-primary">&bull; VERIFIED</span>
+                <span className="text-champagne">&bull; VERIFIED</span>
               </div>
             </motion.div>
           </div>

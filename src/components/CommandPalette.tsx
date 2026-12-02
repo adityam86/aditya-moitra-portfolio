@@ -263,10 +263,10 @@ export const CommandPalette: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Quick Command Palette"
-          className="relative z-10 w-full max-w-xl bg-[#0B0B0E] border border-white/20 shadow-[0_20px_70px_rgba(0,0,0,0.9)] overflow-hidden"
+          className="relative z-10 w-full max-w-xl bg-surface-alt border border-bone/20 shadow-[0_20px_70px_rgba(0,0,0,0.9)] overflow-hidden"
         >
           {/* Search Input Header */}
-          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10 bg-zinc-950">
+          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-bone/10 bg-surface">
             <Search className="w-4 h-4 text-red-primary shrink-0" />
             <input
               type="text"
@@ -275,11 +275,11 @@ export const CommandPalette: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
               placeholder="Jump to section, project, CV preview, or quick action..."
-              className="flex-1 bg-transparent text-sm font-mono text-white placeholder-zinc-500 focus:outline-none"
+              className="flex-1 bg-transparent text-sm font-mono text-bone placeholder-stone focus:outline-none"
             />
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1 text-zinc-400 hover:text-white"
+              className="p-1 text-stone hover:text-bone"
               aria-label="Close command palette"
             >
               <X className="w-4 h-4" />
@@ -289,7 +289,7 @@ export const CommandPalette: React.FC = () => {
           {/* Command List */}
           <div className="max-h-[60vh] overflow-y-auto p-2 space-y-1">
             {filtered.length === 0 ? (
-              <div className="py-10 text-center text-xs font-mono text-zinc-500">
+              <div className="py-10 text-center text-xs font-mono text-stone">
                 No matching sections, projects, or actions found for &ldquo;{query}&rdquo;.
               </div>
             ) : (
@@ -308,12 +308,12 @@ export const CommandPalette: React.FC = () => {
                     }}
                     className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors border ${
                       isSelected
-                        ? 'bg-red-primary/15 border-red-primary text-white'
-                        : 'border-transparent text-zinc-300 hover:bg-white/5'
+                        ? 'bg-red-primary/15 border-red-primary text-bone'
+                        : 'border-transparent text-bone/80 hover:bg-bone/5'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="p-1.5 bg-zinc-900 border border-white/10 shrink-0">
+                      <div className="p-1.5 bg-background border border-bone/10 shrink-0">
                         {item.icon}
                       </div>
                       <div className="min-w-0">

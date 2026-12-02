@@ -94,7 +94,7 @@ export const CustomCursor: React.FC = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.7, opacity: 0 }}
               transition={{ duration: 0.14 }}
-              className="px-2.5 py-1 bg-red-primary text-white font-mono font-bold text-[10px] tracking-widest uppercase shadow-[0_0_20px_rgba(229,9,20,0.7)] border border-white/25 whitespace-nowrap"
+              className="px-2.5 py-1 bg-red-primary text-bone font-mono font-bold text-[10px] tracking-widest uppercase shadow-[0_0_20px_rgba(200,30,43,0.65)] border border-champagne/40 whitespace-nowrap"
             >
               {cursorLabel} &rarr;
             </motion.div>
@@ -104,9 +104,9 @@ export const CustomCursor: React.FC = () => {
               animate={{
                 width: isHovered ? 44 : 26,
                 height: isHovered ? 44 : 26,
-                backgroundColor: isHovered ? 'rgba(229, 9, 20, 0.14)' : 'transparent',
-                borderColor: isHovered ? '#E50914' : 'rgba(255, 255, 255, 0.35)',
-                boxShadow: isHovered ? '0 0 16px rgba(229, 9, 20, 0.45)' : 'none',
+                backgroundColor: isHovered ? 'rgba(200, 30, 43, 0.14)' : 'transparent',
+                borderColor: isHovered ? '#C81E2B' : 'rgba(236, 232, 225, 0.32)',
+                boxShadow: isHovered ? '0 0 16px rgba(200, 30, 43, 0.42)' : 'none',
               }}
               transition={{ duration: 0.16 }}
               className="rounded-full border"
@@ -117,7 +117,7 @@ export const CustomCursor: React.FC = () => {
 
       {/* Inner Pinpoint Red Core Dot (hidden when badge pill is active) */}
       <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-red-primary shadow-[0_0_8px_rgba(229,9,20,1)] pointer-events-none"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-red-primary shadow-[0_0_8px_rgba(200,30,43,1)] pointer-events-none"
         style={{ x: dotSpringX, y: dotSpringY }}
         animate={{
           opacity: cursorLabel ? 0 : 1,

@@ -53,23 +53,23 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 15 }}
           transition={{ duration: 0.25 }}
-          className="relative z-10 w-full max-w-3xl bg-[#0C0C0E] border border-white/20 overflow-hidden shadow-2xl my-8 max-h-[90vh] flex flex-col"
+          className="relative z-10 w-full max-w-3xl bg-surface border border-bone/20 overflow-hidden shadow-2xl my-8 max-h-[90vh] flex flex-col"
         >
           {/* Header */}
-          <div className="p-6 sm:p-8 border-b border-white/10 flex items-start justify-between gap-4 bg-zinc-950">
+          <div className="p-6 sm:p-8 border-b border-bone/10 flex items-start justify-between gap-4 bg-surface-alt">
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-2 font-mono text-xs">
-                <span className="px-2.5 py-0.5 bg-red-primary text-white font-bold">
+                <span className="px-2.5 py-0.5 bg-red-primary text-bone font-bold">
                   PROJECT {project.number}
                 </span>
-                <span className="text-zinc-400 uppercase">
+                <span className="text-stone uppercase">
                   {project.category}
                 </span>
               </div>
-              <h3 className="text-2xl sm:text-4xl font-display font-normal text-white uppercase tracking-wide">
+              <h3 className="text-2xl sm:text-4xl font-display font-normal text-bone uppercase tracking-wide">
                 {project.title}
               </h3>
-              <p className="text-xs sm:text-sm text-red-primary mt-1 font-mono">
+              <p className="text-xs sm:text-sm text-champagne mt-1 font-mono">
                 {project.subtitle}
               </p>
             </div>
@@ -80,7 +80,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 playClick();
                 onClose();
               }}
-              className="p-2 bg-zinc-900 hover:bg-red-primary text-zinc-400 hover:text-white transition-colors border border-white/10 shrink-0"
+              className="p-2 bg-background hover:bg-red-primary text-stone hover:text-white transition-colors border border-bone/15 shrink-0"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -96,7 +96,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 <Layers className="w-4 h-4" />
                 <span>Project Architectural Overview</span>
               </h4>
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-sans">
+              <p className="text-sm sm:text-base text-bone/85 leading-relaxed font-sans">
                 {project.longDescription}
               </p>
             </div>
@@ -111,7 +111,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 {project.features.map((feat, fIdx) => (
                   <li
                     key={fIdx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 bg-zinc-950 p-3 border border-white/10"
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-bone/85 bg-surface-alt p-3 border border-bone/10"
                   >
                     <span className="w-1.5 h-1.5 bg-red-primary shrink-0 mt-2" />
                     <span>{feat}</span>

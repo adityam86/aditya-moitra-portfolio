@@ -141,8 +141,8 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           onClick={toggleMute}
           className={`flex items-center gap-2.5 px-3.5 py-2 editorial-panel border transition-all duration-300 shadow-2xl ${
             !isMuted
-              ? 'bg-red-primary/20 border-red-primary text-white shadow-[0_0_20px_rgba(229,9,20,0.45)]'
-              : 'border-white/10 text-zinc-400 hover:text-white hover:border-red-primary/60'
+              ? 'bg-red-primary/20 border-red-primary text-bone shadow-[0_0_20px_rgba(200,30,43,0.45)]'
+              : 'border-bone/10 text-stone hover:text-bone hover:border-red-primary/60'
           }`}
           aria-label={isMuted ? 'Enable Sound Design' : 'Mute Sound Design'}
           title={isMuted ? 'Sound: Muted (Click to enable)' : 'Sound: Enabled (Click to mute)'}

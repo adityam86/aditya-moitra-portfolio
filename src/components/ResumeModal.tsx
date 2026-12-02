@@ -44,24 +44,24 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.97, y: 12 }}
           transition={{ duration: 0.2 }}
-          className="relative z-10 w-full max-w-4xl bg-[#0B0B0D] border border-white/20 shadow-2xl my-4 max-h-[92vh] flex flex-col"
+          className="relative z-10 w-full max-w-4xl bg-surface-alt border border-bone/20 shadow-2xl my-4 max-h-[92vh] flex flex-col"
           role="dialog"
           aria-modal="true"
           aria-label="Resume Preview"
         >
           {/* Top Toolbar */}
-          <div className="p-4 sm:p-6 border-b border-white/10 bg-zinc-950 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 sm:p-6 border-b border-bone/10 bg-surface flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 bg-red-primary text-white font-mono text-xs font-bold">
+              <span className="px-2.5 py-1 bg-red-primary text-bone font-mono text-xs font-bold">
                 CV // 2026
               </span>
-              <h3 className="text-xl sm:text-2xl font-display font-normal text-white uppercase tracking-wide">
+              <h3 className="text-xl sm:text-2xl font-display font-normal text-bone uppercase tracking-wide">
                 ADITYA MOITRA — CURRICULUM VITAE
               </h3>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-              <div className="flex border border-white/15 bg-black">
+              <div className="flex border border-bone/15 bg-background">
                 <button
                   onClick={() => {
                     playClick();
@@ -70,7 +70,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   className={`px-3 py-1.5 flex items-center gap-1.5 uppercase transition-colors ${
                     viewMode === 'interactive'
                       ? 'bg-red-primary text-white font-bold'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-stone hover:text-bone'
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5" />
@@ -84,7 +84,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   className={`px-3 py-1.5 flex items-center gap-1.5 uppercase transition-colors ${
                     viewMode === 'pdf'
                       ? 'bg-red-primary text-white font-bold'
-                      : 'text-zinc-400 hover:text-white'
+                      : 'text-stone hover:text-bone'
                   }`}
                 >
                   <Eye className="w-3.5 h-3.5" />

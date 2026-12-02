@@ -41,16 +41,16 @@ export const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section ref={sectionRef} id="about" className="relative py-28 sm:py-36 bg-[#0B0B0D] border-t border-white/10">
+    <section ref={sectionRef} id="about" className="relative py-28 sm:py-36 bg-surface-alt border-t border-bone/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Marker */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-bone/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-stone">
           <div className="flex items-center gap-3">
-            <span className="px-2 py-0.5 bg-red-primary text-white font-bold">02</span>
-            <span className="text-white font-bold tracking-wider">ABOUT // PROFESSIONAL DOSSIER</span>
+            <span className="px-2 py-0.5 bg-red-primary text-bone font-bold">02</span>
+            <span className="text-bone font-bold tracking-wider">ABOUT // PROFESSIONAL DOSSIER</span>
           </div>
-          <div>[ BACKGROUND &amp; CAPABILITIES ]</div>
+          <div className="text-champagne/80">[ BACKGROUND &amp; CAPABILITIES ]</div>
         </div>
 
         {/* Headline */}
@@ -60,9 +60,12 @@ export const AboutSection: React.FC = () => {
             whileInView={{ y: '0%', opacity: 1 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]"
+            className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-bone leading-[0.95]"
           >
-            A LITTLE <span className="text-red-primary">ABOUT ME.</span>
+            A LITTLE{' '}
+            <span className="font-serif italic text-red-primary font-normal lowercase tracking-normal">
+              about me.
+            </span>
           </motion.h2>
         </div>
 
@@ -77,7 +80,7 @@ export const AboutSection: React.FC = () => {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex flex-col"
           >
-            <div className="relative w-full aspect-[4/5] bg-zinc-900 border border-white/15 p-2">
+            <div className="relative w-full aspect-[4/5] bg-surface border border-bone/15 p-2">
               <div className="relative w-full h-full overflow-hidden">
                 <motion.div style={{ y: portraitY }} className="relative w-full h-[108%] -top-[4%]">
                   <Image
@@ -89,24 +92,24 @@ export const AboutSection: React.FC = () => {
                   />
                 </motion.div>
               </div>
-              <div className="absolute top-4 left-4 px-3 py-1 bg-black/90 border border-white/20 text-xs font-mono text-white">
+              <div className="absolute top-4 left-4 px-3 py-1 bg-background/90 border border-bone/20 text-xs font-mono text-bone">
                 ADITYA MOITRA // BCA
               </div>
             </div>
 
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-3 gap-2 mt-4 font-mono">
-              <div className="bg-zinc-950 p-4 border border-white/10 text-center">
-                <div className="text-2xl font-black text-white">08</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">Projects</div>
+              <div className="bg-surface p-4 border border-bone/10 text-center">
+                <div className="text-2xl font-black text-bone">08</div>
+                <div className="text-[10px] text-stone uppercase tracking-widest mt-1">Projects</div>
               </div>
-              <div className="bg-zinc-950 p-4 border border-white/10 text-center">
+              <div className="bg-surface p-4 border border-bone/10 text-center">
                 <div className="text-2xl font-black text-red-primary">2025</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">Graduation</div>
+                <div className="text-[10px] text-stone uppercase tracking-widest mt-1">Graduation</div>
               </div>
-              <div className="bg-zinc-950 p-4 border border-white/10 text-center">
-                <div className="text-2xl font-black text-white">100%</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">Dedication</div>
+              <div className="bg-surface p-4 border border-bone/10 text-center">
+                <div className="text-2xl font-black text-champagne">100%</div>
+                <div className="text-[10px] text-stone uppercase tracking-widest mt-1">Dedication</div>
               </div>
             </div>
           </motion.div>
@@ -115,13 +118,13 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col justify-between">
             
             {/* Narrative text */}
-            <div className="space-y-6 text-zinc-300 text-base sm:text-lg md:text-xl leading-relaxed mb-12">
+            <div className="space-y-6 text-bone/85 text-base sm:text-lg md:text-xl leading-relaxed mb-12">
               <motion.p
                 initial={reducedMotion ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55 }}
-                className="text-white font-semibold leading-relaxed"
+                className="text-bone font-semibold leading-relaxed"
               >
                 &ldquo;{PERSONAL_INFO.about.lead}&rdquo;
               </motion.p>
@@ -130,7 +133,7 @@ export const AboutSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55, delay: 0.08 }}
-                className="text-zinc-400"
+                className="text-stone"
               >
                 &ldquo;{PERSONAL_INFO.about.p1}&rdquo;
               </motion.p>
@@ -139,7 +142,7 @@ export const AboutSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55, delay: 0.16 }}
-                className="text-zinc-400"
+                className="text-stone"
               >
                 &ldquo;{PERSONAL_INFO.about.p2}&rdquo;
               </motion.p>
@@ -161,14 +164,14 @@ export const AboutSection: React.FC = () => {
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
                 >
-                  <SpotlightCard className="h-full bg-zinc-950 p-6 border border-white/10 hover:border-red-primary transition-colors duration-200 group">
-                    <div className="text-xs font-mono text-red-primary mb-2">
+                  <SpotlightCard className="h-full bg-surface p-6 border border-bone/10 hover:border-red-primary transition-colors duration-200 group">
+                    <div className="text-xs font-mono text-champagne mb-2">
                       [ {cap.num} ]
                     </div>
-                    <h3 className="text-lg font-bold text-white uppercase tracking-wider mb-2 group-hover:text-red-primary transition-colors">
+                    <h3 className="text-lg font-bold text-bone uppercase tracking-wider mb-2 group-hover:text-red-primary transition-colors">
                       {cap.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                    <p className="text-xs text-stone leading-relaxed font-sans">
                       {cap.desc}
                     </p>
                   </SpotlightCard>

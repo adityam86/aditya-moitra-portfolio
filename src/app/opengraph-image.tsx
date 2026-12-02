@@ -19,10 +19,10 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#070707',
-          color: '#FFFFFF',
+          backgroundColor: '#080809',
+          color: '#ECE8E1',
           padding: '56px 64px',
-          border: '2px solid #27272A',
+          border: '2px solid rgba(236,232,225,0.12)',
           fontFamily: 'sans-serif',
         }}
       >
@@ -32,15 +32,15 @@ export default function OpenGraphImage() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderBottom: '1px solid rgba(255,255,255,0.12)',
+            borderBottom: '1px solid rgba(236,232,225,0.12)',
             paddingBottom: '24px',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div
               style={{
-                backgroundColor: '#E50914',
-                color: '#FFFFFF',
+                backgroundColor: '#C81E2B',
+                color: '#ECE8E1',
                 padding: '8px 16px',
                 fontSize: '20px',
                 fontWeight: 900,
@@ -49,18 +49,18 @@ export default function OpenGraphImage() {
             >
               AM
             </div>
-            <div style={{ fontSize: '20px', letterSpacing: '0.2em', color: '#A1A1AA' }}>
+            <div style={{ fontSize: '20px', letterSpacing: '0.2em', color: '#8E8A84' }}>
               PORTFOLIO / 2026
             </div>
           </div>
-          <div style={{ fontSize: '18px', letterSpacing: '0.18em', color: '#E50914', fontWeight: 700 }}>
+          <div style={{ fontSize: '18px', letterSpacing: '0.18em', color: '#E6C79C', fontWeight: 700 }}>
             WEST BENGAL, INDIA
           </div>
         </div>
 
         {/* Main Center Headline */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ fontSize: '22px', letterSpacing: '0.22em', color: '#E50914', fontWeight: 700 }}>
+          <div style={{ fontSize: '22px', letterSpacing: '0.22em', color: '#C81E2B', fontWeight: 700 }}>
             DIGITAL CREATOR. DEVELOPER. TECHNOLOGY ENTHUSIAST.
           </div>
           <div
@@ -69,12 +69,12 @@ export default function OpenGraphImage() {
               fontWeight: 900,
               letterSpacing: '-0.02em',
               lineHeight: 0.95,
-              color: '#FFFFFF',
+              color: '#ECE8E1',
             }}
           >
             ADITYA MOITRA
           </div>
-          <div style={{ fontSize: '24px', color: '#A1A1AA', maxWidth: '880px', marginTop: '8px' }}>
+          <div style={{ fontSize: '24px', color: '#8E8A84', maxWidth: '880px', marginTop: '8px' }}>
             Full-Stack Web Development &bull; Technical Operations &bull; Digital Marketing
           </div>
         </div>
@@ -85,20 +85,20 @@ export default function OpenGraphImage() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: '1px solid rgba(255,255,255,0.12)',
+            borderTop: '1px solid rgba(236,232,225,0.12)',
             paddingTop: '24px',
             fontSize: '18px',
             letterSpacing: '0.14em',
           }}
         >
-          <div style={{ display: 'flex', gap: '36px', color: '#E4E4E7' }}>
+          <div style={{ display: 'flex', gap: '36px', color: '#ECE8E1' }}>
             <span>08 PROJECTS</span>
-            <span style={{ color: '#E50914' }}>&bull;</span>
+            <span style={{ color: '#C81E2B' }}>&bull;</span>
             <span>06 LIVE DEPLOYMENTS</span>
-            <span style={{ color: '#E50914' }}>&bull;</span>
+            <span style={{ color: '#C81E2B' }}>&bull;</span>
             <span>NEXT.JS / REACT / NODE</span>
           </div>
-          <div style={{ color: '#A1A1AA' }}>aditya-moitra-portfolio.vercel.app</div>
+          <div style={{ color: '#8E8A84' }}>aditya-moitra-portfolio.vercel.app</div>
         </div>
       </div>
     ),
