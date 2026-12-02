@@ -160,7 +160,7 @@ export const PROJECTS: Project[] = [
       "JWT/JOSE HTTP-only cookie authentication with rate limiting",
       "Responsive mobile-first layout deployed live on Vercel"
     ],
-    liveUrl: "https://hill-queen-eco-resort.vercel.app",
+    liveUrl: "https://www.hillqueenecoresorts.com",
     githubUrl: "https://github.com/adityam86/hill-queen-eco-resort",
     imagePath: "/images/projects/hill-queen.jpg",
     accentColor: "#E50914",
@@ -184,7 +184,7 @@ export const PROJECTS: Project[] = [
       "Volunteer onboarding and outreach management workflows",
       "Database-backed admin dashboard with encrypted session security"
     ],
-    liveUrl: "https://animal-ngo-website.vercel.app",
+    liveUrl: "https://www.ayudarindia.com",
     githubUrl: "https://github.com/adityam86/Animal-NGO-Website-",
     imagePath: "/images/projects/ayudar.jpg",
     accentColor: "#E50914",
@@ -261,8 +261,30 @@ export const PROJECTS: Project[] = [
     mockupType: "sports"
   },
   {
-    id: "organiq",
+    id: "shree-vinayak-solar",
     number: "06",
+    title: "SHREE VINAYAK SOLAR",
+    subtitle: "Solar Catalogue & Exhibition Portal — Rajasthan",
+    category: "Client Commercial Website",
+    status: "Project Preview",
+    description: "Multi-page client exhibition and equipment catalogue built for Shree Vinayak Solar featuring TOPCon systems across Tier-1 brands (Luminous, Havells, Eastman, Tata), instant search/filtering, PM Surya Ghar subsidy specs, and WhatsApp enquiry automation.",
+    longDescription: "Shree Vinayak Solar is a zero-dependency client showcase and solar equipment catalogue engineered with pure HTML5, CSS3, and modular Vanilla JavaScript. Covers solar panels, inverters, batteries, and accessories with real-time search/brand filtering, technical spec tables, interactive quantity counters, and validated pre-filled WhatsApp quotation flows.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "SVG Graphics"],
+    features: [
+      "Interactive multi-category catalogue across Panels, Inverters, Batteries & Accessories",
+      "Real-time search, brand filtering, and price/alphabetical sorting",
+      "N-Type TOPCon & Tier-1 brand setup showcase (Luminous, Havells, Eastman, Tata)",
+      "Validated 10-digit Indian mobile WhatsApp quote generation modal",
+      "Zero-dependency offline-capable architecture with modular config"
+    ],
+    imagePath: "/images/projects/shree-vinayak-solar.jpg",
+    accentColor: "#E50914",
+    gradient: "from-red-950/40 via-surface to-background",
+    mockupType: "browser"
+  },
+  {
+    id: "organiq",
+    number: "07",
     title: "ORGANIQ",
     subtitle: "Modern Organic Lifestyle Web App",
     category: "Frontend Web Application",
@@ -282,7 +304,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "sports-club",
-    number: "07",
+    number: "08",
     title: "SPORTS CLUB WEBSITE",
     subtitle: "Athletic Club & Membership Portal",
     category: "Full-Stack Architecture",

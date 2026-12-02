@@ -37,10 +37,20 @@ export const ProjectsSection: React.FC = () => {
           {/* Subtle Top Browser Strip Overlay */}
           <div className="absolute top-0 inset-x-0 p-3 bg-gradient-to-b from-black/85 via-black/40 to-transparent flex items-center justify-between font-mono text-[10px]">
             <span className="px-2.5 py-1 bg-black/80 border border-white/15 text-zinc-200 truncate max-w-[72%]">
-              {project.liveUrl ? project.liveUrl.replace('https://', '') : project.githubUrl?.replace('https://', '')}
+              {project.liveUrl
+                ? project.liveUrl.replace(/^https?:\/\//, '')
+                : project.githubUrl
+                ? project.githubUrl.replace(/^https?:\/\//, '')
+                : project.category.toUpperCase()}
             </span>
             <span className="px-2 py-0.5 bg-red-primary text-white font-bold uppercase tracking-wider shrink-0">
-              {project.liveUrl ? 'LIVE VERCEL' : 'GITHUB REPO'}
+              {project.liveUrl
+                ? project.liveUrl.includes('vercel.app')
+                  ? 'LIVE VERCEL'
+                  : 'LIVE SITE'
+                : project.githubUrl
+                ? 'GITHUB REPO'
+                : project.status}
             </span>
           </div>
           {/* Bottom Editorial Caption Overlay */}
@@ -255,7 +265,7 @@ export const ProjectsSection: React.FC = () => {
             <span className="px-2 py-0.5 bg-red-primary text-white font-bold">05</span>
             <span className="text-white font-bold tracking-wider">WORKS // SELECTED PROJECTS</span>
           </div>
-          <div>[ 5 GITHUB REPOS &bull; 4 LIVE ON VERCEL ]</div>
+          <div>[ 08 PROJECTS &bull; GITHUB &amp; VERCEL ]</div>
         </div>
 
         {/* Section Headline */}

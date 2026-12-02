@@ -71,7 +71,7 @@ export const AboutSection: React.FC = () => {
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-3 gap-2 mt-4 font-mono">
               <div className="bg-zinc-950 p-4 border border-white/10 text-center">
-                <div className="text-2xl font-black text-white">07</div>
+                <div className="text-2xl font-black text-white">08</div>
                 <div className="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">Projects</div>
               </div>
               <div className="bg-zinc-950 p-4 border border-white/10 text-center">
