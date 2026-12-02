@@ -1,13 +1,22 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
 
 export const CustomCursor: React.FC = () => {
-  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
-  const [magneticOffset, setMagneticOffset] = useState({ x: 0, y: 0 });
+  const [cursorLabel, setCursorLabel] = useState<string | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+  const dotX = useMotionValue(-100);
+  const dotY = useMotionValue(-100);
+
+  const springX = useSpring(cursorX, { damping: 28, stiffness: 420, mass: 0.18 });
+  const springY = useSpring(cursorY, { damping: 28, stiffness: 420, mass: 0.18 });
+  const dotSpringX = useSpring(dotX, { damping: 38, stiffness: 520, mass: 0.08 });
+  const dotSpringY = useSpring(dotY, { damping: 38, stiffness: 520, mass: 0.08 });
 
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches) {
@@ -15,87 +24,106 @@ export const CustomCursor: React.FC = () => {
     }
 
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
       if (!isVisible) setIsVisible(true);
 
       const target = e.target as HTMLElement | null;
+      const labelledEl = target?.closest('[data-cursor]') as HTMLElement | null;
       const interactiveEl = target?.closest('button, a, [role="button"]') as HTMLElement | null;
 
-      if (interactiveEl) {
+      const label = labelledEl?.getAttribute('data-cursor') || null;
+      setCursorLabel(label);
+
+      const activeEl = labelledEl || interactiveEl;
+      if (activeEl) {
         setIsHovered(true);
-        const rect = interactiveEl.getBoundingClientRect();
+        const rect = activeEl.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
+        const dx = e.clientX - centerX;
+        const dy = e.clientY - centerY;
+        const dist = Math.hypot(dx, dy);
 
-        const distanceX = e.clientX - centerX;
-        const distanceY = e.clientY - centerY;
-        const distance = Math.hypot(distanceX, distanceY);
-
-        if (distance < 50) {
-          setMagneticOffset({
-            x: -distanceX * 0.25,
-            y: -distanceY * 0.25,
-          });
+        // Subtle magnetic pull on compact interactive elements
+        if (!label && dist < 50) {
+          cursorX.set(e.clientX - dx * 0.2);
+          cursorY.set(e.clientY - dy * 0.2);
         } else {
-          setMagneticOffset({ x: 0, y: 0 });
+          cursorX.set(e.clientX);
+          cursorY.set(e.clientY);
         }
       } else {
         setIsHovered(false);
-        setMagneticOffset({ x: 0, y: 0 });
+        cursorX.set(e.clientX);
+        cursorY.set(e.clientY);
       }
+
+      dotX.set(e.clientX - 3);
+      dotY.set(e.clientY - 3);
     };
 
-    const handleMouseLeave = () => {
-      setIsVisible(false);
-    };
+    const handleMouseLeave = () => setIsVisible(false);
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [isVisible]);
+  }, [cursorX, cursorY, dotX, dotY, isVisible]);
 
   if (!isVisible) return null;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
-      {/* Outer Magnetic Ring - Bold Red Accent */}
+      {/* Contextual Pill OR Outer Magnetic Ring */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full border pointer-events-none"
-        animate={{
-          x: mousePosition.x + magneticOffset.x - (isHovered ? 24 : 14),
-          y: mousePosition.y + magneticOffset.y - (isHovered ? 24 : 14),
-          width: isHovered ? 48 : 28,
-          height: isHovered ? 48 : 28,
-          backgroundColor: isHovered ? 'rgba(229, 9, 20, 0.15)' : 'transparent',
-          borderColor: isHovered ? '#E50914' : 'rgba(255, 255, 255, 0.35)',
-          boxShadow: isHovered ? '0 0 16px rgba(229, 9, 20, 0.4)' : 'none',
+        className="fixed top-0 left-0 pointer-events-none flex items-center justify-center"
+        style={{
+          x: springX,
+          y: springY,
+          translateX: '-50%',
+          translateY: '-50%',
         }}
-        transition={{
-          type: 'spring',
-          damping: 28,
-          stiffness: 420,
-          mass: 0.18,
-        }}
-      />
+      >
+        <AnimatePresence mode="wait">
+          {cursorLabel ? (
+            <motion.div
+              key={cursorLabel}
+              initial={{ scale: 0.7, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.7, opacity: 0 }}
+              transition={{ duration: 0.14 }}
+              className="px-2.5 py-1 bg-red-primary text-white font-mono font-bold text-[10px] tracking-widest uppercase shadow-[0_0_20px_rgba(229,9,20,0.7)] border border-white/25 whitespace-nowrap"
+            >
+              {cursorLabel} &rarr;
+            </motion.div>
+          ) : (
+            <motion.div
+              key="ring"
+              animate={{
+                width: isHovered ? 44 : 26,
+                height: isHovered ? 44 : 26,
+                backgroundColor: isHovered ? 'rgba(229, 9, 20, 0.14)' : 'transparent',
+                borderColor: isHovered ? '#E50914' : 'rgba(255, 255, 255, 0.35)',
+                boxShadow: isHovered ? '0 0 16px rgba(229, 9, 20, 0.45)' : 'none',
+              }}
+              transition={{ duration: 0.16 }}
+              className="rounded-full border"
+            />
+          )}
+        </AnimatePresence>
+      </motion.div>
 
-      {/* Inner Pinpoint Red Core */}
+      {/* Inner Pinpoint Red Core Dot (hidden when badge pill is active) */}
       <motion.div
         className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-red-primary shadow-[0_0_8px_rgba(229,9,20,1)] pointer-events-none"
+        style={{ x: dotSpringX, y: dotSpringY }}
         animate={{
-          x: mousePosition.x - 3,
-          y: mousePosition.y - 3,
+          opacity: cursorLabel ? 0 : 1,
           scale: isHovered ? 0.5 : 1,
         }}
-        transition={{
-          type: 'spring',
-          damping: 35,
-          stiffness: 500,
-          mass: 0.1,
-        }}
+        transition={{ duration: 0.12 }}
       />
     </div>
   );

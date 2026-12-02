@@ -77,6 +77,7 @@ export const CommandPalette: React.FC = () => {
       icon: <Compass className="w-4 h-4 text-red-primary" />,
       run: () => {
         setIsOpen(false);
+        window.dispatchEvent(new CustomEvent('portfolio:section-wipe'));
         const el = document.querySelector(link.href);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       },
@@ -91,6 +92,7 @@ export const CommandPalette: React.FC = () => {
       icon: <FolderGit2 className="w-4 h-4 text-red-primary" />,
       run: () => {
         setIsOpen(false);
+        window.dispatchEvent(new CustomEvent('portfolio:section-wipe'));
         const el = document.getElementById('projects');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
         window.dispatchEvent(new CustomEvent('portfolio:open-project', { detail: proj.id }));

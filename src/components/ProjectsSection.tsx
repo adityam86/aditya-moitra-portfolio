@@ -1,17 +1,24 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { PROJECTS } from '@/data/portfolioData';
 import { Project } from '@/types';
 import { ProjectModal } from '@/components/ProjectModal';
 import { useSound } from '@/components/SoundSystem';
-import { 
-  Eye, 
-  ArrowUpRight, 
+import { SpotlightCard } from '@/components/SpotlightCard';
+import {
+  Eye,
+  ArrowUpRight,
   Github,
-  ExternalLink
+  ExternalLink,
 } from 'lucide-react';
 
 type FilterTab = 'ALL' | 'LIVE' | 'FULLSTACK' | 'FRONTEND';
@@ -22,9 +29,208 @@ function isFullStackProject(project: Project): boolean {
   return project.technologies.some((tech) => FULLSTACK_KEYWORDS.includes(tech));
 }
 
+interface ProjectCardProps {
+  project: Project;
+  idx: number;
+  reducedMotion: boolean | null;
+  headerDomain: string;
+  headerBadge: string;
+  onInspect: (project: Project) => void;
+  onHover: () => void;
+  onClickSound: () => void;
+}
+
+/**
+ * Editorial showcase card with scroll-linked image parallax, spotlight frame,
+ * click-to-inspect preview viewport, and contextual cursor labels.
+ */
+const ProjectCard: React.FC<ProjectCardProps> = ({
+  project,
+  idx,
+  reducedMotion,
+  headerDomain,
+  headerBadge,
+  onInspect,
+  onHover,
+  onClickSound,
+}) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end start'],
+  });
+  const imageParallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['0%', '0%'] : ['-3%', '3%']
+  );
+
+  return (
+    <motion.div
+      ref={cardRef}
+      layout={!reducedMotion}
+      initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.99 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+      transition={{ duration: 0.38, delay: Math.min(idx * 0.04, 0.2), ease: [0.16, 1, 0.3, 1] }}
+    >
+      <SpotlightCard className="bg-[#101012] border border-white/10 hover:border-red-primary transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 overflow-hidden group">
+        {/* Left Column: Unobstructed Browser Chrome Header + Clean Image Viewport */}
+        <div className="lg:col-span-7 flex flex-col bg-black border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
+          {/* Clean Chrome Top Bar Above Image (Zero Logo/UI Overlap) */}
+          <div className="px-4 py-2.5 bg-[#0A0A0D] border-b border-white/10 flex items-center justify-between gap-3 font-mono text-[10px]">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
+                <span className="w-2 h-2 rounded-full bg-red-primary" />
+                <span className="w-2 h-2 rounded-full bg-zinc-700" />
+                <span className="w-2 h-2 rounded-full bg-zinc-700" />
+              </span>
+              <span className="text-zinc-300 truncate">
+                {headerDomain}
+              </span>
+            </div>
+            <span
+              className={`px-2 py-0.5 font-bold uppercase tracking-wider shrink-0 ${
+                project.liveUrl && project.liveUrl !== '#'
+                  ? 'bg-red-primary text-white'
+                  : 'bg-zinc-900 border border-white/15 text-zinc-300'
+              }`}
+            >
+              {headerBadge}
+            </span>
+          </div>
+
+          {/* Unobstructed 16:10 Image Viewport (Click anywhere on preview to inspect) */}
+          <button
+            type="button"
+            onMouseEnter={onHover}
+            onClick={() => {
+              onClickSound();
+              onInspect(project);
+            }}
+            data-cursor="INSPECT"
+            aria-label={`Inspect ${project.title} details`}
+            className="relative flex-1 w-full min-h-[220px] sm:min-h-[260px] lg:min-h-[340px] aspect-[16/10] bg-[#08080A] overflow-hidden text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-red-primary"
+          >
+            {project.imagePath ? (
+              <motion.div style={{ y: imageParallaxY }} className="relative w-full h-[108%] -top-[4%]">
+                <Image
+                  src={project.imagePath}
+                  alt={`${project.title} preview`}
+                  fill
+                  className={`object-cover ${
+                    project.mockupType === 'grocery' ? 'object-top' : 'object-center'
+                  } group-hover:scale-[1.03] transition-transform duration-700`}
+                  sizes="(max-width: 1024px) 100vw, 680px"
+                />
+              </motion.div>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-xs font-mono text-zinc-500">
+                {project.title}
+              </div>
+            )}
+          </button>
+
+          {/* Clean Editorial Caption Strip Below Image */}
+          <div className="px-4 py-2 bg-[#0A0A0D] border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-zinc-400">
+            <span className="uppercase tracking-wider truncate">{project.subtitle}</span>
+            <span className="text-red-primary font-bold shrink-0">PROJECT {project.number}</span>
+          </div>
+        </div>
+
+        {/* Right Column: Editorial Information & CTAs */}
+        <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between">
+          <div>
+            {/* Category & Status */}
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 font-mono text-xs">
+              <span className="text-red-primary uppercase tracking-widest font-bold">
+                [ {project.number} ] &bull; {project.category}
+              </span>
+              <span className="text-[10px] uppercase px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-white/10">
+                {project.status}
+              </span>
+            </div>
+
+            {/* Title */}
+            <h3 className="text-2xl sm:text-4xl font-display font-normal text-white uppercase tracking-wide group-hover:text-red-primary transition-colors">
+              {project.title}
+            </h3>
+
+            {/* Description */}
+            <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed font-sans">
+              {project.description}
+            </p>
+
+            {/* Technology Stack Pills */}
+            <div className="mt-6 flex flex-wrap gap-1.5 font-mono">
+              {project.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2.5 py-1 bg-black border border-white/10 text-xs text-zinc-300"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Actions: Inspect + Direct Live / GitHub Links */}
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-cursor="INSPECT"
+              onMouseEnter={onHover}
+              onClick={() => {
+                onClickSound();
+                onInspect(project);
+              }}
+              className="inline-flex items-center gap-2 px-5 py-3 bg-red-primary hover:bg-red-accent text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(229,9,20,0.3)] hover:scale-105 active:scale-95"
+            >
+              <Eye className="w-4 h-4" />
+              <span>INSPECT</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+
+            {project.liveUrl && project.liveUrl !== '#' && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="LIVE"
+                onMouseEnter={onHover}
+                onClick={onClickSound}
+                className="inline-flex items-center gap-2 px-4 py-3 bg-zinc-900 hover:bg-white hover:text-black text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>LIVE SITE</span>
+              </a>
+            )}
+
+            {project.githubUrl && project.githubUrl !== '#' && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="CODE"
+                onMouseEnter={onHover}
+                onClick={onClickSound}
+                className="inline-flex items-center gap-2 px-4 py-3 bg-black hover:border-red-primary text-zinc-300 hover:text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
+              >
+                <Github className="w-3.5 h-3.5 text-red-primary" />
+                <span>CODE</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </SpotlightCard>
+    </motion.div>
+  );
+};
+
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeFilter, setActiveFilter] = useState<FilterTab>('ALL');
+  const reducedMotion = useReducedMotion();
   const { playClick, playHover, playWhoosh } = useSound();
 
   useEffect(() => {
@@ -102,10 +308,16 @@ export const ProjectsSection: React.FC = () => {
 
         {/* Section Headline & Filter Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
-          <div className="max-w-3xl">
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]">
+          <div className="max-w-3xl overflow-hidden">
+            <motion.h2
+              initial={reducedMotion ? false : { y: '100%', opacity: 0 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]"
+            >
               SELECTED <span className="text-red-primary">PROJECTS.</span>
-            </h2>
+            </motion.h2>
             <p className="mt-4 text-zinc-400 text-sm sm:text-base font-mono max-w-xl">
               Production full-stack applications, live Vercel deployments, and GitHub repositories built with React, Next.js, TypeScript, Node.js, and MongoDB/Prisma.
             </p>
@@ -125,164 +337,44 @@ export const ProjectsSection: React.FC = () => {
                     playWhoosh();
                     setActiveFilter(tab.key);
                   }}
-                  className={`px-3.5 py-2 border uppercase tracking-wider transition-all ${
+                  className={`relative px-3.5 py-2 border uppercase tracking-wider transition-colors ${
                     isActive
-                      ? 'bg-red-primary border-red-primary text-white font-bold shadow-[0_0_15px_rgba(229,9,20,0.35)]'
+                      ? 'border-red-primary text-white font-bold shadow-[0_0_15px_rgba(229,9,20,0.35)]'
                       : 'bg-[#0D0D10] border-white/10 text-zinc-400 hover:text-white hover:border-red-primary/60'
                   }`}
                 >
-                  {tab.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeProjectFilterBg"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 bg-red-primary -z-0"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="space-y-12">
-          {visibleProjects.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.25) }}
-              className="bg-[#101012] border border-white/10 hover:border-red-primary transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 overflow-hidden group"
-            >
-              {/* Left Column: Unobstructed Browser Chrome Header + Clean Image Viewport */}
-              <div className="lg:col-span-7 flex flex-col bg-black border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
-                {/* Clean Chrome Top Bar Above Image (Zero Logo/UI Overlap) */}
-                <div className="px-4 py-2.5 bg-[#0A0A0D] border-b border-white/10 flex items-center justify-between gap-3 font-mono text-[10px]">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
-                      <span className="w-2 h-2 rounded-full bg-red-primary" />
-                      <span className="w-2 h-2 rounded-full bg-zinc-700" />
-                      <span className="w-2 h-2 rounded-full bg-zinc-700" />
-                    </span>
-                    <span className="text-zinc-300 truncate">
-                      {getHeaderDomain(project)}
-                    </span>
-                  </div>
-                  <span
-                    className={`px-2 py-0.5 font-bold uppercase tracking-wider shrink-0 ${
-                      project.liveUrl && project.liveUrl !== '#'
-                        ? 'bg-red-primary text-white'
-                        : 'bg-zinc-900 border border-white/15 text-zinc-300'
-                    }`}
-                  >
-                    {getHeaderBadge(project)}
-                  </span>
-                </div>
-
-                {/* Unobstructed 16:10 Image Viewport */}
-                <div className="relative flex-1 min-h-[220px] sm:min-h-[260px] lg:min-h-[340px] aspect-[16/10] bg-[#08080A] overflow-hidden">
-                  {project.imagePath ? (
-                    <Image
-                      src={project.imagePath}
-                      alt={`${project.title} preview`}
-                      fill
-                      className={`object-cover ${
-                        project.mockupType === 'grocery' ? 'object-top' : 'object-center'
-                      } group-hover:scale-[1.03] transition-transform duration-700`}
-                      sizes="(max-width: 1024px) 100vw, 680px"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-xs font-mono text-zinc-500">
-                      {project.title}
-                    </div>
-                  )}
-                </div>
-
-                {/* Clean Editorial Caption Strip Below Image */}
-                <div className="px-4 py-2 bg-[#0A0A0D] border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-zinc-400">
-                  <span className="uppercase tracking-wider truncate">{project.subtitle}</span>
-                  <span className="text-red-primary font-bold shrink-0">PROJECT {project.number}</span>
-                </div>
-              </div>
-
-              {/* Right Column: Editorial Information & CTAs */}
-              <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between">
-                <div>
-                  {/* Category & Status */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 font-mono text-xs">
-                    <span className="text-red-primary uppercase tracking-widest font-bold">
-                      [ {project.number} ] &bull; {project.category}
-                    </span>
-                    <span className="text-[10px] uppercase px-2 py-0.5 bg-zinc-900 text-zinc-300 border border-white/10">
-                      {project.status}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-2xl sm:text-4xl font-display font-normal text-white uppercase tracking-wide group-hover:text-red-primary transition-colors">
-                    {project.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed font-sans">
-                    {project.description}
-                  </p>
-
-                  {/* Technology Stack Pills */}
-                  <div className="mt-6 flex flex-wrap gap-1.5 font-mono">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 bg-black border border-white/10 text-xs text-zinc-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Actions: Inspect + Direct Live / GitHub Links */}
-                <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
-                  <button
-                    onMouseEnter={playHover}
-                    onClick={() => {
-                      playClick();
-                      setSelectedProject(project);
-                    }}
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-red-primary hover:bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(229,9,20,0.3)] hover:scale-105 active:scale-95"
-                  >
-                    <Eye className="w-4 h-4" />
-                    <span>INSPECT</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-
-                  {project.liveUrl && project.liveUrl !== '#' && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onMouseEnter={playHover}
-                      onClick={playClick}
-                      className="inline-flex items-center gap-2 px-4 py-3 bg-zinc-900 hover:bg-white hover:text-black text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>LIVE SITE</span>
-                    </a>
-                  )}
-
-                  {project.githubUrl && project.githubUrl !== '#' && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onMouseEnter={playHover}
-                      onClick={playClick}
-                      className="inline-flex items-center gap-2 px-4 py-3 bg-black hover:border-red-primary text-zinc-300 hover:text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 transition-colors"
-                    >
-                      <Github className="w-3.5 h-3.5 text-red-primary" />
-                      <span>CODE</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {/* Projects Grid with AnimatePresence layout choreography */}
+        <motion.div layout={!reducedMotion} className="space-y-12">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                idx={idx}
+                reducedMotion={reducedMotion}
+                headerDomain={getHeaderDomain(project)}
+                headerBadge={getHeaderBadge(project)}
+                onInspect={setSelectedProject}
+                onHover={playHover}
+                onClickSound={playClick}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
       </div>
 

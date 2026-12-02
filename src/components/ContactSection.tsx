@@ -133,6 +133,7 @@ export const ContactSection: React.FC = () => {
                 href={PERSONAL_INFO.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cursor="WHATSAPP"
                 onMouseEnter={playHover}
                 onClick={playClick}
                 className="inline-flex items-center gap-2.5 px-5 py-3 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 font-mono text-xs font-bold uppercase tracking-wider transition-all"
@@ -154,18 +155,18 @@ export const ContactSection: React.FC = () => {
             {/* Identity Card */}
             <div className="p-6 sm:p-8 bg-[#0D0D10] border border-white/10 relative">
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 bg-red-600 flex items-center justify-center font-display font-black text-white text-2xl tracking-wider shrink-0">
+                <div className="w-14 h-14 bg-red-primary flex items-center justify-center font-display font-black text-white text-2xl tracking-wider shrink-0">
                   AM
                 </div>
                 <div>
                   <h3 className="text-2xl font-display font-normal uppercase text-white tracking-wide">
                     {PERSONAL_INFO.name}
                   </h3>
-                  <p className="text-xs font-mono text-red-500 uppercase">
+                  <p className="text-xs font-mono text-red-primary uppercase">
                     Developer &bull; Creator &bull; Tech Enthusiast
                   </p>
                   <p className="text-xs font-mono text-zinc-400 flex items-center gap-1.5 mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-red-500" />
+                    <MapPin className="w-3.5 h-3.5 text-red-primary" />
                     {PERSONAL_INFO.location}
                   </p>
                 </div>
@@ -174,16 +175,17 @@ export const ContactSection: React.FC = () => {
               {/* Direct Action Channels */}
               <div className="space-y-3 pt-6 border-t border-white/10">
                 {/* Email */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-600/50 transition-colors">
+                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500 shrink-0">
+                    <div className="w-9 h-9 bg-red-primary/10 border border-red-primary/20 flex items-center justify-center text-red-primary shrink-0">
                       <Mail className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Direct Email</div>
                       <a
                         href={`mailto:${PERSONAL_INFO.email}`}
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-500 transition-colors break-all"
+                        data-cursor="EMAIL"
+                        className="text-xs sm:text-sm font-mono text-white hover:text-red-primary transition-colors break-all"
                       >
                         {PERSONAL_INFO.email}
                       </a>
@@ -191,6 +193,7 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <button
                     onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
+                    data-cursor="COPY"
                     className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
                     title="Copy Email"
                     aria-label="Copy Email"
@@ -200,16 +203,17 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 {/* Phone & WhatsApp */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-600/50 transition-colors">
+                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500 shrink-0">
+                    <div className="w-9 h-9 bg-red-primary/10 border border-red-primary/20 flex items-center justify-center text-red-primary shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Phone &bull; WhatsApp</div>
                       <a
                         href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-500 transition-colors"
+                        data-cursor="CALL"
+                        className="text-xs sm:text-sm font-mono text-white hover:text-red-primary transition-colors"
                       >
                         {PERSONAL_INFO.phone}
                       </a>
@@ -220,6 +224,7 @@ export const ContactSection: React.FC = () => {
                       href={PERSONAL_INFO.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-cursor="WHATSAPP"
                       className="px-2.5 py-1 bg-emerald-600/15 hover:bg-emerald-600 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-300 hover:text-white uppercase transition-colors"
                       title="Open WhatsApp Chat"
                     >
@@ -227,6 +232,7 @@ export const ContactSection: React.FC = () => {
                     </a>
                     <button
                       onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
+                      data-cursor="COPY"
                       className="p-2 text-zinc-400 hover:text-white transition-colors"
                       title="Copy Phone"
                       aria-label="Copy Phone"
@@ -237,9 +243,9 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 {/* GitHub */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-600/50 transition-colors">
+                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500 shrink-0">
+                    <div className="w-9 h-9 bg-red-primary/10 border border-red-primary/20 flex items-center justify-center text-red-primary shrink-0">
                       <Github className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -248,7 +254,8 @@ export const ContactSection: React.FC = () => {
                         href={PERSONAL_INFO.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-500 transition-colors break-all"
+                        data-cursor="GITHUB"
+                        className="text-xs sm:text-sm font-mono text-white hover:text-red-primary transition-colors break-all"
                       >
                         github.com/adityam86
                       </a>
@@ -258,17 +265,18 @@ export const ContactSection: React.FC = () => {
                     href={PERSONAL_INFO.github}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-cursor="GITHUB"
                     className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
                     aria-label="Open GitHub Profile"
                   >
-                    <ArrowUpRight className="w-4 h-4 text-red-500" />
+                    <ArrowUpRight className="w-4 h-4 text-red-primary" />
                   </a>
                 </div>
 
                 {/* LinkedIn */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-600/50 transition-colors">
+                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-primary/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500 shrink-0">
+                    <div className="w-9 h-9 bg-red-primary/10 border border-red-primary/20 flex items-center justify-center text-red-primary shrink-0">
                       <Linkedin className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -277,7 +285,8 @@ export const ContactSection: React.FC = () => {
                         href={PERSONAL_INFO.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-500 transition-colors break-all"
+                        data-cursor="LINKEDIN"
+                        className="text-xs sm:text-sm font-mono text-white hover:text-red-primary transition-colors break-all"
                       >
                         linkedin.com/in/aditya-moitra
                       </a>
@@ -287,10 +296,11 @@ export const ContactSection: React.FC = () => {
                     href={PERSONAL_INFO.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-cursor="LINKEDIN"
                     className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
                     aria-label="Open LinkedIn Profile"
                   >
-                    <ArrowUpRight className="w-4 h-4 text-red-500" />
+                    <ArrowUpRight className="w-4 h-4 text-red-primary" />
                   </a>
                 </div>
               </div>
@@ -308,6 +318,7 @@ export const ContactSection: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
+                    data-cursor="CV"
                     onMouseEnter={playHover}
                     onClick={() => {
                       playClick();
@@ -315,15 +326,16 @@ export const ContactSection: React.FC = () => {
                     }}
                     className="inline-flex items-center gap-2 px-3.5 py-2 bg-zinc-900 hover:border-red-primary text-zinc-200 hover:text-white border border-white/15 font-mono text-xs uppercase font-bold tracking-wider transition-colors"
                   >
-                    <FileText className="w-3.5 h-3.5 text-red-500" />
+                    <FileText className="w-3.5 h-3.5 text-red-primary" />
                     <span>PREVIEW</span>
                   </button>
                   <a
                     href={PERSONAL_INFO.resumePath}
                     download="Aditya_Moitra_Resume.pdf"
+                    data-cursor="PDF"
                     onMouseEnter={playHover}
                     onClick={playClick}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-mono text-xs uppercase font-bold tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-red-primary hover:bg-red-accent text-white font-mono text-xs uppercase font-bold tracking-wider transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>DOWNLOAD</span>
@@ -350,7 +362,7 @@ export const ContactSection: React.FC = () => {
                   Send Direct Inquiry
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                  Messages submit via <code className="text-red-400 font-mono">/api/contact</code> when enabled, or prepare a pre-filled draft for email and WhatsApp.
+                  Messages submit via <code className="text-red-primary font-mono">/api/contact</code> when enabled, or prepare a pre-filled draft for email and WhatsApp.
                 </p>
               </div>
 
@@ -383,9 +395,9 @@ export const ContactSection: React.FC = () => {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="p-8 bg-red-950/20 border border-red-600/40 text-center space-y-4"
+                  className="p-8 bg-red-primary/10 border border-red-primary/40 text-center space-y-4"
                 >
-                  <div className="w-12 h-12 bg-red-600 flex items-center justify-center mx-auto text-white">
+                  <div className="w-12 h-12 bg-red-primary flex items-center justify-center mx-auto text-white">
                     <AlertCircle className="w-6 h-6" />
                   </div>
                   <h4 className="text-2xl font-display font-normal uppercase text-white">Email Client Draft Prepared</h4>
@@ -395,7 +407,8 @@ export const ContactSection: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <a
                       href={getMailtoUrl()}
-                      className="px-5 py-3 bg-red-600 hover:bg-red-500 text-xs font-mono text-white tracking-wider uppercase font-bold transition-colors"
+                      data-cursor="EMAIL"
+                      className="px-5 py-3 bg-red-primary hover:bg-red-accent text-xs font-mono text-white tracking-wider uppercase font-bold transition-colors"
                     >
                       Open Email Client
                     </a>
@@ -403,6 +416,7 @@ export const ContactSection: React.FC = () => {
                       href={getWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
+                      data-cursor="WHATSAPP"
                       className="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-xs font-mono text-white tracking-wider uppercase font-bold transition-colors inline-flex items-center gap-2"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
@@ -442,7 +456,7 @@ export const ContactSection: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="John Doe"
-                        className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-600 transition-colors"
+                        className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-primary transition-colors"
                       />
                     </div>
 
@@ -456,7 +470,7 @@ export const ContactSection: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="john@example.com"
-                        className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-600 transition-colors"
+                        className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-primary transition-colors"
                       />
                     </div>
                   </div>
@@ -470,7 +484,7 @@ export const ContactSection: React.FC = () => {
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       placeholder="Opportunity / Collaboration / Project Inquiry"
-                      className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-600 transition-colors"
+                      className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-primary transition-colors"
                     />
                   </div>
 
@@ -484,15 +498,16 @@ export const ContactSection: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell me about your project, timeline, or open role..."
-                      className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-600 transition-colors resize-none"
+                      className="w-full px-4 py-3 bg-black/60 border border-white/10 text-white placeholder-zinc-600 text-sm focus:outline-none focus:border-red-primary transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={formStatus === 'submitting'}
+                    data-cursor="SEND"
                     onMouseEnter={playHover}
-                    className="w-full py-4 bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white font-mono font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2"
+                    className="w-full py-4 bg-red-primary hover:bg-red-accent disabled:opacity-60 text-white font-mono font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2"
                   >
                     {formStatus === 'submitting' ? (
                       <>

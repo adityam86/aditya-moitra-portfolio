@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { CustomCursor } from '@/components/CustomCursor';
 import { Navbar } from '@/components/Navbar';
@@ -20,39 +21,62 @@ import { ResumeModal } from '@/components/ResumeModal';
 export default function Home() {
   const [loadingComplete, setLoadingComplete] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [wipeActive, setWipeActive] = useState(false);
 
   useEffect(() => {
     const handleOpenResume = () => setResumeOpen(true);
+    const handleSectionWipe = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      setWipeActive(true);
+      setTimeout(() => setWipeActive(false), 420);
+    };
+
     window.addEventListener('portfolio:open-resume', handleOpenResume);
-    return () => window.removeEventListener('portfolio:open-resume', handleOpenResume);
+    window.addEventListener('portfolio:section-wipe', handleSectionWipe);
+    return () => {
+      window.removeEventListener('portfolio:open-resume', handleOpenResume);
+      window.removeEventListener('portfolio:section-wipe', handleSectionWipe);
+    };
   }, []);
 
   return (
     <SoundProvider>
       <SmoothScroll>
-        <div className="relative min-h-screen bg-[#070707] text-white custom-cursor-active overflow-x-hidden selection:bg-red-600 selection:text-white">
-          {/* 1. Cinematic Red & Black Editorial Opening Sequence */}
+        <div className="relative min-h-screen bg-[#070707] text-white custom-cursor-active overflow-x-hidden selection:bg-red-primary selection:text-white">
+          {/* 1. 3D Red Particle Tunnel Opening Sequence */}
           <LoadingScreen onComplete={() => setLoadingComplete(true)} />
 
-          {/* 2. Sleek Custom Magnetic Cursor */}
+          {/* 2. Sleek Contextual Magnetic Cursor */}
           <CustomCursor />
 
-          {/* 3. Global Quick-Jump Command Palette & In-Page Resume Modal */}
+          {/* 3. Editorial Navigation Crimson Scan Micro-Transition */}
+          <AnimatePresence>
+            {wipeActive && (
+              <motion.div
+                key="nav-wipe"
+                initial={{ scaleX: 0, opacity: 0.9 }}
+                animate={{ scaleX: 1, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="fixed top-0 left-0 right-0 h-[3px] bg-red-primary origin-left z-50 pointer-events-none shadow-[0_0_24px_rgba(229,9,20,0.9)]"
+              />
+            )}
+          </AnimatePresence>
+
+          {/* 4. Global Quick-Jump Command Palette & In-Page Resume Modal */}
           <CommandPalette />
           <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
 
-          {/* Main Portfolio Layout (Smooth reveal after loading) */}
+          {/* Main Portfolio Layout */}
           <div
-            className={`transition-opacity duration-700 ${
+            className={`transition-opacity duration-500 ${
               loadingComplete ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {/* Minimal Editorial Header Navigation + Scroll Progress */}
             <Navbar />
 
-            {/* Editorial Showcase Sections */}
             <main className="relative z-10 flex flex-col">
-              <HeroSection />
+              <HeroSection isReady={loadingComplete} />
               <AboutSection />
               <ExperienceSection />
               <SkillsSection />
@@ -61,7 +85,6 @@ export default function Home() {
               <ContactSection />
             </main>
 
-            {/* Brutalist Footer */}
             <Footer />
           </div>
         </div>

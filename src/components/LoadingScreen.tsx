@@ -176,7 +176,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
           <div className="absolute inset-0 bg-radial-vignette opacity-70 pointer-events-none" />
 
           {/* Subtle Ambient Lighting */}
-          <div className="absolute w-[600px] h-[600px] rounded-full bg-red-600/10 blur-[150px] pointer-events-none" />
+          <div className="absolute w-[600px] h-[600px] rounded-full bg-red-primary/10 blur-[150px] pointer-events-none" />
 
           {/* Center Brand Identity & Progress Overlay */}
           <div className="relative z-10 flex flex-col items-center text-center px-6 pointer-events-none">
@@ -185,9 +185,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs tracking-[0.25em] text-red-500 uppercase font-mono shadow-[0_0_25px_rgba(229,9,20,0.25)]"
+              className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs tracking-[0.25em] text-red-primary uppercase font-mono shadow-[0_0_25px_rgba(229,9,20,0.25)]"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-red-primary animate-pulse" />
               PORTFOLIO / 2026
             </motion.div>
 
@@ -206,7 +206,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               {/* Thin Animated Glowing Progress Line */}
               <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden relative shadow-[0_0_10px_rgba(0,0,0,0.8)]">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-red-600 via-red-500 to-white shadow-[0_0_15px_rgba(229,9,20,0.9)]"
+                  className="h-full bg-gradient-to-r from-red-primary via-red-accent to-white shadow-[0_0_15px_rgba(229,9,20,0.9)]"
                   style={{ width: `${progress}%` }}
                   transition={{ ease: 'linear' }}
                 />
@@ -215,7 +215,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               {/* Numeric Percentage & Status */}
               <div className="w-full flex justify-between items-center text-xs font-mono text-zinc-400">
                 <span className="tracking-widest uppercase">TUNNEL FLIGHT SPEED</span>
-                <span className="text-red-500 font-bold text-sm tabular-nums">{progress}%</span>
+                <span className="text-red-primary font-bold text-sm tabular-nums">{progress}%</span>
               </div>
             </div>
           </div>

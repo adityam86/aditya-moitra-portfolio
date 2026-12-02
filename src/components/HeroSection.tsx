@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Download, FileText, MapPin } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 import { useSound } from '@/components/SoundSystem';
@@ -14,12 +14,26 @@ const ROTATING_ROLES = [
   'CREATIVE PROFESSIONAL',
 ];
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  isReady?: boolean;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const { playClick, playHover } = useSound();
+
+  // Subtle GPU-accelerated 3D pointer tilt for portrait frame
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-5, 5]), { stiffness: 180, damping: 24 });
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), { stiffness: 180, damping: 24 });
+  const glareX = useSpring(useTransform(mouseX, [-0.5, 0.5], [15, 85]), { stiffness: 180, damping: 24 });
+  const glareY = useSpring(useTransform(mouseY, [-0.5, 0.5], [15, 85]), { stiffness: 180, damping: 24 });
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setReducedMotion(prefersReduced);
     if (prefersReduced) return;
 
     const timer = setInterval(() => {
@@ -28,6 +42,20 @@ export const HeroSection: React.FC = () => {
 
     return () => clearInterval(timer);
   }, []);
+
+  const handlePortraitMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handlePortraitMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const reveal = isReady || reducedMotion;
 
   return (
     <section
@@ -43,7 +71,12 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         
         {/* Top Editorial Index Tag */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-10 text-xs font-mono uppercase tracking-widest text-zinc-400">
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-10 text-xs font-mono uppercase tracking-widest text-zinc-400"
+        >
           <div className="flex items-center gap-3">
             <span className="px-2 py-0.5 bg-red-primary text-white font-bold">01</span>
             <span className="text-white font-bold tracking-wider">INDEX // PORTFOLIO 2026</span>
@@ -54,42 +87,60 @@ export const HeroSection: React.FC = () => {
             <span className="text-zinc-700">&bull;</span>
             <span className="text-emerald-400">AVAILABLE FOR ROLES</span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Hero Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Column: Dominant Editorial Headline */}
+          {/* Left Column: Masked Editorial Typography & Choreography */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             
             {/* Tagline Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 mb-4"
-            >
-              <span className="w-2 h-2 bg-red-primary" />
-              <span className="text-xs sm:text-sm font-mono tracking-widest text-red-primary uppercase font-bold">
-                {PERSONAL_INFO.headline}
-              </span>
-            </motion.div>
+            <div className="overflow-hidden mb-4">
+              <motion.div
+                initial={{ y: '100%', opacity: 0 }}
+                animate={reveal ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
+                transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center gap-2"
+              >
+                <span className="w-2 h-2 bg-red-primary" />
+                <span className="text-xs sm:text-sm font-mono tracking-widest text-red-primary uppercase font-bold">
+                  {PERSONAL_INFO.headline}
+                </span>
+              </motion.div>
+            </div>
 
-            {/* Giant Editorial Name */}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-display font-normal uppercase tracking-wide text-white leading-[0.92]"
-            >
-              ADITYA <br />
-              <span className="text-zinc-500 hover:text-white transition-colors duration-300">
-                MOITRA
+            {/* Giant Masked Editorial Name */}
+            <h1 className="text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-display font-normal uppercase tracking-wide text-white leading-[0.92]">
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block"
+                  initial={{ y: '105%' }}
+                  animate={reveal ? { y: '0%' } : { y: '105%' }}
+                  transition={{ duration: 0.78, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  ADITYA
+                </motion.span>
               </span>
-            </motion.h1>
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block text-zinc-500 hover:text-white transition-colors duration-300"
+                  initial={{ y: '105%' }}
+                  animate={reveal ? { y: '0%' } : { y: '105%' }}
+                  transition={{ duration: 0.78, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  MOITRA
+                </motion.span>
+              </span>
+            </h1>
 
             {/* Animated Role Switcher Strip */}
-            <div className="mt-5 flex items-center gap-3 min-h-[30px] font-mono text-xs sm:text-sm uppercase tracking-widest">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.55, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-5 flex items-center gap-3 min-h-[30px] font-mono text-xs sm:text-sm uppercase tracking-widest"
+            >
               <span className="px-2 py-0.5 bg-zinc-900 border border-white/10 text-zinc-400 shrink-0">
                 ROLE //
               </span>
@@ -107,13 +158,13 @@ export const HeroSection: React.FC = () => {
                   </motion.span>
                 </AnimatePresence>
               </div>
-            </div>
+            </motion.div>
 
             {/* Short Introduction */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.6, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
               className="mt-5 text-base sm:text-lg md:text-xl text-zinc-300 font-normal leading-relaxed max-w-xl border-l-2 border-red-primary pl-4"
             >
               &ldquo;{PERSONAL_INFO.tagline}&rdquo;
@@ -121,9 +172,9 @@ export const HeroSection: React.FC = () => {
 
             {/* Core Stats Row */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="grid grid-cols-3 gap-2 sm:gap-4 my-8 max-w-lg border-y border-white/10 py-4 font-mono"
             >
               <div>
@@ -140,15 +191,16 @@ export const HeroSection: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Actions: View My Work, Contact Me, Preview CV, Resume PDF */}
+            {/* Actions */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.6, delay: 0.58, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-wrap items-center gap-3 sm:gap-4"
             >
               <a
                 href="#projects"
+                data-cursor="PROJECTS"
                 onMouseEnter={playHover}
                 onClick={playClick}
                 className="inline-flex items-center gap-2 px-7 py-4 bg-red-primary hover:bg-red-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(229,9,20,0.4)] hover:scale-105 active:scale-95 group"
@@ -159,6 +211,7 @@ export const HeroSection: React.FC = () => {
 
               <a
                 href="#contact"
+                data-cursor="CONTACT"
                 onMouseEnter={playHover}
                 onClick={playClick}
                 className="inline-flex items-center gap-2 px-7 py-4 bg-zinc-900 hover:bg-zinc-800 text-white font-mono font-bold text-xs uppercase tracking-wider border border-white/15 hover:border-red-primary transition-all duration-200 hover:scale-105 active:scale-95"
@@ -169,6 +222,7 @@ export const HeroSection: React.FC = () => {
 
               <button
                 type="button"
+                data-cursor="CV"
                 onMouseEnter={playHover}
                 onClick={() => {
                   playClick();
@@ -183,6 +237,7 @@ export const HeroSection: React.FC = () => {
               <a
                 href={PERSONAL_INFO.resumePath}
                 download="Aditya_Moitra_Resume.pdf"
+                data-cursor="PDF"
                 onMouseEnter={playHover}
                 onClick={playClick}
                 className="inline-flex items-center gap-2 px-4 py-4 text-zinc-400 hover:text-white font-mono text-xs uppercase tracking-wider transition-colors"
@@ -194,19 +249,26 @@ export const HeroSection: React.FC = () => {
 
           </div>
 
-          {/* Right Column: Authentic Portrait with Editorial Frame */}
-          <div className="lg:col-span-5 flex justify-center items-center">
+          {/* Right Column: 3D Interactive Portrait Frame with Shutter Reveal */}
+          <div className="lg:col-span-5 flex justify-center items-center [perspective:1100px]">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] bg-zinc-950 border border-white/15 p-3 group"
+              initial={{ opacity: 0, clipPath: 'inset(12% 0% 12% 0%)', scale: 0.96 }}
+              animate={
+                reveal
+                  ? { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }
+                  : { opacity: 0, clipPath: 'inset(12% 0% 12% 0%)', scale: 0.96 }
+              }
+              transition={{ duration: 0.9, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              style={{ rotateX, rotateY }}
+              onMouseMove={handlePortraitMouseMove}
+              onMouseLeave={handlePortraitMouseLeave}
+              className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] bg-zinc-950 border border-white/15 p-3 group transition-colors hover:border-red-primary/60"
             >
               {/* Corner Red Accent Marks */}
-              <div className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-red-primary" />
-              <div className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-red-primary" />
-              <div className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-red-primary" />
-              <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-red-primary" />
+              <div className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-red-primary z-20" />
+              <div className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-red-primary z-20" />
+              <div className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-red-primary z-20" />
+              <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-red-primary z-20" />
 
               {/* Image Frame */}
               <div className="relative w-full h-full overflow-hidden bg-zinc-900">
@@ -215,12 +277,25 @@ export const HeroSection: React.FC = () => {
                   alt="Aditya Moitra"
                   fill
                   priority
-                  className="object-cover object-top filter grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+                  className="object-cover object-top filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-700"
                   sizes="(max-width: 768px) 100vw, 420px"
                 />
 
+                {/* Pointer-Driven Subtle Studio Rim Sheen */}
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    background: useTransform(
+                      [glareX, glareY],
+                      ([x, y]) =>
+                        `radial-gradient(280px circle at ${x}% ${y}%, rgba(229, 9, 20, 0.16), transparent 65%)`
+                    ),
+                  }}
+                />
+
                 {/* Bottom Plaque */}
-                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent">
+                <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent z-10">
                   <div className="flex items-center justify-between text-xs font-mono">
                     <div>
                       <span className="text-white font-bold block">ADITYA MOITRA</span>

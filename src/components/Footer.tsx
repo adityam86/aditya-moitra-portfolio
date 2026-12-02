@@ -5,7 +5,12 @@ import { ArrowUp, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { PERSONAL_INFO, NAV_LINKS } from '@/data/portfolioData';
 
 export const Footer: React.FC = () => {
+  const triggerWipe = () => {
+    window.dispatchEvent(new CustomEvent('portfolio:section-wipe'));
+  };
+
   const scrollToTop = () => {
+    triggerWipe();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -19,7 +24,7 @@ export const Footer: React.FC = () => {
           {/* Monogram Brand */}
           <div className="flex flex-col">
             <div className="flex items-center gap-3 mb-2">
-              <span className="font-mono text-xs text-red-500 font-bold">[ AM ]</span>
+              <span className="font-mono text-xs text-red-primary font-bold">[ AM ]</span>
               <span className="text-xl font-display font-normal uppercase tracking-wider text-white">
                 ADITYA MOITRA
               </span>
@@ -35,7 +40,8 @@ export const Footer: React.FC = () => {
               <a
                 key={link.label}
                 href={link.href}
-                className="hover:text-red-500 transition-colors"
+                onClick={triggerWipe}
+                className="hover:text-red-primary transition-colors"
               >
                 {link.label}
               </a>
@@ -48,8 +54,9 @@ export const Footer: React.FC = () => {
               href={PERSONAL_INFO.github}
               target="_blank"
               rel="noopener noreferrer"
+              data-cursor="GITHUB"
               aria-label="GitHub"
-              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-zinc-300 hover:text-white transition-colors"
+              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-primary text-zinc-300 hover:text-white transition-colors"
             >
               <Github className="w-4 h-4" />
             </a>
@@ -57,8 +64,9 @@ export const Footer: React.FC = () => {
               href={PERSONAL_INFO.linkedin}
               target="_blank"
               rel="noopener noreferrer"
+              data-cursor="LINKEDIN"
               aria-label="LinkedIn"
-              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-zinc-300 hover:text-white transition-colors"
+              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-primary text-zinc-300 hover:text-white transition-colors"
             >
               <Linkedin className="w-4 h-4" />
             </a>
@@ -66,26 +74,29 @@ export const Footer: React.FC = () => {
               href={PERSONAL_INFO.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
+              data-cursor="WHATSAPP"
               aria-label="WhatsApp"
-              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-zinc-300 hover:text-white transition-colors"
+              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-primary text-zinc-300 hover:text-white transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
             </a>
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
+              data-cursor="EMAIL"
               aria-label="Email"
-              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-zinc-300 hover:text-white transition-colors"
+              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-primary text-zinc-300 hover:text-white transition-colors"
             >
               <Mail className="w-4 h-4" />
             </a>
 
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-2 px-5 py-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-xs font-mono text-zinc-300 hover:text-white uppercase tracking-wider transition-all"
+              data-cursor="TOP"
+              className="flex items-center gap-2 px-5 py-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-primary text-xs font-mono text-zinc-300 hover:text-white uppercase tracking-wider transition-all"
               aria-label="Back to top"
             >
               <span>TOP</span>
-              <ArrowUp className="w-3.5 h-3.5 text-red-500" />
+              <ArrowUp className="w-3.5 h-3.5 text-red-primary" />
             </button>
           </div>
 

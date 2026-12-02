@@ -50,6 +50,11 @@ export const Navbar: React.FC = () => {
     window.dispatchEvent(new CustomEvent('portfolio:open-resume'));
   };
 
+  const triggerSectionWipe = () => {
+    playClick();
+    window.dispatchEvent(new CustomEvent('portfolio:section-wipe'));
+  };
+
   return (
     <>
       <header
@@ -63,11 +68,11 @@ export const Navbar: React.FC = () => {
             {/* Brand Monogram */}
             <a
               href="#hero"
-              onClick={playClick}
+              onClick={triggerSectionWipe}
               className="flex items-center gap-3 group focus:outline-none shrink-0"
               aria-label="Aditya Moitra Home"
             >
-              <div className="px-2.5 py-1 bg-red-primary text-white font-mono font-black text-xs tracking-wider uppercase group-hover:bg-red-600 transition-colors">
+              <div className="px-2.5 py-1 bg-red-primary text-white font-mono font-black text-xs tracking-wider uppercase group-hover:bg-red-accent transition-colors">
                 AM
               </div>
               <div className="flex flex-col">
@@ -89,7 +94,7 @@ export const Navbar: React.FC = () => {
                     key={link.label}
                     href={link.href}
                     onMouseEnter={playHover}
-                    onClick={playClick}
+                    onClick={triggerSectionWipe}
                     className={`relative py-1 transition-colors ${
                       isActive ? 'text-white font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
@@ -112,6 +117,7 @@ export const Navbar: React.FC = () => {
               <button
                 onClick={openCommandPalette}
                 onMouseEnter={playHover}
+                data-cursor="SEARCH"
                 title="Quick Command Palette (Ctrl+K)"
                 aria-label="Open Command Palette"
                 className="inline-flex items-center gap-1.5 px-2.5 py-2 bg-zinc-900 hover:border-red-primary text-zinc-400 hover:text-white border border-white/10 font-mono text-[10px] uppercase tracking-wider transition-all"
@@ -124,6 +130,7 @@ export const Navbar: React.FC = () => {
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cursor="GITHUB"
                 onMouseEnter={playHover}
                 onClick={playClick}
                 aria-label="GitHub Profile"
@@ -136,6 +143,7 @@ export const Navbar: React.FC = () => {
               <a
                 href={PERSONAL_INFO.resumePath}
                 download="Aditya_Moitra_Resume.pdf"
+                data-cursor="PDF"
                 onMouseEnter={playHover}
                 onClick={playClick}
                 className="group inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-bold tracking-wider uppercase rounded-none bg-zinc-900 hover:bg-red-primary text-white border border-white/10 hover:border-red-primary transition-all duration-200"
@@ -146,9 +154,10 @@ export const Navbar: React.FC = () => {
 
               <a
                 href="#contact"
+                data-cursor="CONTACT"
                 onMouseEnter={playHover}
-                onClick={playClick}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase bg-red-primary hover:bg-red-600 text-white transition-all shadow-[0_0_15px_rgba(229,9,20,0.3)] hover:scale-105 active:scale-95"
+                onClick={triggerSectionWipe}
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase bg-red-primary hover:bg-red-accent text-white transition-all shadow-[0_0_15px_rgba(229,9,20,0.3)] hover:scale-105 active:scale-95"
               >
                 <span>LET&apos;S TALK</span>
               </a>
@@ -201,7 +210,7 @@ export const Navbar: React.FC = () => {
                   key={link.label}
                   href={link.href}
                   onClick={() => {
-                    playClick();
+                    triggerSectionWipe();
                     setMobileMenuOpen(false);
                   }}
                   className="flex items-center justify-between text-zinc-300 hover:text-red-primary py-2.5 border-b border-white/5"
@@ -243,7 +252,10 @@ export const Navbar: React.FC = () => {
 
                 <a
                   href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    triggerSectionWipe();
+                    setMobileMenuOpen(false);
+                  }}
                   className="flex items-center justify-center gap-2 w-full py-3 bg-red-primary text-white font-mono text-xs font-bold tracking-wider uppercase shadow-[0_0_20px_rgba(229,9,20,0.4)]"
                 >
                   <span>LET&apos;S WORK TOGETHER</span>

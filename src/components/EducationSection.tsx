@@ -42,7 +42,7 @@ export const EducationSection: React.FC = () => {
           {/* Left Column: Formal Education */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-              <div className="w-10 h-10 bg-red-600/10 border border-red-600/30 flex items-center justify-center text-red-500">
+              <div className="w-10 h-10 bg-red-primary/10 border border-red-primary/30 flex items-center justify-center text-red-primary">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
@@ -61,14 +61,14 @@ export const EducationSection: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="p-6 bg-[#0E0E12] border border-white/10 hover:border-red-600/50 transition-all duration-300 group relative"
+                  className="p-6 bg-[#0E0E12] border border-white/10 hover:border-red-primary/60 transition-all duration-300 group relative"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
                     <div>
-                      <div className="inline-block px-2.5 py-0.5 bg-red-600/15 border border-red-600/30 text-[10px] font-mono text-red-400 uppercase tracking-widest mb-2">
+                      <div className="inline-block px-2.5 py-0.5 bg-red-primary/15 border border-red-primary/30 text-[10px] font-mono text-red-primary uppercase tracking-widest mb-2">
                         {edu.type === 'degree' ? 'Undergraduate Degree' : 'Secondary School'}
                       </div>
-                      <h4 className="text-xl font-display font-bold text-white group-hover:text-red-500 transition-colors">
+                      <h4 className="text-xl font-display font-bold text-white group-hover:text-red-primary transition-colors">
                         {edu.degree}
                       </h4>
                       <p className="text-sm font-sans text-zinc-400 mt-1">
@@ -77,7 +77,7 @@ export const EducationSection: React.FC = () => {
                     </div>
 
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/60 border border-white/10 text-xs font-mono text-zinc-300 shrink-0">
-                      <Calendar className="w-3.5 h-3.5 text-red-500" />
+                      <Calendar className="w-3.5 h-3.5 text-red-primary" />
                       <span>{edu.period}</span>
                     </div>
                   </div>
@@ -95,7 +95,7 @@ export const EducationSection: React.FC = () => {
           {/* Right Column: Specialized Training */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-              <div className="w-10 h-10 bg-red-600/10 border border-red-600/30 flex items-center justify-center text-red-500">
+              <div className="w-10 h-10 bg-red-primary/10 border border-red-primary/30 flex items-center justify-center text-red-primary">
                 <Award className="w-5 h-5" />
               </div>
               <div>
@@ -114,14 +114,14 @@ export const EducationSection: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.15 }}
-                  className="p-6 bg-[#0E0E12] border border-white/10 hover:border-red-600/50 transition-all duration-300 group"
+                  className="p-6 bg-[#0E0E12] border border-white/10 hover:border-red-primary/60 transition-all duration-300 group"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 mb-3">
                     <div>
-                      <div className="inline-block px-2.5 py-0.5 bg-red-600/15 border border-red-600/30 text-[10px] font-mono text-red-400 uppercase tracking-widest mb-2">
+                      <div className="inline-block px-2.5 py-0.5 bg-red-primary/15 border border-red-primary/30 text-[10px] font-mono text-red-primary uppercase tracking-widest mb-2">
                         Certified Program
                       </div>
-                      <h4 className="text-xl font-display font-bold text-white group-hover:text-red-500 transition-colors">
+                      <h4 className="text-xl font-display font-bold text-white group-hover:text-red-primary transition-colors">
                         {tr.title}
                       </h4>
                       <p className="text-sm font-sans font-semibold text-zinc-300 mt-1">
@@ -130,7 +130,7 @@ export const EducationSection: React.FC = () => {
                     </div>
 
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/60 border border-white/10 text-xs font-mono text-zinc-300 shrink-0">
-                      <Calendar className="w-3.5 h-3.5 text-red-500" />
+                      <Calendar className="w-3.5 h-3.5 text-red-primary" />
                       <span>{tr.period}</span>
                     </div>
                   </div>
@@ -143,7 +143,7 @@ export const EducationSection: React.FC = () => {
                     <ul className="space-y-2">
                       {tr.topics.map((topic, tIdx) => (
                         <li key={tIdx} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-red-primary shrink-0 mt-0.5" />
                           <span>{topic}</span>
                         </li>
                       ))}
@@ -153,9 +153,9 @@ export const EducationSection: React.FC = () => {
               ))}
 
               {/* Verified Badge */}
-              <div className="p-5 bg-gradient-to-r from-red-950/20 to-black border border-red-600/30 flex items-center justify-between">
+              <div className="p-5 bg-gradient-to-r from-red-primary/15 to-black border border-red-primary/30 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-red-600 flex items-center justify-center text-white font-bold text-xs">
+                  <div className="w-8 h-8 bg-red-primary flex items-center justify-center text-white font-bold text-xs">
                     ✓
                   </div>
                   <div>

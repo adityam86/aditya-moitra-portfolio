@@ -1,11 +1,25 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { EXPERIENCES } from '@/data/portfolioData';
 import { Calendar, MapPin, Terminal } from 'lucide-react';
 
 export const ExperienceSection: React.FC = () => {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 78%', 'end 65%'],
+  });
+
+  const spineScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
     <section id="experience" className="relative py-28 sm:py-36 bg-[#070707] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,28 +34,49 @@ export const ExperienceSection: React.FC = () => {
         </div>
 
         {/* Section Headline */}
-        <div className="mb-16 max-w-4xl">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]">
+        <div className="mb-16 max-w-4xl overflow-hidden">
+          <motion.h2
+            initial={reducedMotion ? false : { y: '100%', opacity: 0 }}
+            whileInView={{ y: '0%', opacity: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]"
+          >
             WORK <span className="text-red-primary">EXPERIENCE.</span>
-          </h2>
+          </motion.h2>
           <p className="mt-4 text-zinc-400 text-sm sm:text-base font-mono max-w-xl">
             Verified roles spanning commercial website deployment, digital performance marketing, and hands-on IT operations.
           </p>
         </div>
 
-        {/* Editorial Timeline */}
-        <div className="relative border-l-2 border-zinc-800 ml-4 sm:ml-8 md:ml-12 space-y-12">
+        {/* Editorial Timeline with Scroll-Drawn Crimson Spine */}
+        <div ref={timelineRef} className="relative ml-4 sm:ml-8 md:ml-12 space-y-12">
+          {/* Static Background Spine */}
+          <div aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-[2px] bg-zinc-800" />
+          {/* Scroll-Synchronized Crimson Progress Spine */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: reducedMotion ? 1 : spineScaleY }}
+            className="absolute left-0 top-0 bottom-0 w-[2px] origin-top bg-gradient-to-b from-red-primary via-red-primary to-red-primary/30 shadow-[0_0_12px_rgba(229,9,20,0.65)]"
+          />
+
           {EXPERIENCES.map((exp, idx) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, x: -20 }}
+              initial={reducedMotion ? false : { opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="relative pl-6 sm:pl-10"
             >
-              {/* Bold Red Node */}
-              <div className="absolute -left-[9px] top-1.5 w-4 h-4 bg-red-primary border-2 border-[#070707] shadow-[0_0_12px_rgba(229,9,20,0.8)]" />
+              {/* Bold Red Node centered on the 2px spine */}
+              <motion.div
+                initial={reducedMotion ? false : { scale: 0.6, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.35, delay: idx * 0.1 }}
+                className="absolute -left-[7px] top-1.5 w-4 h-4 bg-red-primary border-2 border-[#070707] shadow-[0_0_12px_rgba(229,9,20,0.8)]"
+              />
 
               {/* Card Container */}
               <div className="bg-[#101012] p-6 sm:p-8 border border-white/10 hover:border-red-primary transition-colors duration-200">
