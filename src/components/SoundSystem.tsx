@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useRef } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
 interface SoundContextType {
@@ -139,10 +139,10 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       <div className="fixed bottom-6 right-6 z-40">
         <button
           onClick={toggleMute}
-          className={`flex items-center gap-2.5 px-3.5 py-2 rounded-full glass-panel border transition-all duration-300 shadow-2xl ${
+          className={`flex items-center gap-2.5 px-3.5 py-2 editorial-panel border transition-all duration-300 shadow-2xl ${
             !isMuted
-              ? 'bg-purple-600/30 border-purple-400 text-purple-200 shadow-[0_0_20px_rgba(168,85,247,0.5)]'
-              : 'border-white/10 text-zinc-400 hover:text-white hover:border-white/20'
+              ? 'bg-red-primary/20 border-red-primary text-white shadow-[0_0_20px_rgba(229,9,20,0.45)]'
+              : 'border-white/10 text-zinc-400 hover:text-white hover:border-red-primary/60'
           }`}
           aria-label={isMuted ? 'Enable Sound Design' : 'Mute Sound Design'}
           title={isMuted ? 'Sound: Muted (Click to enable)' : 'Sound: Enabled (Click to mute)'}
@@ -156,8 +156,8 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             </>
           ) : (
             <>
-              <Volume2 className="w-4 h-4 text-purple-400 animate-pulse" />
-              <span className="text-[11px] font-mono uppercase tracking-wider text-purple-200 hidden sm:inline">
+              <Volume2 className="w-4 h-4 text-red-primary animate-pulse" />
+              <span className="text-[11px] font-mono uppercase tracking-wider text-white hidden sm:inline">
                 AUDIO: ON
               </span>
             </>

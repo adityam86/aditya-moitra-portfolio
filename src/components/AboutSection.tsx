@@ -2,9 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { Code, Layout, Cpu, Megaphone, Video, ArrowUpRight } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
   const capabilities = [
@@ -35,7 +33,7 @@ export const AboutSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Marker */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
           <div className="flex items-center gap-3">
             <span className="px-2 py-0.5 bg-red-primary text-white font-bold">02</span>
             <span className="text-white font-bold tracking-wider">ABOUT // PROFESSIONAL DOSSIER</span>
@@ -45,7 +43,7 @@ export const AboutSection: React.FC = () => {
 
         {/* Headline */}
         <div className="mb-16 max-w-4xl">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white font-sans leading-none">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]">
             A LITTLE <span className="text-red-primary">ABOUT ME.</span>
           </h2>
         </div>

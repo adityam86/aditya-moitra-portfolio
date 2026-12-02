@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
           <div className="flex flex-col">
             <div className="flex items-center gap-3 mb-2">
               <span className="font-mono text-xs text-red-500 font-bold">[ AM ]</span>
-              <span className="text-xl font-display font-black uppercase tracking-wider text-white">
+              <span className="text-xl font-display font-normal uppercase tracking-wider text-white">
                 ADITYA MOITRA
               </span>
             </div>

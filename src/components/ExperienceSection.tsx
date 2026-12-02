@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { EXPERIENCES } from '@/data/portfolioData';
-import { Calendar, MapPin, CheckCircle, Terminal, Briefcase } from 'lucide-react';
+import { Calendar, MapPin, Terminal } from 'lucide-react';
 
 export const ExperienceSection: React.FC = () => {
   return (
@@ -11,7 +11,7 @@ export const ExperienceSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Marker */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
           <div className="flex items-center gap-3">
             <span className="px-2 py-0.5 bg-red-primary text-white font-bold">03</span>
             <span className="text-white font-bold tracking-wider">EXPERIENCE // CAREER RECORD</span>
@@ -21,7 +21,7 @@ export const ExperienceSection: React.FC = () => {
 
         {/* Section Headline */}
         <div className="mb-16 max-w-4xl">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white font-sans leading-none">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]">
             WORK <span className="text-red-primary">EXPERIENCE.</span>
           </h2>
           <p className="mt-4 text-zinc-400 text-sm sm:text-base font-mono max-w-xl">

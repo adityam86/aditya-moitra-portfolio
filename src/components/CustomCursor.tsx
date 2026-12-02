@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 export const CustomCursor: React.FC = () => {
   const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
-  const [isMagnetic, setIsMagnetic] = useState(false);
   const [magneticOffset, setMagneticOffset] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
 
@@ -33,18 +32,15 @@ export const CustomCursor: React.FC = () => {
         const distance = Math.hypot(distanceX, distanceY);
 
         if (distance < 50) {
-          setIsMagnetic(true);
           setMagneticOffset({
             x: -distanceX * 0.25,
             y: -distanceY * 0.25,
           });
         } else {
-          setIsMagnetic(false);
           setMagneticOffset({ x: 0, y: 0 });
         }
       } else {
         setIsHovered(false);
-        setIsMagnetic(false);
         setMagneticOffset({ x: 0, y: 0 });
       }
     };

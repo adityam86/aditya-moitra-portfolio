@@ -9,6 +9,9 @@
   --accent-red-glow: rgba(229, 9, 20, 0.35);
   --glass-bg: rgba(16, 16, 18, 0.75);
   --glass-border: rgba(255, 255, 255, 0.08);
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Space Grotesk', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
@@ -20,7 +23,7 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -76,14 +79,27 @@
   -webkit-text-fill-color: transparent;
 }
 
+.bg-radial-vignette {
+  background: radial-gradient(circle at center, transparent 20%, rgba(7, 7, 7, 0.88) 100%);
+}
+
 /* Editorial Monogram / Index Badge */
 .red-stamp {
   background: #E50914;
   color: #FFFFFF;
-  font-family: monospace;
+  font-family: var(--font-mono);
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom Cursor helpers */
@@ -91,7 +107,7 @@
   .custom-cursor-active {
     cursor: none;
   }
-  
+
   .custom-cursor-active a,
   .custom-cursor-active button,
   .custom-cursor-active input,

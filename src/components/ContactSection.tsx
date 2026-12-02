@@ -13,8 +13,7 @@ import {
   Send, 
   CheckCircle, 
   Copy, 
-  ArrowUpRight,
-  ExternalLink
+  ArrowUpRight 
 } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
@@ -66,18 +65,22 @@ export const ContactSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
+        {/* Section Marker */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
+          <div className="flex items-center gap-3">
+            <span className="px-2 py-0.5 bg-red-primary text-white font-bold">07</span>
+            <span className="text-white font-bold tracking-wider">CONTACT // GET IN TOUCH</span>
+          </div>
+          <div>[ DIRECT CHANNELS ]</div>
+        </div>
+
         {/* Dominant Editorial Call to Action Header */}
         <div className="mb-20">
-          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-red-500 uppercase mb-4">
-            <span className="w-2 h-2 bg-red-600 inline-block" />
-            // SECTION 06 — GET IN TOUCH
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
-              <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-black tracking-tighter uppercase leading-[0.88] text-white">
+              <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-display font-normal tracking-wide uppercase leading-[0.9] text-white">
                 LET&apos;S WORK <br />
-                <span className="text-red-600">TOGETHER.</span>
+                <span className="text-red-primary">TOGETHER.</span>
               </h2>
             </div>
             <div className="lg:col-span-4 lg:pb-2">
@@ -178,7 +181,7 @@ export const ContactSection: React.FC = () => {
                         href={PERSONAL_INFO.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs sm:text-sm font-mono text-white hover:text-red-500 transition-colors"
+                        className="text-xs sm:text-sm font-mono text-white hover:text-red-500 transition-colors break-all"
                       >
                         linkedin.com/in/aditya-moitra
                       </a>
@@ -196,7 +199,7 @@ export const ContactSection: React.FC = () => {
               </div>
 
               {/* Resume Download Banner */}
-              <div className="mt-6 pt-6 border-t border-white/10 flex items-center justify-between">
+              <div className="mt-6 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="text-xs font-display font-bold uppercase tracking-wider text-white">
                     Verified Curriculum Vitae

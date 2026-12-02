@@ -93,7 +93,7 @@ export const Navbar: React.FC = () => {
               <a
                 href={PERSONAL_INFO.resumePath}
                 download="Aditya_Moitra_Resume.pdf"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase rounded-none bg-zinc-900 hover:bg-red-primary text-white border border-white/10 hover:border-red-primary transition-all duration-200"
+                className="group inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase rounded-none bg-zinc-900 hover:bg-red-primary text-white border border-white/10 hover:border-red-primary transition-all duration-200"
               >
                 <Download className="w-3.5 h-3.5 text-red-primary group-hover:text-white" />
                 <span>RESUME</span>

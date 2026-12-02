@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Download, Mail, Compass, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 
 export const HeroSection: React.FC = () => {
@@ -21,7 +21,7 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         
         {/* Top Editorial Index Tag */}
-        <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 mb-10 text-xs font-mono uppercase tracking-widest text-zinc-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-10 text-xs font-mono uppercase tracking-widest text-zinc-400">
           <div className="flex items-center gap-3">
             <span className="px-2 py-0.5 bg-red-primary text-white font-bold">01</span>
             <span className="text-white font-bold tracking-wider">INDEX // PORTFOLIO 2026</span>
@@ -58,7 +58,7 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black uppercase tracking-tighter text-white leading-none font-sans"
+              className="text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-display font-normal uppercase tracking-wide text-white leading-[0.92]"
             >
               ADITYA <br />
               <span className="text-zinc-500 hover:text-white transition-colors duration-300">
@@ -81,19 +81,19 @@ export const HeroSection: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.35 }}
-              className="grid grid-cols-3 gap-4 my-8 max-w-lg border-y border-white/10 py-4 font-mono"
+              className="grid grid-cols-3 gap-2 sm:gap-4 my-8 max-w-lg border-y border-white/10 py-4 font-mono"
             >
               <div>
-                <div className="text-xl sm:text-2xl font-black text-white">05+</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-widest">Projects</div>
+                <div className="text-lg sm:text-2xl font-black text-white">05+</div>
+                <div className="text-[10px] text-zinc-500 uppercase tracking-wider sm:tracking-widest">Projects</div>
               </div>
-              <div className="border-x border-white/10 px-4">
-                <div className="text-xl sm:text-2xl font-black text-red-primary">BCA</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-widest">Graduate</div>
+              <div className="border-x border-white/10 px-2 sm:px-4">
+                <div className="text-lg sm:text-2xl font-black text-red-primary">BCA</div>
+                <div className="text-[10px] text-zinc-500 uppercase tracking-wider sm:tracking-widest">Graduate</div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-black text-white">ACTIVE</div>
-                <div className="text-[10px] text-zinc-500 uppercase tracking-widest">TripMozy</div>
+                <div className="text-lg sm:text-2xl font-black text-white">ACTIVE</div>
+                <div className="text-[10px] text-zinc-500 uppercase tracking-wider sm:tracking-widest">TripMozy</div>
               </div>
             </motion.div>
 

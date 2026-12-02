@@ -196,13 +196,13 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black tracking-tight uppercase mb-8 text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]"
+              className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-normal tracking-wide uppercase mb-8 text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.95)]"
             >
               ADITYA MOITRA
             </motion.h1>
 
             {/* Progress Bar & Percentage: 1% to 100% */}
-            <div className="w-72 sm:w-96 flex flex-col items-center gap-3">
+            <div className="w-full max-w-[260px] sm:max-w-[384px] flex flex-col items-center gap-3">
               {/* Thin Animated Glowing Progress Line */}
               <div className="w-full h-[2px] bg-white/10 rounded-full overflow-hidden relative shadow-[0_0_10px_rgba(0,0,0,0.8)]">
                 <motion.div

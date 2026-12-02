@@ -12,8 +12,7 @@ import {
   Heart, 
   Hotel, 
   Trophy, 
-  ShoppingBag, 
-  Layers
+  ShoppingBag 
 } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
@@ -207,7 +206,7 @@ export const ProjectsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Marker */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-14 text-xs font-mono uppercase tracking-widest text-zinc-500">
           <div className="flex items-center gap-3">
             <span className="px-2 py-0.5 bg-red-primary text-white font-bold">05</span>
             <span className="text-white font-bold tracking-wider">WORKS // SELECTED PROJECTS</span>
@@ -217,7 +216,7 @@ export const ProjectsSection: React.FC = () => {
 
         {/* Section Headline */}
         <div className="mb-16 max-w-4xl">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-white font-sans leading-none">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-normal uppercase tracking-wide text-white leading-[0.95]">
             SELECTED <span className="text-red-primary">PROJECTS.</span>
           </h2>
           <p className="mt-4 text-zinc-400 text-sm sm:text-base font-mono max-w-xl">
@@ -237,7 +236,7 @@ export const ProjectsSection: React.FC = () => {
               className="bg-[#101012] border border-white/10 hover:border-red-primary transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 overflow-hidden group"
             >
               {/* Left Column: Big Mockup Preview */}
-              <div className="lg:col-span-7 aspect-[16/10] bg-black border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
+              <div className="lg:col-span-7 min-h-[250px] sm:min-h-0 sm:aspect-[16/10] bg-black border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
                 {renderMockup(project)}
               </div>
 
