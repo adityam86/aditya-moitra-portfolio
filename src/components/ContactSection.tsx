@@ -9,18 +9,25 @@ import {
   Phone, 
   MapPin, 
   Linkedin, 
+  Github,
   Download, 
   Send, 
   CheckCircle, 
   Copy, 
-  ArrowUpRight 
+  ArrowUpRight,
+  MessageCircle,
+  Loader2,
+  AlertCircle
 } from 'lucide-react';
+
+type FormStatus = 'idle' | 'submitting' | 'delivered' | 'fallback';
 
 export const ContactSection: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [formStatus, setFormStatus] = useState<'idle' | 'prepared'>('idle');
+  const [formStatus, setFormStatus] = useState<FormStatus>('idle');
+  const [statusMessage, setStatusMessage] = useState('');
   const { playClick, playHover } = useSound();
 
   const handleCopy = (text: string, type: 'email' | 'phone') => {
@@ -35,21 +42,55 @@ export const ContactSection: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-
-    playClick();
-    setFormStatus('prepared');
-
-    // Launch default email client with exact pre-filled inquiry
-    const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-      formData.subject || `Inquiry from ${formData.name}`
+  const getMailtoUrl = () =>
+    `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
+      formData.subject || `Inquiry from ${formData.name || 'Portfolio Visitor'}`
     )}&body=${encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     )}`;
 
-    window.open(mailtoUrl, '_blank');
+  const getWhatsAppUrl = () =>
+    `${PERSONAL_INFO.whatsapp}?text=${encodeURIComponent(
+      `Hi Aditya, I'm ${formData.name || 'reaching out from your portfolio'}. ${formData.subject ? `[${formData.subject}] ` : ''}${formData.message}`
+    )}`;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+
+    playClick();
+    setFormStatus('submitting');
+    setStatusMessage('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const result = (await response.json()) as {
+        delivered?: boolean;
+        message?: string;
+      };
+
+      if (response.ok && result.delivered) {
+        setFormStatus('delivered');
+        setStatusMessage('Your inquiry was sent directly to Aditya Moitra.');
+        return;
+      }
+
+      // Honest fallback when RESEND_API_KEY is not configured or provider rejected
+      setFormStatus('fallback');
+      setStatusMessage(
+        result.message || 'Direct server delivery is unavailable right now. Your email draft is ready below.'
+      );
+      window.open(getMailtoUrl(), '_blank');
+    } catch {
+      setFormStatus('fallback');
+      setStatusMessage('Network interruption while reaching /api/contact. Opening direct email client instead.');
+      window.open(getMailtoUrl(), '_blank');
+    }
   };
 
   return (
@@ -83,10 +124,22 @@ export const ContactSection: React.FC = () => {
                 <span className="text-red-primary">TOGETHER.</span>
               </h2>
             </div>
-            <div className="lg:col-span-4 lg:pb-2">
+            <div className="lg:col-span-4 lg:pb-2 space-y-4">
               <p className="text-zinc-400 font-sans text-base sm:text-lg leading-relaxed">
                 Whether you have an upcoming project, open role in web development, or a creative digital marketing venture, I am ready to collaborate.
               </p>
+              <a
+                href={PERSONAL_INFO.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={playHover}
+                onClick={playClick}
+                className="inline-flex items-center gap-2.5 px-5 py-3 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 font-mono text-xs font-bold uppercase tracking-wider transition-all"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>QUICK CHAT ON WHATSAPP</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>
@@ -98,13 +151,13 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Identity Card */}
-            <div className="p-8 bg-[#0D0D10] border border-white/10 relative">
+            <div className="p-6 sm:p-8 bg-[#0D0D10] border border-white/10 relative">
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 bg-red-600 flex items-center justify-center font-display font-black text-white text-2xl tracking-wider">
+                <div className="w-14 h-14 bg-red-600 flex items-center justify-center font-display font-black text-white text-2xl tracking-wider shrink-0">
                   AM
                 </div>
                 <div>
-                  <h3 className="text-2xl font-display font-bold uppercase text-white tracking-wide">
+                  <h3 className="text-2xl font-display font-normal uppercase text-white tracking-wide">
                     {PERSONAL_INFO.name}
                   </h3>
                   <p className="text-xs font-mono text-red-500 uppercase">
@@ -120,12 +173,12 @@ export const ContactSection: React.FC = () => {
               {/* Direct Action Channels */}
               <div className="space-y-3 pt-6 border-t border-white/10">
                 {/* Email */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between group hover:border-red-600/50 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500">
+                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-600/50 transition-colors">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500 shrink-0">
                       <Mail className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Direct Email</div>
                       <a
                         href={`mailto:${PERSONAL_INFO.email}`}
@@ -137,20 +190,21 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <button
                     onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}
-                    className="p-2 text-zinc-400 hover:text-white transition-colors"
+                    className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
                     title="Copy Email"
+                    aria-label="Copy Email"
                   >
                     {copiedEmail ? <CheckCircle className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
 
-                {/* Phone */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between group hover:border-red-600/50 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500">
+                {/* Phone & WhatsApp */}
+                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-600/50 transition-colors">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500 shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Phone &bull; WhatsApp</div>
                       <a
                         href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
@@ -160,22 +214,63 @@ export const ContactSection: React.FC = () => {
                       </a>
                     </div>
                   </div>
-                  <button
-                    onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
-                    className="p-2 text-zinc-400 hover:text-white transition-colors"
-                    title="Copy Phone"
+                  <div className="flex items-center gap-1 shrink-0">
+                    <a
+                      href={PERSONAL_INFO.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-1 bg-emerald-600/15 hover:bg-emerald-600 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-300 hover:text-white uppercase transition-colors"
+                      title="Open WhatsApp Chat"
+                    >
+                      WA
+                    </a>
+                    <button
+                      onClick={() => handleCopy(PERSONAL_INFO.phone, 'phone')}
+                      className="p-2 text-zinc-400 hover:text-white transition-colors"
+                      title="Copy Phone"
+                      aria-label="Copy Phone"
+                    >
+                      {copiedPhone ? <CheckCircle className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* GitHub */}
+                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-600/50 transition-colors">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500 shrink-0">
+                      <Github className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">GitHub Repositories</div>
+                      <a
+                        href={PERSONAL_INFO.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs sm:text-sm font-mono text-white hover:text-red-500 transition-colors break-all"
+                      >
+                        github.com/adityam86
+                      </a>
+                    </div>
+                  </div>
+                  <a
+                    href={PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
+                    aria-label="Open GitHub Profile"
                   >
-                    {copiedPhone ? <CheckCircle className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                  </button>
+                    <ArrowUpRight className="w-4 h-4 text-red-500" />
+                  </a>
                 </div>
 
                 {/* LinkedIn */}
-                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between group hover:border-red-600/50 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500">
+                <div className="p-4 bg-black/60 border border-white/5 flex items-center justify-between gap-2 group hover:border-red-600/50 transition-colors">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 bg-red-600/10 border border-red-600/20 flex items-center justify-center text-red-500 shrink-0">
                       <Linkedin className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">LinkedIn Profile</div>
                       <a
                         href={PERSONAL_INFO.linkedin}
@@ -191,7 +286,8 @@ export const ContactSection: React.FC = () => {
                     href={PERSONAL_INFO.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 text-zinc-400 hover:text-white transition-colors"
+                    className="p-2 text-zinc-400 hover:text-white transition-colors shrink-0"
+                    aria-label="Open LinkedIn Profile"
                   >
                     <ArrowUpRight className="w-4 h-4 text-red-500" />
                   </a>
@@ -223,7 +319,7 @@ export const ContactSection: React.FC = () => {
 
             {/* Availability status */}
             <div className="p-4 bg-[#0A0A0C] border border-white/10 flex items-center gap-3">
-              <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse" />
+              <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shrink-0" />
               <span className="text-xs font-mono uppercase text-zinc-300">
                 STATUS: AVAILABLE FOR NEW FULL-TIME &amp; CONTRACT OPPORTUNITIES
               </span>
@@ -231,47 +327,77 @@ export const ContactSection: React.FC = () => {
 
           </div>
 
-          {/* Right Column: Editorial Contact Form (Honest mailto compilation) */}
+          {/* Right Column: Contact Form with Server API + Honest Fallback */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 bg-[#0D0D10] border border-white/10">
+            <div className="p-6 sm:p-10 bg-[#0D0D10] border border-white/10">
               <div className="mb-6">
-                <h3 className="text-2xl font-display font-bold uppercase tracking-wide text-white">
+                <h3 className="text-2xl font-display font-normal uppercase tracking-wide text-white">
                   Send Direct Inquiry
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                  Submitting directly compiles your message and opens your email application addressed to Aditya Moitra.
+                  Messages submit via <code className="text-red-400 font-mono">/api/contact</code> when enabled, or prepare a pre-filled draft for email and WhatsApp.
                 </p>
               </div>
 
-              {formStatus === 'prepared' ? (
+              {formStatus === 'delivered' ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="p-8 bg-emerald-950/25 border border-emerald-500/40 text-center space-y-4"
+                >
+                  <div className="w-12 h-12 bg-emerald-600 flex items-center justify-center mx-auto text-white">
+                    <CheckCircle className="w-6 h-6" />
+                  </div>
+                  <h4 className="text-2xl font-display font-normal uppercase text-white">Message Delivered</h4>
+                  <p className="text-sm text-zinc-300 max-w-md mx-auto">
+                    {statusMessage}
+                  </p>
+                  <div className="pt-2">
+                    <button
+                      onClick={() => {
+                        setFormData({ name: '', email: '', subject: '', message: '' });
+                        setFormStatus('idle');
+                      }}
+                      className="px-6 py-3 border border-white/20 hover:border-white text-xs font-mono text-zinc-300 hover:text-white tracking-wider uppercase transition-colors"
+                    >
+                      Send Another Inquiry
+                    </button>
+                  </div>
+                </motion.div>
+              ) : formStatus === 'fallback' ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="p-8 bg-red-950/20 border border-red-600/40 text-center space-y-4"
                 >
                   <div className="w-12 h-12 bg-red-600 flex items-center justify-center mx-auto text-white">
-                    <CheckCircle className="w-6 h-6" />
+                    <AlertCircle className="w-6 h-6" />
                   </div>
-                  <h4 className="text-2xl font-display font-bold uppercase text-white">Inquiry Prepared</h4>
+                  <h4 className="text-2xl font-display font-normal uppercase text-white">Email Client Draft Prepared</h4>
                   <p className="text-sm text-zinc-300 max-w-md mx-auto">
-                    Your inquiry has been compiled. If your email client did not automatically launch, click the button below to send or copy Aditya&apos;s email directly.
+                    {statusMessage}
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <a
-                      href={`mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-                        formData.subject || 'Direct Portfolio Inquiry'
-                      )}&body=${encodeURIComponent(
-                        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-                      )}`}
-                      className="px-6 py-3 bg-red-600 hover:bg-red-500 text-xs font-mono text-white tracking-wider uppercase font-bold transition-colors"
+                      href={getMailtoUrl()}
+                      className="px-5 py-3 bg-red-600 hover:bg-red-500 text-xs font-mono text-white tracking-wider uppercase font-bold transition-colors"
                     >
                       Open Email Client
                     </a>
+                    <a
+                      href={getWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-xs font-mono text-white tracking-wider uppercase font-bold transition-colors inline-flex items-center gap-2"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>Send via WhatsApp</span>
+                    </a>
                     <button
                       onClick={() => setFormStatus('idle')}
-                      className="px-6 py-3 border border-white/20 hover:border-white text-xs font-mono text-zinc-300 hover:text-white tracking-wider uppercase transition-colors"
+                      className="px-5 py-3 border border-white/20 hover:border-white text-xs font-mono text-zinc-300 hover:text-white tracking-wider uppercase transition-colors"
                     >
-                      Reset Form
+                      Edit Message
                     </button>
                   </div>
                 </motion.div>
@@ -336,11 +462,21 @@ export const ContactSection: React.FC = () => {
 
                   <button
                     type="submit"
+                    disabled={formStatus === 'submitting'}
                     onMouseEnter={playHover}
-                    className="w-full py-4 bg-red-600 hover:bg-red-500 text-white font-mono font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2"
+                    className="w-full py-4 bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white font-mono font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>COMPILE &amp; DISPATCH INQUIRY</span>
+                    {formStatus === 'submitting' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>SENDING INQUIRY...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>SEND INQUIRY</span>
+                      </>
+                    )}
                   </button>
                 </form>
               )}

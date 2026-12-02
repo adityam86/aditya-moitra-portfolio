@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { PERSONAL_INFO, NAV_LINKS } from '@/data/portfolioData';
 
 export const Footer: React.FC = () => {
@@ -42,15 +42,52 @@ export const Footer: React.FC = () => {
             ))}
           </div>
 
-          {/* Back to top button */}
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-xs font-mono text-zinc-300 hover:text-white uppercase tracking-wider transition-all"
-            aria-label="Back to top"
-          >
-            <span>TOP</span>
-            <ArrowUp className="w-3.5 h-3.5 text-red-500" />
-          </button>
+          {/* Social & Back to top */}
+          <div className="flex items-center gap-3">
+            <a
+              href={PERSONAL_INFO.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-zinc-300 hover:text-white transition-colors"
+            >
+              <Github className="w-4 h-4" />
+            </a>
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-zinc-300 hover:text-white transition-colors"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href={PERSONAL_INFO.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-zinc-300 hover:text-white transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+            </a>
+            <a
+              href={`mailto:${PERSONAL_INFO.email}`}
+              aria-label="Email"
+              className="p-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-zinc-300 hover:text-white transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+
+            <button
+              onClick={scrollToTop}
+              className="flex items-center gap-2 px-5 py-2.5 bg-[#0E0E12] border border-white/10 hover:border-red-600 text-xs font-mono text-zinc-300 hover:text-white uppercase tracking-wider transition-all"
+              aria-label="Back to top"
+            >
+              <span>TOP</span>
+              <ArrowUp className="w-3.5 h-3.5 text-red-500" />
+            </button>
+          </div>
 
         </div>
 

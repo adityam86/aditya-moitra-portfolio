@@ -3,7 +3,42 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { EDITORIAL_SKILL_CATEGORIES, SOFT_SKILLS, SPOKEN_LANGUAGES } from '@/data/portfolioData';
-import { Code, Layout, Megaphone, Cpu, Video, Users } from 'lucide-react';
+import { Code, Layout, Megaphone, Cpu, Video, Users, Palette, Target, Globe, Sparkles } from 'lucide-react';
+
+const CREATIVE_DISCIPLINES = [
+  {
+    code: 'DM-01',
+    title: 'Travel Package Posters & Social Creatives',
+    context: 'TripMozy (Present Role)',
+    summary: 'Designing campaign posters and high-contrast promotional layouts tailored for seasonal travel packages and online promotions.',
+    tags: ['Promotional Posters', 'Social Graphics', 'Brand Framing'],
+    icon: <Palette className="w-4 h-4 text-red-primary" />,
+  },
+  {
+    code: 'DM-02',
+    title: 'Meta Ads Campaign Support',
+    context: 'TripMozy Digital Marketing',
+    summary: 'Supporting Meta Ads execution through audience-aligned creatives, platform copy structuring, and conversion-focused promotion support.',
+    tags: ['Meta Ads', 'Campaign Support', 'Audience Targeting'],
+    icon: <Target className="w-4 h-4 text-red-primary" />,
+  },
+  {
+    code: 'DM-03',
+    title: 'Commercial Website Maintenance',
+    context: 'Production Operations',
+    summary: 'Day-to-day updates, content deployments, and frontend maintenance supporting live company websites and digital visibility.',
+    tags: ['Site Updates', 'Web Ops', 'Content Publishing'],
+    icon: <Globe className="w-4 h-4 text-red-primary" />,
+  },
+  {
+    code: 'DM-04',
+    title: 'Visual Retouching & Short-Form Timing',
+    context: 'Multimedia Editing',
+    summary: 'Applying photography composition principles, crisp photo retouching, and pacing edits for modern digital content streams.',
+    tags: ['Photo Retouching', 'Video Timing', 'Storytelling'],
+    icon: <Sparkles className="w-4 h-4 text-red-primary" />,
+  },
+];
 
 export const SkillsSection: React.FC = () => {
   const categoryIcons: Record<string, React.ReactNode> = {
@@ -37,7 +72,7 @@ export const SkillsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 5 Category Grid */}
+        {/* 5 Category Grid + Soft Skills Card */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {EDITORIAL_SKILL_CATEGORIES.map((cat, idx) => (
             <motion.div
@@ -45,7 +80,7 @@ export const SkillsSection: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
               className={`bg-[#070707] p-6 sm:p-8 border border-white/10 hover:border-red-primary transition-all duration-300 flex flex-col justify-between group ${
                 idx === 0 ? 'md:col-span-2 lg:col-span-1' : ''
               }`}
@@ -98,7 +133,7 @@ export const SkillsSection: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.5 }}
+            transition={{ duration: 0.4, delay: 0.4 }}
             className="bg-[#070707] p-6 sm:p-8 border border-white/10 hover:border-red-primary transition-all duration-300 flex flex-col justify-between"
           >
             <div>
@@ -153,6 +188,63 @@ export const SkillsSection: React.FC = () => {
               COMMUNICATION &bull; LEADERSHIP &bull; COLLABORATION
             </div>
           </motion.div>
+        </div>
+
+        {/* Digital Marketing & Creative Deliverables Showcase */}
+        <div className="mt-16 pt-12 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-red-primary mb-2">
+                <span className="w-2 h-2 bg-red-primary inline-block" />
+                CREATIVE &amp; DIGITAL MARKETING IN PRACTICE
+              </div>
+              <h3 className="text-2xl sm:text-4xl font-display font-normal uppercase tracking-wide text-white">
+                CREATIVE &amp; CAMPAIGN <span className="text-red-primary">DELIVERABLES.</span>
+              </h3>
+            </div>
+            <span className="text-xs font-mono text-zinc-500 uppercase">
+              VERIFIED TRIPMOZY &amp; VISUAL WORKFLOWS
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CREATIVE_DISCIPLINES.map((item) => (
+              <div
+                key={item.code}
+                className="bg-[#070707] p-6 border border-white/10 hover:border-red-primary transition-colors flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-[10px] text-red-primary font-bold tracking-widest">
+                      [ {item.code} ]
+                    </span>
+                    <div className="p-1.5 bg-zinc-900 border border-white/10">
+                      {item.icon}
+                    </div>
+                  </div>
+                  <div className="text-[11px] font-mono text-zinc-500 uppercase mb-1">
+                    {item.context}
+                  </div>
+                  <h4 className="text-base font-bold text-white uppercase tracking-wide mb-2 group-hover:text-red-primary transition-colors">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs text-zinc-400 leading-relaxed font-sans mb-4">
+                    {item.summary}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5 font-mono">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-0.5 bg-zinc-900 border border-white/10 text-[10px] text-zinc-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
       </div>

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Download } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Download, Github } from 'lucide-react';
 import { NAV_LINKS, PERSONAL_INFO } from '@/data/portfolioData';
 
 export const Navbar: React.FC = () => {
@@ -85,10 +85,21 @@ export const Navbar: React.FC = () => {
             </nav>
 
             {/* Right Action CTA Buttons */}
-            <div className="hidden sm:flex items-center gap-4">
-              <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest hidden lg:block">
+            <div className="hidden sm:flex items-center gap-3">
+              <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-widest hidden lg:block mr-1">
                 WEST BENGAL, IN
               </span>
+
+              <a
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                title="GitHub (@adityam86)"
+                className="inline-flex items-center justify-center p-2 bg-zinc-900 hover:bg-red-primary text-zinc-300 hover:text-white border border-white/10 hover:border-red-primary transition-all duration-200"
+              >
+                <Github className="w-4 h-4" />
+              </a>
 
               <a
                 href={PERSONAL_INFO.resumePath}
@@ -143,6 +154,17 @@ export const Navbar: React.FC = () => {
               ))}
 
               <div className="pt-2 flex flex-col gap-3">
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-3 bg-zinc-900 border border-white/10 text-zinc-200 hover:text-white font-mono text-xs tracking-wider uppercase"
+                >
+                  <Github className="w-4 h-4 text-red-primary" />
+                  <span>GITHUB PROFILE</span>
+                </a>
+
                 <a
                   href={PERSONAL_INFO.resumePath}
                   download="Aditya_Moitra_Resume.pdf"
