@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://adityamoitra.dev'),
+  metadataBase: new URL('https://aditya-moitra-portfolio.vercel.app'),
   title: 'ADITYA MOITRA — Digital Creator & Developer',
   description: 'Aditya Moitra. Digital Creator. Developer. Technology Enthusiast. BCA graduate with practical experience in web development, IT operations, and digital marketing.',
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://adityamoitra.dev',
+    url: 'https://aditya-moitra-portfolio.vercel.app',
     title: 'ADITYA MOITRA — Portfolio',
     description: 'Digital Creator. Developer. Technology Enthusiast.',
     siteName: 'Aditya Moitra Portfolio',

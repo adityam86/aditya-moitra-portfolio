@@ -84,7 +84,7 @@ export const HeroSection: React.FC = () => {
               className="grid grid-cols-3 gap-2 sm:gap-4 my-8 max-w-lg border-y border-white/10 py-4 font-mono"
             >
               <div>
-                <div className="text-lg sm:text-2xl font-black text-white">05+</div>
+                <div className="text-lg sm:text-2xl font-black text-white">07</div>
                 <div className="text-[10px] text-zinc-500 uppercase tracking-wider sm:tracking-widest">Projects</div>
               </div>
               <div className="border-x border-white/10 px-2 sm:px-4">

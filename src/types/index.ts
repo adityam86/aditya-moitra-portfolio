@@ -10,10 +10,11 @@ export interface Project {
   features: string[];
   liveUrl?: string;
   githubUrl?: string;
+  imagePath?: string;
   status: 'Live Website' | 'Project Preview' | 'Frontend Web App' | 'Architecture';
   accentColor: string;
   gradient: string;
-  mockupType: 'browser' | 'chat' | 'ngo' | 'resort' | 'sports';
+  mockupType: 'browser' | 'chat' | 'ngo' | 'resort' | 'sports' | 'grocery';
 }
 
 export interface Experience {
