@@ -210,6 +210,7 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://client-tau-ashen-85.vercel.app",
     githubUrl: "https://github.com/adityam86/chatbox",
+    imagePath: "/images/projects/chatbox.png",
     accentColor: "#E50914",
     gradient: "from-red-950/50 via-surface to-background",
     mockupType: "chat"
@@ -233,6 +234,7 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://grocery-store-frontend-steel.vercel.app",
     githubUrl: "https://github.com/adityam86/grocery-store",
+    imagePath: "/images/projects/apna-bazar.png",
     accentColor: "#E50914",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "grocery"
@@ -298,6 +300,7 @@ export const PROJECTS: Project[] = [
       "Category filtering across organic product collections",
       "Mobile-optimized responsive grid layouts"
     ],
+    imagePath: "/images/projects/organiq.jpg",
     accentColor: "#E50914",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "browser"
@@ -318,6 +321,7 @@ export const PROJECTS: Project[] = [
       "Structured backend readiness for Node.js and MongoDB integration",
       "Contact section and query handling layout"
     ],
+    imagePath: "/images/projects/sports-club.jpg",
     accentColor: "#E50914",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "sports"

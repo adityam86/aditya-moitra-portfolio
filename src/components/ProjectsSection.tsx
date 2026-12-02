@@ -31,7 +31,7 @@ export const ProjectsSection: React.FC = () => {
             src={project.imagePath}
             alt={`${project.title} preview`}
             fill
-            className="object-cover object-center scale-[1.01] group-hover:scale-105 transition-transform duration-700"
+            className={`object-cover ${project.mockupType === 'grocery' ? 'object-top' : 'object-center'} scale-[1.01] group-hover:scale-105 transition-transform duration-700`}
             sizes="(max-width: 1024px) 100vw, 680px"
           />
           {/* Subtle Top Browser Strip Overlay */}
