@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Github, CheckCircle2, Layers, Cpu } from 'lucide-react';
 import { Project } from '@/types';
@@ -13,14 +13,31 @@ interface ProjectModalProps {
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const { playClick, playHover } = useSound();
-  if (!project) return null;
 
-  const hasGithub = Boolean(project.githubUrl && project.githubUrl !== '#');
-  const hasLive = Boolean(project.liveUrl && project.liveUrl !== '#');
+  useEffect(() => {
+    if (!project) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [project, onClose]);
+
+  const hasGithub = Boolean(project?.githubUrl && project.githubUrl !== '#');
+  const hasLive = Boolean(project?.liveUrl && project.liveUrl !== '#');
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-y-auto">
+      {project && (
+        <div
+          key={project.id}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} details`}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-y-auto"
+        >
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -146,6 +163,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="CODE"
                   className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/10 transition-colors uppercase"
                 >
                   <Github className="w-3.5 h-3.5 text-red-primary" />
@@ -166,7 +184,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2 bg-red-primary hover:bg-red-600 text-white font-bold transition-all uppercase shadow-[0_0_15px_rgba(229,9,20,0.4)]"
+                  data-cursor="LIVE"
+                  className="inline-flex items-center gap-2 px-5 py-2 bg-red-primary hover:bg-red-accent text-white font-bold transition-all uppercase shadow-[0_0_15px_rgba(229,9,20,0.4)]"
                 >
                   <span>Live View</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -183,8 +202,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           </div>
 
-        </motion.div>
-      </div>
+          </motion.div>
+        </div>
+      )}
     </AnimatePresence>
   );
 };

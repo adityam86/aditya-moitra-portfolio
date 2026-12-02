@@ -28,16 +28,16 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({ children, classNam
       onMouseMove={handleMouseMove}
       className={`group/spot relative overflow-hidden ${className}`}
     >
-      {/* Subtle radial spotlight overlay */}
+      {/* Subtle radial spotlight overlay (absolutely positioned so grid/flex children keep exact layout) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover/spot:opacity-100 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover/spot:opacity-100 transition-opacity duration-300"
         style={{
           background:
             'radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(229, 9, 20, 0.11), transparent 70%)',
         }}
       />
-      <div className="relative z-10 h-full flex flex-col justify-between">{children}</div>
+      {children}
     </div>
   );
 };
