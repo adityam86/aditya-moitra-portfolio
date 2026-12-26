@@ -154,7 +154,14 @@ export const PROJECTS: Project[] = [
     status: "Live Website",
     description: "Production hospitality website for Hill Queen Eco Resort in Murguma, Purulia with room tariffs, categorized galleries, an owner Admin Dashboard, and direct WhatsApp & telephone booking enquiries.",
     longDescription: "Hill Queen Eco Resort is a full-stack hospitality web application engineered with Next.js App Router, TypeScript, Tailwind CSS, and Prisma ORM. Guests can explore luxury nature cottages near Murguma Dam, inspect verified tariffs, browse resort photography, and initiate pre-filled WhatsApp enquiries, while the owner manages pricing, galleries, and contact details via an authenticated admin dashboard.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma ORM"],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma ORM", "PostgreSQL", "jose", "bcryptjs"],
+    techDetails: [
+      { name: "Next.js 14 (App Router), React & TypeScript", purpose: "Server components, SSR pages, server actions, and type-safe resort UI" },
+      { name: "Tailwind CSS & Lucide Icons", purpose: "Responsive mobile-first layout with custom hospitality branding tokens" },
+      { name: "Prisma ORM & PostgreSQL", purpose: "Database schema and CRUD persistence for room tariffs, galleries, and contact settings" },
+      { name: "jose (HS256 JWT) & bcryptjs", purpose: "Password hashing and HTTP-only cookie authentication for the /admin dashboard" },
+      { name: "Next.js Responsive Images & Vercel", purpose: "Optimized resort photography gallery, validated uploads, and production hosting" }
+    ],
     features: [
       "Verified cottage tariffs and scenic Ajodhya Hills gallery",
       "Automated pre-filled WhatsApp & direct phone enquiry flow",
@@ -165,7 +172,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://www.hillqueenecoresorts.com",
     githubUrl: "https://github.com/adityam86/hill-queen-eco-resort",
     imagePath: "/images/projects/hill-queen.jpg",
-    accentColor: "#E50914",
+    accentColor: "#C81E2B",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "resort"
   },
@@ -178,7 +185,16 @@ export const PROJECTS: Project[] = [
     status: "Live Website",
     description: "Full-stack animal welfare platform serving Raniganj, Asansol & Durgapur with emergency rescue reporting, pet adoption, Gaushala cow-care, volunteer onboarding, and Razorpay donations.",
     longDescription: "Ayudar ('The voice of Animals') is a full-stack humanitarian and animal welfare platform built with Next.js, TypeScript, Tailwind CSS, Prisma ORM, Leaflet maps, and Razorpay. It streamlines emergency rescue dispatch across Raniganj, Asansol, and Durgapur, showcases shelter adoption profiles and cow sanctuaries, and includes an admin portal with audit logging.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma ORM", "Leaflet", "Razorpay"],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma ORM", "PostgreSQL", "Leaflet", "Razorpay", "AWS S3"],
+    techDetails: [
+      { name: "Next.js 16, React 19 & TypeScript", purpose: "Full-stack App Router application, server handlers, and type-safe UI" },
+      { name: "Tailwind CSS v4 & Framer Motion", purpose: "Responsive layouts, visual hierarchy, and smooth section transitions" },
+      { name: "Prisma ORM & PostgreSQL (Neon)", purpose: "Persistent records for rescue reports, adoptions, Gaushala, volunteers, and donations" },
+      { name: "Leaflet", purpose: "Interactive geographic maps for pinpointing emergency animal rescue locations" },
+      { name: "Razorpay & qrcode", purpose: "Online donation checkout workflow and QR code generation for donations/verification" },
+      { name: "AWS S3, Vercel Blob & sharp", purpose: "Cloud media storage with presigned URLs and server-side image optimization" },
+      { name: "Zod & Vitest", purpose: "Schema validation for forms/APIs and automated unit testing" }
+    ],
     features: [
       "Emergency animal rescue reporting workflow with Leaflet location maps",
       "Shelter pet adoption directory & dedicated Gaushala cow-care sanctuary",
@@ -189,7 +205,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://www.ayudarindia.com",
     githubUrl: "https://github.com/adityam86/Animal-NGO-Website-",
     imagePath: "/images/projects/ayudar.jpg",
-    accentColor: "#E50914",
+    accentColor: "#C81E2B",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "ngo"
   },
@@ -202,7 +218,16 @@ export const PROJECTS: Project[] = [
     status: "Live Website",
     description: "WhatsApp-inspired real-time messaging app ('Conversations, without the clutter') powered by React, Socket.IO, Express, and MySQL with online presence, typing status, and read receipts.",
     longDescription: "ChatBox is a full-stack real-time chat monorepo pairing a React + Vite client with an Express, Socket.IO, and MySQL server. It supports user discovery, instant two-way messaging, live online/typing presence, single/double delivery & read tick receipts, JWT authentication, Helmet security headers, and Docker deployment.",
-    technologies: ["React", "Vite", "Socket.IO", "Node.js", "Express.js", "MySQL", "JWT"],
+    technologies: ["React", "Vite", "Socket.IO", "Node.js", "Express.js", "MySQL", "JWT", "Docker"],
+    techDetails: [
+      { name: "React 18, Vite 6 & React Router 7", purpose: "Fast SPA frontend, split chat UI, and protected client routing" },
+      { name: "Socket.IO (Client & Server)", purpose: "Instant bidirectional WebSocket messaging, online presence, typing status, and read receipts" },
+      { name: "Node.js & Express.js", purpose: "REST API backend handling user discovery, chats, auth, and media routes" },
+      { name: "MySQL (mysql2)", purpose: "Normalized relational schema for users, conversations, memberships, messages, and reactions" },
+      { name: "jsonwebtoken, bcryptjs & Helmet", purpose: "JWT session auth, password hashing, HTTP security headers, and rate limiting" },
+      { name: "Multer, AWS S3 & date-fns", purpose: "Cloud chat media uploads and human-readable message timestamps" },
+      { name: "Axios, Compression & Docker Compose", purpose: "API requests, response compression, and containerized multi-service deployment" }
+    ],
     features: [
       "Instant bidirectional messaging via Socket.IO WebSockets",
       "User discovery, 1-on-1 conversations, and live typing indicators",
@@ -213,7 +238,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://client-tau-ashen-85.vercel.app",
     githubUrl: "https://github.com/adityam86/chatbox",
     imagePath: "/images/projects/chatbox.png",
-    accentColor: "#E50914",
+    accentColor: "#C81E2B",
     gradient: "from-red-950/50 via-surface to-background",
     mockupType: "chat"
   },
@@ -226,7 +251,17 @@ export const PROJECTS: Project[] = [
     status: "Live Website",
     description: "Modern full-stack Indian grocery marketplace covering Staples & Grains, Spices & Masalas, Dairy & Fresh, Sweets & Snacks, and Beverages with interactive cart and checkout workflows.",
     longDescription: "Apna Bazar is a full-stack Indian grocery e-commerce monorepo built with React (Vite), Redux Toolkit, Tailwind CSS, Express.js, and Socket.IO. Features real-time product filtering across regional Indian grocery categories, interactive CartModal and CheckoutForm workflows, theme toggling, and resilient client-side demo catalog fallback.",
-    technologies: ["React", "Vite", "Redux Toolkit", "Tailwind CSS", "Express.js", "Socket.IO"],
+    technologies: ["React", "Vite", "Redux Toolkit", "Tailwind CSS", "Express.js", "MongoDB", "Socket.IO", "Razorpay"],
+    techDetails: [
+      { name: "React 18, Vite 5 & React Router 6", purpose: "Storefront SPA with category browsing, search, and multi-view navigation" },
+      { name: "Redux Toolkit & React Redux", purpose: "Centralized cart, wishlist, user, and checkout state management" },
+      { name: "Tailwind CSS & Recharts", purpose: "Responsive grocery catalog styling and sales/analytics data charts" },
+      { name: "Node.js, Express.js & Socket.IO", purpose: "REST routes for products, orders, reviews, coupons, invoices, and real-time updates" },
+      { name: "MongoDB & Mongoose", purpose: "Document storage for catalog, carts, orders, reviews, wishlists, and coupons" },
+      { name: "JWT, bcryptjs & Joi", purpose: "Authentication middleware, password hashing, and request payload validation" },
+      { name: "Cloudinary, Multer & Razorpay/Stripe", purpose: "Product image hosting/uploads and payment gateway integration" },
+      { name: "Nodemailer, Twilio, OpenAI & Docker", purpose: "Email/SMS notification configs, AI assistant endpoint, and Docker Compose setup" }
+    ],
     features: [
       "Curated catalogs across Staples, Spices, Dairy, Snacks, and Beverages",
       "Interactive product search, category filters, and Redux cart state",
@@ -237,7 +272,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://grocery-store-frontend-steel.vercel.app",
     githubUrl: "https://github.com/adityam86/grocery-store",
     imagePath: "/images/projects/apna-bazar.png",
-    accentColor: "#E50914",
+    accentColor: "#C81E2B",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "grocery"
   },
@@ -250,7 +285,17 @@ export const PROJECTS: Project[] = [
     status: "Live Website",
     description: "Tournament and athlete management platform featuring public competitions, athlete & coach directories, Razorpay registration workflows, certificate verification, and admin controls.",
     longDescription: "Blue Eagle Esports is a full-stack sports and esports competition portal developed with React, Vite, Redux Toolkit, Tailwind CSS, Mongoose/MongoDB, Recharts, and Razorpay. Includes OTP verification, athlete and coach profiles, achievements showcase, paid tournament registration, digital certificate lookup, and an integrated admin management suite.",
-    technologies: ["React", "Vite", "Redux Toolkit", "Tailwind CSS", "Mongoose", "Razorpay"],
+    technologies: ["React", "Vite", "Redux Toolkit", "Tailwind CSS", "Express.js", "Mongoose", "Razorpay", "PDFKit"],
+    techDetails: [
+      { name: "React 19, Vite 8 & React Router 7", purpose: "Competition hub, athlete/coach directories, dashboards, and certificate lookup UI" },
+      { name: "Redux Toolkit, Axios & Tailwind CSS v4", purpose: "Global state management, API communication, and responsive UI styling" },
+      { name: "React Hook Form, Yup & Hot Toast", purpose: "Schema-validated registration/onboarding forms and user feedback notifications" },
+      { name: "React Dropzone, Compression & sharp", purpose: "Drag-and-drop athlete/document uploads with client and server image optimization" },
+      { name: "Recharts, Framer Motion & React Player", purpose: "Performance analytics charts, UI animations, and embedded match/media video" },
+      { name: "Express 5, MongoDB & Mongoose", purpose: "REST backend managing users, competitions, registrations, logs, and documents" },
+      { name: "PDFKit, qrcode & Razorpay", purpose: "Digital certificate PDF generation, QR authenticity verification, and entry payments" },
+      { name: "JWT, bcryptjs, Nodemailer & Rate Limit", purpose: "Auth security, email OTP verification/password recovery, and abuse protection" }
+    ],
     features: [
       "Public competitions hub with athlete, coach, and achievements directories",
       "Account registration with OTP verification & password recovery flows",
@@ -261,7 +306,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://blue-eagle-esports.vercel.app",
     githubUrl: "https://github.com/adityam86/blue-eagle-esports",
     imagePath: "/images/projects/blue-eagle.png",
-    accentColor: "#E50914",
+    accentColor: "#C81E2B",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "sports"
   },
@@ -275,6 +320,13 @@ export const PROJECTS: Project[] = [
     description: "Multi-page client exhibition and equipment catalogue built for Shree Vinayak Solar featuring TOPCon systems across Tier-1 brands (Luminous, Havells, Eastman, Tata), instant search/filtering, PM Surya Ghar subsidy specs, and WhatsApp enquiry automation.",
     longDescription: "Shree Vinayak Solar is a zero-dependency client showcase and solar equipment catalogue engineered with pure HTML5, CSS3, and modular Vanilla JavaScript. Covers solar panels, inverters, batteries, and accessories with real-time search/brand filtering, technical spec tables, interactive quantity counters, and validated pre-filled WhatsApp quotation flows.",
     technologies: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "SVG Graphics"],
+    techDetails: [
+      { name: "HTML5 & Semantic Structure", purpose: "Multi-page solar equipment catalogue across panels, inverters, batteries, and specs" },
+      { name: "CSS3 & Responsive Grid", purpose: "Mobile-first exhibition showcase layouts, spec tables, and modal styling" },
+      { name: "Modular Vanilla JavaScript", purpose: "Zero-dependency instant search, brand filtering, sorting, and quantity counters" },
+      { name: "SVG Graphics & WhatsApp URI", purpose: "Crisp scalable icons/diagrams and validated 10-digit mobile quotation links" },
+      { name: "Vercel Hosting", purpose: "Fast static deployment with offline-capable client-side configuration" }
+    ],
     features: [
       "Interactive multi-category catalogue across Panels, Inverters, Batteries & Accessories",
       "Real-time search, brand filtering, and price/alphabetical sorting",
@@ -284,13 +336,45 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://shree-vinayak-solar-demo.vercel.app",
     imagePath: "/images/projects/shree-vinayak-solar.jpg",
-    accentColor: "#E50914",
+    accentColor: "#C81E2B",
+    gradient: "from-red-950/40 via-surface to-background",
+    mockupType: "browser"
+  },
+  {
+    id: "tripmozy-smart-tour",
+    number: "07",
+    title: "TRIPMOZY SMART TOUR BOOKING",
+    subtitle: "Private Tour Commissioning & Cab Dispatch App (Web & Android)",
+    category: "Web & Android Travel Platform",
+    status: "Live Website",
+    description: "Multi-role Indian tour commissioning marketplace and cab dispatch platform (Web App + PWA + Google Play Android closed-testing app) with 5/6-step brief builder, 1:1 operator hold, escrow breakdown, and partner dashboards.",
+    longDescription: "TripMozy Smart Tour Booking connects travelers with GST-verified regional tour operators and cab captains across India. Features a 5-step homepage request brief and expanded 6-step Tailoring Studio (/smart-tour-booking), curated circuit catalog with day-by-day package details (/tour-package), live 30% advance escrow + 5% GST / 70% balance calculations, 3-role email OTP authentication (Traveler, Tour Operator, Cab Captain), exclusive 15-minute quote hold with 4s dispatch polling, installable PWA shell, and an Android closed-testing app (com.tripmozy.androidapp).",
+    technologies: ["HTML5", "CSS3", "JavaScript", "PWA", "REST API", "Android (Google Play Testing)", "Vercel"],
+    techDetails: [
+      { name: "HTML5 & Custom CSS3 Variables", purpose: "Editorial multi-portal UI across /, /smart-tour-booking, /tour-package, /booking, /partner/dashboard & /captain-dashboard" },
+      { name: "JavaScript (Client-Side)", purpose: "5/6-step brief builder, 21-city autocomplete, route prefill, dynamic budget/30% escrow+GST calculators, catalog filtering & 4s polling sync" },
+      { name: "Web App Manifest (PWA)", purpose: "Standalone installable experience with maskable icons and quick shortcuts for Studio, Bookings & Operator Desk" },
+      { name: "REST API (/api/*) & Multi-Role Auth", purpose: "Backend endpoints for package data, email/phone sign-in, 6-digit email OTP verification & Traveler/Operator/Captain dashboards" },
+      { name: "Google Play Testing (Android)", purpose: "Closed-testing Android app (com.tripmozy.androidapp) extending the platform to mobile travelers" },
+      { name: "Vercel Hosting & Google Fonts", purpose: "Live CDN web deployment with Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono typography" }
+    ],
+    features: [
+      "5/6-step tour brief builder with 21-destination autocomplete & custom itinerary toggle",
+      "Live budget slider & automatic 30% advance escrow (+5% GST) / 70% balance calculator",
+      "Curated Indian circuits with one-click form prefill, filters, sorting & day-by-day detail views",
+      "Multi-role portals & auth for Travelers, Tour Operators (15m exclusive hold), and Cab Captains (fare bargaining)",
+      "Installable PWA manifest with shortcuts & Google Play Android closed-testing app (com.tripmozy.androidapp)"
+    ],
+    liveUrl: "https://tripmozy-smart-tour-booking.vercel.app/",
+    playStoreUrl: "https://play.google.com/apps/testing/com.tripmozy.androidapp",
+    imagePath: "/images/projects/tripmozy-app.jpg",
+    accentColor: "#C81E2B",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "browser"
   },
   {
     id: "organiq",
-    number: "07",
+    number: "08",
     title: "ORGANIQ",
     subtitle: "Modern Organic Lifestyle Web App",
     category: "Frontend Web Application",
@@ -298,6 +382,11 @@ export const PROJECTS: Project[] = [
     description: "Multi-page application built using HTML, CSS, JavaScript and Tailwind CSS, with interactive components and responsive layouts.",
     longDescription: "Organiq is a multi-page digital catalog and storefront experience celebrating organic lifestyle products. Built with HTML5, CSS3, JavaScript, and Tailwind CSS, featuring interactive UI components, category browsing, and responsive grid layouts.",
     technologies: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS"],
+    techDetails: [
+      { name: "HTML5 & CSS3", purpose: "Multi-page semantic storefront structure, navigation, and custom editorial accents" },
+      { name: "Tailwind CSS", purpose: "Responsive product grid layouts, spacing system, and utility-driven styling" },
+      { name: "JavaScript", purpose: "Interactive UI components, navigation controls, and organic category browsing" }
+    ],
     features: [
       "Multi-page architecture with structured navigation",
       "Interactive component library with editorial accents",
@@ -305,13 +394,13 @@ export const PROJECTS: Project[] = [
       "Mobile-optimized responsive grid layouts"
     ],
     imagePath: "/images/projects/organiq.jpg",
-    accentColor: "#E50914",
+    accentColor: "#C81E2B",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "browser"
   },
   {
     id: "sports-club",
-    number: "08",
+    number: "09",
     title: "SPORTS CLUB WEBSITE",
     subtitle: "Athletic Club & Membership Portal",
     category: "Full-Stack Architecture",
@@ -319,6 +408,11 @@ export const PROJECTS: Project[] = [
     description: "A multi-page sports club website with homepage, functional pages and contact section, structured for Node.js and MongoDB backend integration.",
     longDescription: "A multi-page sports club portal created for athletic teams, academy members, and event organizers. Featuring fixtures, academy sections, membership pages, and contact management structured for Node.js API endpoints and MongoDB document storage.",
     technologies: ["Node.js", "MongoDB", "Express.js", "HTML5", "Tailwind CSS"],
+    techDetails: [
+      { name: "HTML5 & Tailwind CSS", purpose: "Multi-page club portal with fixtures, schedules, membership, academy, and contact layouts" },
+      { name: "Node.js & Express.js (Architecture)", purpose: "Backend API routing structure designed for contact queries and membership endpoints" },
+      { name: "MongoDB (Architecture)", purpose: "Document data model structured for members, academy directories, and event fixtures" }
+    ],
     features: [
       "Multi-page club layout with fixtures and event schedules",
       "Membership registration and academy training directory",
@@ -326,7 +420,7 @@ export const PROJECTS: Project[] = [
       "Contact section and query handling layout"
     ],
     imagePath: "/images/projects/sports-club.jpg",
-    accentColor: "#E50914",
+    accentColor: "#C81E2B",
     gradient: "from-red-950/40 via-surface to-background",
     mockupType: "sports"
   }

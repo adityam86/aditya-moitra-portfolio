@@ -2,13 +2,57 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Printer, FileText, Eye, ExternalLink, MapPin, Mail, Phone } from 'lucide-react';
-import { PERSONAL_INFO, EXPERIENCES, PROJECTS, EDUCATION, TRAINING, EDITORIAL_SKILL_CATEGORIES } from '@/data/portfolioData';
+import { X, Download, Printer, FileText, Eye, ExternalLink } from 'lucide-react';
+import {
+  PERSONAL_INFO,
+  EXPERIENCES,
+  PROJECTS,
+  EDUCATION,
+  TRAINING,
+  SOFT_SKILLS,
+  SPOKEN_LANGUAGES,
+} from '@/data/portfolioData';
 import { useSound } from '@/components/SoundSystem';
 
 interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
+}
+
+const SKILL_ROWS = [
+  {
+    label: 'Languages',
+    value: 'TypeScript, JavaScript, HTML5, CSS3, Python (Basic), Java (Basic)',
+  },
+  {
+    label: 'Frontend & Mobile',
+    value: 'React, Next.js, Vite, Tailwind CSS, Redux Toolkit, React Router, React Hook Form, Framer Motion, Recharts, PWA, Android (Google Play Testing)',
+  },
+  {
+    label: 'Backend & Security',
+    value: 'Node.js, Express.js, REST APIs, Socket.IO, JWT / jose Auth, bcryptjs, Helmet, Zod, Joi, Yup, Nodemailer',
+  },
+  {
+    label: 'Databases & ORM',
+    value: 'PostgreSQL (Neon), MySQL (mysql2), MongoDB, Mongoose, Prisma ORM',
+  },
+  {
+    label: 'Cloud, Tools & Testing',
+    value: 'Git, GitHub, VS Code, Vercel, Docker (Basic), AWS S3, Cloudinary, Vercel Blob, Razorpay, Leaflet, PDFKit, qrcode, sharp, Vitest',
+  },
+  {
+    label: 'Marketing & Office',
+    value: 'Meta Ads, Promotional Poster Design, Social Media Creatives, Microsoft Excel, Antigravity (Basic)',
+  },
+];
+
+function formatProjectTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/\bNgo\b/, 'NGO')
+    .replace(/\bChatbox\b/, 'ChatBox')
+    .replace(/\bTripmozy\b/, 'TripMozy');
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
@@ -50,7 +94,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           aria-label="Resume Preview"
         >
           {/* Top Toolbar */}
-          <div className="p-4 sm:p-6 border-b border-bone/10 bg-surface flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 border-b border-bone/10 bg-surface flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="px-2.5 py-1 bg-red-primary text-bone font-mono text-xs font-bold">
                 CV // 2026
@@ -98,7 +142,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 rel="noopener noreferrer"
                 onMouseEnter={playHover}
                 onClick={playClick}
-                className="px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-200 hover:text-white inline-flex items-center gap-1.5 uppercase"
+                className="px-3 py-1.5 bg-surface-elevated hover:bg-background border border-bone/15 text-bone/85 hover:text-bone inline-flex items-center gap-1.5 uppercase"
                 title="Open Dedicated Printable Resume Page"
               >
                 <Printer className="w-3.5 h-3.5 text-red-primary" />
@@ -111,7 +155,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 download="Aditya_Moitra_Resume.pdf"
                 onMouseEnter={playHover}
                 onClick={playClick}
-                className="px-3.5 py-1.5 bg-red-primary hover:bg-red-600 text-white font-bold inline-flex items-center gap-1.5 uppercase"
+                className="px-3.5 py-1.5 bg-red-primary hover:bg-red-accent text-white font-bold inline-flex items-center gap-1.5 uppercase"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>PDF</span>
@@ -122,7 +166,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   playClick();
                   onClose();
                 }}
-                className="p-1.5 bg-zinc-900 hover:bg-red-primary text-zinc-400 hover:text-white border border-white/15 transition-colors"
+                className="p-1.5 bg-surface-elevated hover:bg-red-primary text-stone hover:text-white border border-bone/15 transition-colors"
                 aria-label="Close resume preview"
               >
                 <X className="w-4 h-4" />
@@ -131,17 +175,17 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           </div>
 
           {/* Body */}
-          <div className="flex-1 overflow-y-auto p-5 sm:p-8">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-background/80">
             {viewMode === 'pdf' ? (
               <div className="space-y-4">
-                <div className="w-full h-[65vh] border border-white/15 bg-zinc-950">
+                <div className="w-full h-[65vh] border border-bone/15 bg-surface">
                   <iframe
                     src={`${PERSONAL_INFO.resumePath}#view=FitH`}
                     title="Aditya Moitra Resume PDF"
                     className="w-full h-full"
                   />
                 </div>
-                <p className="text-xs font-mono text-zinc-400 text-center">
+                <p className="text-xs font-mono text-stone text-center">
                   Mobile browser PDF preview unavailable?{' '}
                   <a
                     href={PERSONAL_INFO.resumePath}
@@ -150,51 +194,102 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   >
                     Download Aditya_Moitra_Resume.pdf
                   </a>{' '}
-                  or switch to <button onClick={() => setViewMode('interactive')} className="text-white underline">Full CV</button>.
+                  or switch to <button onClick={() => setViewMode('interactive')} className="text-bone underline">Full CV</button>.
                 </p>
               </div>
             ) : (
-              <div className="space-y-8 font-sans text-zinc-300">
-                {/* Identity Header */}
-                <div className="pb-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <div>
-                    <h4 className="text-3xl sm:text-4xl font-display font-normal text-white uppercase tracking-wide">
-                      ADITYA MOITRA
-                    </h4>
-                    <p className="text-xs font-mono text-red-primary uppercase tracking-widest mt-1">
-                      {PERSONAL_INFO.headline}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-3 text-xs font-mono text-zinc-400">
-                    <span className="inline-flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-red-primary" /> {PERSONAL_INFO.location}</span>
-                    <span className="inline-flex items-center gap-1"><Phone className="w-3.5 h-3.5 text-red-primary" /> {PERSONAL_INFO.phone}</span>
-                    <span className="inline-flex items-center gap-1"><Mail className="w-3.5 h-3.5 text-red-primary" /> {PERSONAL_INFO.email}</span>
-                  </div>
-                </div>
+              <div
+                className="max-w-[210mm] mx-auto bg-white text-[#111111] px-6 py-7 sm:px-10 sm:py-9 shadow-xl"
+                style={{ fontFamily: '"Liberation Sans", Helvetica, Arial, sans-serif' }}
+              >
+                {/* Header */}
+                <header className="mb-3">
+                  <h4 className="text-[26px] sm:text-[28px] font-bold tracking-[0.02em] leading-none text-black uppercase">
+                    {PERSONAL_INFO.name}
+                  </h4>
+                  <p className="text-[11.5px] font-bold tracking-[0.03em] text-[#222222] uppercase mt-1">
+                    WEB DEVELOPER | IT EXECUTIVE | DIGITAL MARKETING
+                  </p>
+                  <p className="text-[10.8px] text-[#222222] mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                    <span>{PERSONAL_INFO.location}</span>
+                    <span className="text-[#666666]">|</span>
+                    <a
+                      href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
+                      className="underline decoration-[#999999] underline-offset-2 hover:text-black"
+                    >
+                      {PERSONAL_INFO.phone}
+                    </a>
+                    <span className="text-[#666666]">|</span>
+                    <a
+                      href={`mailto:${PERSONAL_INFO.email}`}
+                      className="underline decoration-[#999999] underline-offset-2 hover:text-black"
+                    >
+                      {PERSONAL_INFO.email}
+                    </a>
+                    <span className="text-[#666666]">|</span>
+                    <a
+                      href={PERSONAL_INFO.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#999999] underline-offset-2 hover:text-black"
+                    >
+                      LinkedIn
+                    </a>
+                    <span className="text-[#666666]">|</span>
+                    <a
+                      href={PERSONAL_INFO.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#999999] underline-offset-2 hover:text-black"
+                    >
+                      GitHub
+                    </a>
+                    <span className="text-[#666666]">|</span>
+                    <a
+                      href="https://aditya-moitra-portfolio.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#999999] underline-offset-2 hover:text-black"
+                    >
+                      Portfolio
+                    </a>
+                  </p>
+                </header>
 
                 {/* Professional Summary */}
-                <div>
-                  <h5 className="text-xs font-mono uppercase tracking-widest text-red-primary mb-2">// SUMMARY</h5>
-                  <p className="text-sm leading-relaxed text-zinc-300">
-                    {PERSONAL_INFO.about.lead} {PERSONAL_INFO.about.p1}
+                <section className="mt-3">
+                  <h5 className="text-[11.5px] font-bold tracking-[0.03em] uppercase text-black border-b border-[#111111] pb-0.5 mb-1.5">
+                    Professional Summary
+                  </h5>
+                  <p className="text-[10.8px] leading-[1.36] text-[#1a1a1a]">
+                    BCA graduate targeting Web Developer and IT Executive roles, with practical
+                    experience in full-stack web development, website maintenance, IT operations,
+                    technical support, and digital marketing. Currently working at TripMozy,
+                    maintaining the company website, designing promotional creatives, and supporting
+                    Meta Ads campaigns. Previously served as IT Head (Executive) at Hotel Atithi,
+                    managing day-to-day IT operations and troubleshooting. Shipped 7 live web
+                    deployments (including an Android closed-testing app on Google Play) across
+                    Next.js, React, TypeScript, Tailwind CSS, Node.js, Express.js, Prisma ORM,
+                    MongoDB, PostgreSQL, and MySQL.
                   </p>
-                </div>
+                </section>
 
-                {/* Experience */}
-                <div>
-                  <h5 className="text-xs font-mono uppercase tracking-widest text-red-primary mb-3">// WORK EXPERIENCE</h5>
-                  <div className="space-y-4">
+                {/* Work Experience */}
+                <section className="mt-3">
+                  <h5 className="text-[11.5px] font-bold tracking-[0.03em] uppercase text-black border-b border-[#111111] pb-0.5 mb-1.5">
+                    Work Experience
+                  </h5>
+                  <div className="space-y-2">
                     {EXPERIENCES.map((exp) => (
-                      <div key={exp.id} className="p-4 bg-zinc-950 border border-white/10">
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                          <div>
-                            <span className="font-bold text-white uppercase">{exp.company}</span>
-                            <span className="text-zinc-500 mx-2">&bull;</span>
-                            <span className="text-xs font-mono text-red-primary">{exp.role}</span>
-                          </div>
-                          <span className="text-xs font-mono text-zinc-400">{exp.period}</span>
+                      <div key={exp.id}>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="text-[11px] font-bold text-black">{exp.role}</span>
+                          <span className="text-[10.2px] italic text-[#222222] whitespace-nowrap">
+                            {exp.period}
+                          </span>
                         </div>
-                        <ul className="space-y-1 text-xs text-zinc-400 list-disc list-inside">
+                        <div className="text-[10.5px] italic text-[#2b2b2b] mb-0.5">{exp.company}</div>
+                        <ul className="list-disc pl-4 space-y-0.5 text-[10.5px] leading-[1.32] text-[#1a1a1a]">
                           {exp.responsibilities.map((item, idx) => (
                             <li key={idx}>{item}</li>
                           ))}
@@ -202,76 +297,151 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                       </div>
                     ))}
                   </div>
-                </div>
+                </section>
 
                 {/* Projects */}
-                <div>
-                  <h5 className="text-xs font-mono uppercase tracking-widest text-red-primary mb-3">// PROJECTS ({PROJECTS.length})</h5>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <section className="mt-3">
+                  <h5 className="text-[11.5px] font-bold tracking-[0.03em] uppercase text-black border-b border-[#111111] pb-0.5 mb-1.5">
+                    Projects &amp; Technology Breakdown
+                  </h5>
+                  <div className="space-y-2.5">
                     {PROJECTS.map((proj) => (
-                      <div key={proj.id} className="p-3.5 bg-zinc-950 border border-white/10 flex flex-col justify-between">
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-xs text-white uppercase">{proj.number}. {proj.title}</span>
-                            {proj.liveUrl && (
-                              <a
-                                href={proj.liveUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-[10px] font-mono text-red-primary hover:underline shrink-0"
-                              >
-                                LIVE &rarr;
-                              </a>
-                            )}
+                      <div key={proj.id}>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <div className="text-[10.8px] text-black">
+                            <span className="font-bold">
+                              {proj.number}. {formatProjectTitle(proj.title)}
+                            </span>{' '}
+                            <span className="text-[9.8px] italic text-[#444444]">
+                              &mdash; {proj.category}
+                            </span>
                           </div>
-                          <p className="text-[11px] text-zinc-400 mt-1 line-clamp-2">{proj.description}</p>
+                          {(proj.liveUrl || proj.playStoreUrl || proj.githubUrl) && (
+                            <div className="text-[10px] text-[#222222] whitespace-nowrap flex flex-wrap items-center gap-1.5 shrink-0">
+                              {proj.liveUrl && (
+                                <a
+                                  href={proj.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline decoration-[#999999] underline-offset-2 hover:text-black"
+                                >
+                                  {proj.playStoreUrl ? 'Live Web App' : 'Live Website'}
+                                </a>
+                              )}
+                              {proj.liveUrl && proj.playStoreUrl && (
+                                <span className="text-[#666666]">|</span>
+                              )}
+                              {proj.playStoreUrl && (
+                                <a
+                                  href={proj.playStoreUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline decoration-[#999999] underline-offset-2 hover:text-black"
+                                >
+                                  Android (Testing)
+                                </a>
+                              )}
+                              {(proj.liveUrl || proj.playStoreUrl) && proj.githubUrl && (
+                                <span className="text-[#666666]">|</span>
+                              )}
+                              {proj.githubUrl && (
+                                <a
+                                  href={proj.githubUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="underline decoration-[#999999] underline-offset-2 hover:text-black"
+                                >
+                                  GitHub
+                                </a>
+                              )}
+                            </div>
+                          )}
                         </div>
-                        <div className="text-[10px] font-mono text-zinc-500 mt-2">
-                          {proj.technologies.slice(0, 4).join(' • ')}
-                        </div>
+                        <p className="text-[10.2px] leading-[1.3] text-[#1a1a1a] mt-0.5">{proj.description}</p>
+                        {proj.techDetails && proj.techDetails.length > 0 && (
+                          <ul className="mt-1 pl-2.5 border-l border-[#cccccc] space-y-0.5 text-[9.7px] leading-[1.28] text-[#222222]">
+                            {proj.techDetails.map((detail) => (
+                              <li key={detail.name}>
+                                <span className="font-bold text-black">{detail.name}:</span>{' '}
+                                {detail.purpose}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     ))}
                   </div>
-                </div>
+                </section>
 
-                {/* Education & Training */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <h5 className="text-xs font-mono uppercase tracking-widest text-red-primary mb-3">// EDUCATION</h5>
-                    <div className="space-y-2">
-                      {EDUCATION.map((edu) => (
-                        <div key={edu.id} className="p-3 bg-zinc-950 border border-white/10">
-                          <div className="font-bold text-xs text-white">{edu.degree}</div>
-                          <div className="text-[11px] text-zinc-400">{edu.institution} ({edu.period})</div>
+                {/* Education */}
+                <section className="mt-3">
+                  <h5 className="text-[11.5px] font-bold tracking-[0.03em] uppercase text-black border-b border-[#111111] pb-0.5 mb-1.5">
+                    Education
+                  </h5>
+                  <div className="space-y-1 text-[10.5px]">
+                    {EDUCATION.map((edu) => (
+                      <div key={edu.id} className="flex flex-wrap items-baseline justify-between gap-2 text-[#111111]">
+                        <div>
+                          <span className="font-bold text-black">{edu.degree}</span> &ndash; {edu.institution}
                         </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h5 className="text-xs font-mono uppercase tracking-widest text-red-primary mb-3">// TRAINING</h5>
-                    <div className="space-y-2">
-                      {TRAINING.map((tr) => (
-                        <div key={tr.id} className="p-3 bg-zinc-950 border border-white/10">
-                          <div className="font-bold text-xs text-white">{tr.title}</div>
-                          <div className="text-[11px] text-zinc-400">{tr.organization} ({tr.period})</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Core Stack */}
-                <div>
-                  <h5 className="text-xs font-mono uppercase tracking-widest text-red-primary mb-2">// TECHNICAL &amp; CREATIVE SKILLS</h5>
-                  <div className="space-y-2 text-xs">
-                    {EDITORIAL_SKILL_CATEGORIES.map((cat) => (
-                      <div key={cat.category} className="flex flex-wrap gap-x-2">
-                        <span className="font-mono font-bold text-white">{cat.category}:</span>
-                        <span className="text-zinc-400">{cat.skills.join(', ')}</span>
+                        <span className="text-[10.2px] italic text-[#222222] whitespace-nowrap">{edu.period}</span>
                       </div>
                     ))}
                   </div>
-                </div>
+                </section>
+
+                {/* Training & Experience */}
+                <section className="mt-3">
+                  <h5 className="text-[11.5px] font-bold tracking-[0.03em] uppercase text-black border-b border-[#111111] pb-0.5 mb-1.5">
+                    Training &amp; Experience
+                  </h5>
+                  <div className="space-y-1.5">
+                    {TRAINING.map((tr) => (
+                      <div key={tr.id}>
+                        <div className="text-[10.5px] text-black">
+                          <span className="font-bold">{tr.title}</span> &ndash; {tr.organization}{' '}
+                          <span className="italic text-[#222222]">({tr.period})</span>
+                        </div>
+                        <p className="text-[10.2px] leading-[1.3] text-[#1a1a1a]">
+                          {tr.topics.join('; ')}.
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Technical Skills */}
+                <section className="mt-3">
+                  <h5 className="text-[11.5px] font-bold tracking-[0.03em] uppercase text-black border-b border-[#111111] pb-0.5 mb-1.5">
+                    Technical Skills
+                  </h5>
+                  <table className="w-full border-collapse text-[10.2px] leading-[1.3]">
+                    <tbody>
+                      {SKILL_ROWS.map((row) => (
+                        <tr key={row.label}>
+                          <td className="w-40 py-0.5 pr-3 font-bold text-black align-top whitespace-nowrap">
+                            {row.label}
+                          </td>
+                          <td className="py-0.5 text-[#1a1a1a] align-top">{row.value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+
+                {/* Soft Skills & Languages */}
+                <section className="mt-3">
+                  <h5 className="text-[11.5px] font-bold tracking-[0.03em] uppercase text-black border-b border-[#111111] pb-0.5 mb-1.5">
+                    Soft Skills &amp; Languages
+                  </h5>
+                  <p className="text-[10.4px] leading-[1.38] text-[#1a1a1a]">
+                    <span className="font-bold text-black">Soft Skills:</span> {SOFT_SKILLS.join(', ')}
+                  </p>
+                  <p className="text-[10.4px] leading-[1.38] text-[#1a1a1a]">
+                    <span className="font-bold text-black">Languages:</span>{' '}
+                    {SPOKEN_LANGUAGES.map((l) => `${l.language} (${l.level})`).join(', ')}
+                  </p>
+                </section>
               </div>
             )}
           </div>

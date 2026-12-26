@@ -92,9 +92,9 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: 'flex', gap: '36px', color: '#ECE8E1' }}>
-            <span>08 PROJECTS</span>
+            <span>09 PROJECTS</span>
             <span style={{ color: '#C81E2B' }}>&bull;</span>
-            <span>06 LIVE DEPLOYMENTS</span>
+            <span>07 LIVE DEPLOYMENTS</span>
             <span style={{ color: '#C81E2B' }}>&bull;</span>
             <span>NEXT.JS / REACT / NODE</span>
           </div>

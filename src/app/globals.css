@@ -117,3 +117,15 @@
     cursor: none;
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10.5mm 12.5mm 9.5mm 12.5mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}

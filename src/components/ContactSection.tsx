@@ -314,7 +314,7 @@ export const ContactSection: React.FC = () => {
                     Verified Curriculum Vitae
                   </div>
                   <div className="text-[11px] font-mono text-stone">
-                    PDF Document &bull; 30.9 KB
+                    PDF Document &bull; 114.6 KB
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">

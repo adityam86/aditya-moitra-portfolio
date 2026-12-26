@@ -7,8 +7,10 @@ export interface Project {
   description: string;
   longDescription: string;
   technologies: string[];
+  techDetails?: { name: string; purpose: string }[];
   features: string[];
   liveUrl?: string;
+  playStoreUrl?: string;
   githubUrl?: string;
   imagePath?: string;
   status: 'Live Website' | 'Project Preview' | 'Frontend Web App' | 'Architecture';

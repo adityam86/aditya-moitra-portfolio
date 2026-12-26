@@ -124,29 +124,42 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <div>
               <h4 className="text-xs font-mono uppercase tracking-widest text-red-primary mb-3 flex items-center gap-2">
                 <Cpu className="w-4 h-4" />
-                <span>Technology Stack</span>
+                <span>Technology Stack &amp; Usage</span>
               </h4>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1 bg-zinc-900 text-zinc-200 border border-white/10 text-xs font-mono"
+                    className="px-3 py-1 bg-surface-alt text-bone/90 border border-bone/10 text-xs font-mono"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
+              {project.techDetails && project.techDetails.length > 0 && (
+                <ul className="mt-4 space-y-1.5 font-sans">
+                  {project.techDetails.map((detail) => (
+                    <li
+                      key={detail.name}
+                      className="text-xs text-stone leading-relaxed bg-surface-alt px-3 py-2 border border-bone/10"
+                    >
+                      <span className="font-mono font-semibold text-bone">{detail.name}:</span>{' '}
+                      <span>{detail.purpose}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             {/* Verified Link Status */}
-            {(!hasGithub || !hasLive) && (
-              <div className="p-4 bg-zinc-950 border border-white/10 text-xs text-zinc-400 flex flex-col gap-1 font-mono">
+            {!hasGithub && !hasLive && !project.playStoreUrl && (
+              <div className="p-4 bg-surface-alt border border-bone/10 text-xs text-stone flex flex-col gap-1 font-mono">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-white font-bold">STATUS: {project.status.toUpperCase()}</span>
-                  <span className="text-red-primary">[ LINKS NOT PUBLISHED YET ]</span>
+                  <span className="text-bone font-bold">STATUS: {project.status.toUpperCase()}</span>
+                  <span className="text-red-primary">[ LINKS PENDING ]</span>
                 </div>
-                <p className="text-[11px] text-zinc-500">
-                  External live preview and repository links have not been attached yet and can be configured in <code className="text-red-primary">src/data/portfolioData.ts</code>.
+                <p className="text-[11px] text-stone/80">
+                  Public preview and repository links for this project have not been published yet.
                 </p>
               </div>
             )}
@@ -154,8 +167,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
 
           {/* Footer */}
-          <div className="p-6 border-t border-white/10 bg-zinc-950 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
-            <span className="text-zinc-500">ADITYA MOITRA // 2026 ARCHIVE</span>
+          <div className="p-6 border-t border-bone/10 bg-surface-alt flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+            <span className="text-stone">ADITYA MOITRA // 2026 ARCHIVE</span>
 
             <div className="flex flex-wrap items-center gap-3">
               {hasGithub ? (
@@ -164,7 +177,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="CODE"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/10 transition-colors uppercase"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-surface hover:bg-surface-elevated text-bone/85 hover:text-bone border border-bone/15 transition-colors uppercase"
                 >
                   <Github className="w-3.5 h-3.5 text-red-primary" />
                   <span>Source Code</span>
@@ -172,11 +185,24 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               ) : (
                 <span
                   aria-disabled="true"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900/50 text-zinc-500 border border-white/5 uppercase cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-surface/50 text-stone/70 border border-bone/5 uppercase cursor-not-allowed"
                 >
-                  <Github className="w-3.5 h-3.5 text-zinc-600" />
-                  <span>Source Pending</span>
+                  <Github className="w-3.5 h-3.5 text-stone/50" />
+                  <span>Source Private</span>
                 </span>
+              )}
+
+              {project.playStoreUrl && project.playStoreUrl !== '#' && (
+                <a
+                  href={project.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="ANDROID"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-surface hover:border-red-primary text-champagne hover:text-bone border border-bone/15 transition-colors uppercase"
+                >
+                  <span>Android Testing</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-red-primary" />
+                </a>
               )}
 
               {hasLive ? (
@@ -185,7 +211,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="LIVE"
-                  className="inline-flex items-center gap-2 px-5 py-2 bg-red-primary hover:bg-red-accent text-white font-bold transition-all uppercase shadow-[0_0_15px_rgba(229,9,20,0.4)]"
+                  className="inline-flex items-center gap-2 px-5 py-2 bg-red-primary hover:bg-red-accent text-white font-bold transition-all uppercase shadow-[0_0_15px_rgba(200,30,43,0.4)]"
                 >
                   <span>Live View</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -193,10 +219,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               ) : (
                 <span
                   aria-disabled="true"
-                  className="inline-flex items-center gap-2 px-5 py-2 bg-zinc-900/50 text-zinc-500 border border-white/5 uppercase cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-5 py-2 bg-surface/50 text-stone/70 border border-bone/5 uppercase cursor-not-allowed"
                 >
                   <span>Live Link Pending</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-zinc-600" />
+                  <ExternalLink className="w-3.5 h-3.5 text-stone/50" />
                 </span>
               )}
             </div>

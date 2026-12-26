@@ -206,6 +206,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               </a>
             )}
 
+            {project.playStoreUrl && project.playStoreUrl !== '#' && (
+              <a
+                href={project.playStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="ANDROID"
+                onMouseEnter={onHover}
+                onClick={onClickSound}
+                className="inline-flex items-center gap-2 px-4 py-3 bg-surface-elevated hover:border-red-primary text-champagne hover:text-bone font-mono font-bold text-xs uppercase tracking-wider border border-bone/15 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-red-primary" />
+                <span>ANDROID APP</span>
+              </a>
+            )}
+
             {project.githubUrl && project.githubUrl !== '#' && (
               <a
                 href={project.githubUrl}
@@ -303,7 +318,7 @@ export const ProjectsSection: React.FC = () => {
             <span className="px-2 py-0.5 bg-red-primary text-bone font-bold">05</span>
             <span className="text-bone font-bold tracking-wider">WORKS // SELECTED PROJECTS</span>
           </div>
-          <div className="text-champagne/80">[ 08 PROJECTS &bull; 06 LIVE ON VERCEL ]</div>
+          <div className="text-champagne/80">[ 09 PROJECTS &bull; 07 LIVE DEPLOYMENTS ]</div>
         </div>
 
         {/* Section Headline & Filter Tabs */}

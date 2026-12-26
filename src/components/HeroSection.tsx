@@ -178,7 +178,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isReady = true }) => {
               className="grid grid-cols-3 gap-2 sm:gap-4 my-8 max-w-lg border-y border-bone/10 py-4 font-mono"
             >
               <div>
-                <div className="text-lg sm:text-2xl font-black text-bone">08</div>
+                <div className="text-lg sm:text-2xl font-black text-bone">09</div>
                 <div className="text-[10px] text-stone uppercase tracking-wider sm:tracking-widest">Projects</div>
               </div>
               <div className="border-x border-bone/10 px-2 sm:px-4">

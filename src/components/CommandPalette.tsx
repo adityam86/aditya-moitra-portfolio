@@ -128,7 +128,7 @@ export const CommandPalette: React.FC = () => {
         id: 'action-download-pdf',
         group: 'ACTIONS',
         label: 'Download Resume PDF',
-        subtitle: 'Aditya_Moitra_Resume.pdf (30.9 KB)',
+        subtitle: 'Aditya_Moitra_Resume.pdf (114.6 KB)',
         keywords: 'download resume pdf file',
         icon: <Download className="w-4 h-4 text-red-primary" />,
         run: () => {
